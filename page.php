@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Chipmunk: Page
+ * Curato: Page
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_header(); ?>
@@ -12,7 +12,7 @@ get_header(); ?>
 <div class="l-section">
     <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
             <div class="l-container">
-                <?php Chipmunk\Helpers::get_template_part(['sections/entry', 'page']); ?>
+                <?php Curato\Helpers::get_template_part(['sections/entry', 'page']); ?>
             </div>
     <?php endwhile;
     endif; ?>

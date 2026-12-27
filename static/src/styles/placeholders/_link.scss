@@ -4,7 +4,7 @@
 
 %link {
   &:not([class]) {
-    color: var(--chipmunk--color--link);
+    color: var(--curato--color--link);
 
     &:hover,
     &:focus {
@@ -18,7 +18,7 @@
   cursor: pointer;
   text-decoration: none;
   -webkit-user-drag: none;
-  transition-duration: var(--chipmunk--transition-duration);
+  transition-duration: var(--curato--transition-duration);
   transition-property: color, background-color, border-color, outline, box-shadow, opacity, outline, transform;
 
   &:focus {

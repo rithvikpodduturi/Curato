@@ -4,7 +4,7 @@
 
 @mixin loader($size: 1em) {
   > span {
-    transition: opacity var(--chipmunk--transition-duration);
+    transition: opacity var(--curato--transition-duration);
   }
 
   &.is-loading {

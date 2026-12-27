@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Config;
+namespace Curato\Config;
 
 /**
  * Assets config hooks
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Assets
 {

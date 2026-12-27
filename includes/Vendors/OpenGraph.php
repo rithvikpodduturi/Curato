@@ -1,6 +1,6 @@
 <?php
 
-namespace Chipmunk\Vendors;
+namespace Curato\Vendors;
 
 /**
  * Copyright 2010 Scott MacVicar
@@ -12,7 +12,7 @@ namespace Chipmunk\Vendors;
  * http://www.apache.org/licenses/LICENSE-2.0
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class OpenGraph implements \Iterator
 {

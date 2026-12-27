@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Chipmunk\n"
+"Project-Id-Version: Curato\n"
 "POT-Creation-Date: 2017-11-13 11:18+0100\n"
 "PO-Revision-Date: 2017-11-13 11:22+0100\n"
 "Last-Translator: \n"
@@ -628,13 +628,13 @@ msgstr ""
 
 #: inc/helpers.php:59
 #, php-format
-msgid "Chipmunk requires PHP %1$s or greater. You have %2$s."
-msgstr "Chipmunk richiede  PHP %1$s or maggiore. Tu hai %2$s."
+msgid "Curato requires PHP %1$s or greater. You have %2$s."
+msgstr "Curato richiede  PHP %1$s or maggiore. Tu hai %2$s."
 
 #: inc/helpers.php:67
 #, php-format
-msgid "Chipmunk requires WordPress %1$s or greater. You have %2$s."
-msgstr "Chipmunk richiede  Wordpress %1$s or maggiore. Tu hai %2$s."
+msgid "Curato requires WordPress %1$s or greater. You have %2$s."
+msgstr "Curato richiede  Wordpress %1$s or maggiore. Tu hai %2$s."
 
 #: inc/helpers.php:105
 #, php-format
@@ -761,8 +761,8 @@ msgid "&copy; %1$s %2$s."
 msgstr "&copy; %1$s %2$s."
 
 #: templates/partials/page-foot.php:10 templates/partials/page-foot.php:11
-msgid "Chipmunk WordPress Theme"
-msgstr "Tema Chipmunk WordPress "
+msgid "Curato WordPress Theme"
+msgstr "Tema Curato WordPress "
 
 #: templates/partials/page-head.php:25 templates/partials/popup.php:6
 #: templates/partials/search-bar.php:11
@@ -892,20 +892,20 @@ msgid "Curators"
 msgstr "Curators"
 
 #. Theme Name of the plugin/theme
-msgid "Chipmunk"
-msgstr "Chipmunk"
+msgid "Curato"
+msgstr "Curato"
 
 #. Theme URI of the plugin/theme
-msgid "https://chipmunktheme.com"
-msgstr "https://chipmunktheme.com"
+msgid "https://github.com/rithvikpodduturi/Curato"
+msgstr "https://github.com/rithvikpodduturi/Curato"
 
 #. Description of the plugin/theme
 msgid ""
-"Chipmunk WordPress Theme is tailored to meet the increased demand in curated "
+"Curato WordPress Theme is tailored to meet the increased demand in curated "
 "content. Carefully crafted with the user in mind, to aid in great content "
 "discovery. Have fun becoming a curator and influencer."
 msgstr ""
-"Il tema Chipmunk WordPress è adatto per incontrare l'incremento di domanda "
+"Il tema Curato WordPress è adatto per incontrare l'incremento di domanda "
 "di ordine delle risorse web. Creato pensando attentamente all'utente, per "
 "aiutare nella scoperta di grandi contenuti. Divertiti diventando un curator "
 "e un influencer."

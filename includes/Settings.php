@@ -1,16 +1,16 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
-use Chipmunk\Settings\Faker;
-use Chipmunk\Settings\Addons;
-use Chipmunk\Settings\Directory;
+use Curato\Settings\Faker;
+use Curato\Settings\Addons;
+use Curato\Settings\Directory;
 
 /**
  * Custom settings pages for the theme
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Settings
 {
@@ -22,7 +22,7 @@ class Settings
     function __construct()
     {
         add_action('admin_menu', [$this, 'add_menu_page'], 1);
-        add_action('chipmunk_settings_nav', [$this, 'add_menu_page'], 1);
+        add_action('curato_settings_nav', [$this, 'add_menu_page'], 1);
 
         // Initialize other settings
         Directory::get_instance()->init();
@@ -50,12 +50,12 @@ class Settings
      */
     public function admin_settings()
     {
-        $tabs = apply_filters('chipmunk_settings_tabs', []);
+        $tabs = apply_filters('curato_settings_tabs', []);
 ?>
 
-        <div class="chipmunk">
-            <div class="chipmunk__head chipmunk__wrap">
-                <h1 class="chipmunk__title">
+        <div class="curato">
+            <div class="curato__head curato__wrap">
+                <h1 class="curato__title">
                     <?php echo Helpers::get_svg_content(Assets::asset_path('images/logo.svg')); ?>
                     <?php echo THEME_TITLE; ?>
                 </h1>
@@ -65,15 +65,15 @@ class Settings
                 </div>
             </div>
 
-            <div class="chipmunk__nav chipmunk__wrap">
+            <div class="curato__nav curato__wrap">
                 <ul>
                     <?php foreach ($tabs as $tab) : ?>
-                        <li><a href="?page=chipmunk&tab=<?php echo esc_attr($tab['slug']); ?>" <?php echo $this->is_active_tab($tabs, $tab) ? 'class="active"' : ''; ?>><?php echo esc_html($tab['name']); ?></a></li>
+                        <li><a href="?page=curato&tab=<?php echo esc_attr($tab['slug']); ?>" <?php echo $this->is_active_tab($tabs, $tab) ? 'class="active"' : ''; ?>><?php echo esc_html($tab['name']); ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
 
-            <div class="chipmunk__main chipmunk__wrap">
+            <div class="curato__main curato__wrap">
                 <?php settings_errors(); ?>
 
                 <?php foreach ($tabs as $index => $tab) : ?>

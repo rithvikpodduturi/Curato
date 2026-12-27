@@ -7,15 +7,15 @@
  * to the resource loop template and all other archives to the post loop.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_header(); ?>
 
-    <?php if (is_post_type_archive(Chipmunk\Helpers::get_resource_post_type())) : ?>
-        <?php Chipmunk\Helpers::get_template_part(['sections/loop', 'resource']); ?>
+    <?php if (is_post_type_archive(Curato\Helpers::get_resource_post_type())) : ?>
+        <?php Curato\Helpers::get_template_part(['sections/loop', 'resource']); ?>
     <?php else : ?>
-        <?php Chipmunk\Helpers::get_template_part(['sections/loop', 'post']); ?>
+        <?php Curato\Helpers::get_template_part(['sections/loop', 'post']); ?>
     <?php endif; ?>
 
 <?php get_footer(); ?>

@@ -2,10 +2,10 @@
 
 /**
  * Template Name: Layout - Full Width
- * Chipmunk: Page Full Width
+ * Curato: Page Full Width
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_template_part('page');

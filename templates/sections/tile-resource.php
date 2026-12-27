@@ -1,14 +1,14 @@
 <?php
 // Cache resource customizer options
 $options = [
-    'display_as'             => Chipmunk\Helpers::get_theme_option('display_resource_as'),
-    'disable_thumbs'         => !Chipmunk\Helpers::is_feature_enabled('thumbs', 'resource', false),
-    'disable_website_button' => !Chipmunk\Helpers::is_feature_enabled('website_button', 'resource', false),
-    'disable_desc'           => !Chipmunk\Helpers::is_feature_enabled('desc', 'resource', false),
+    'display_as'             => Curato\Helpers::get_theme_option('display_resource_as'),
+    'disable_thumbs'         => !Curato\Helpers::is_feature_enabled('thumbs', 'resource', false),
+    'disable_website_button' => !Curato\Helpers::is_feature_enabled('website_button', 'resource', false),
+    'disable_desc'           => !Curato\Helpers::is_feature_enabled('desc', 'resource', false),
 ];
 
 // Resource website - custom post meta
-$website = Chipmunk\Helpers::get_resource_website(get_the_ID());
+$website = Curato\Helpers::get_resource_website(get_the_ID());
 
 // Resource tile classes
 $tile_classes = [
@@ -19,13 +19,13 @@ $tile_classes = [
     'card_wide'  => ['wide'],
 ];
 
-$tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['display_as']]);
+$tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['display_as']]);
 ?>
 
 <div class="<?php echo esc_attr($tile_class); ?>">
     <<?php echo get_post_status() == 'publish' ? 'a href="' . get_the_permalink() . '"' : 'div'; ?> class="c-tile__inner">
         <?php if (!$options['disable_thumbs'] || $options['display_as'] == 'tile') : ?>
-            <?php $media_class = Chipmunk\Helpers::class_name('c-media', Chipmunk\Helpers::get_theme_option('resource_image_aspect_ratio')); ?>
+            <?php $media_class = Curato\Helpers::class_name('c-media', Curato\Helpers::get_theme_option('resource_image_aspect_ratio')); ?>
 
             <div class="c-tile__image <?php echo esc_attr($media_class); ?>">
                 <?php if (!$options['disable_thumbs'] && has_post_thumbnail()) : ?>
@@ -61,7 +61,7 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
                         }
                     </script>
 
-                    <div onclick="openURL(event, '<?php echo Chipmunk\Helpers::render_external_link($website); ?>');" class="c-tile__icon" title="<?php esc_attr_e('Visit website', 'chipmunk'); ?>"><?php Chipmunk\Helpers::get_template_part('partials/icon', ['icon' => 'external-link']); ?></div>
+                    <div onclick="openURL(event, '<?php echo Curato\Helpers::render_external_link($website); ?>');" class="c-tile__icon" title="<?php esc_attr_e('Visit website', 'curato'); ?>"><?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'external-link']); ?></div>
                 <?php endif; ?>
 
                 <?php if (!$options['disable_desc'] && !empty(get_the_excerpt())) : ?>
@@ -69,13 +69,13 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
                 <?php endif; ?>
             </div>
 
-            <?php Chipmunk\Helpers::get_template_part('partials/stats', [
+            <?php Curato\Helpers::get_template_part('partials/stats', [
                 'class' => 'c-tile__stats',
                 'stats' => [
                     'upvotes' => [],
                     'terms' => $options['display_as'] != 'card_wide' ? null : [
                         'term_args' => [
-                            'taxonomy'     => Chipmunk\Helpers::get_collection_taxonomy(),
+                            'taxonomy'     => Curato\Helpers::get_collection_taxonomy(),
                             'type'         => 'text',
                             'quantity'     => 1,
                             'desktop_only' => true,

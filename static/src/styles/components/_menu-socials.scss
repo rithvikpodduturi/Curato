@@ -23,15 +23,15 @@
   justify-content: center;
   height: 1.75em;
   width: 1.75em;
-  border: var(--chipmunk--button--border-width) solid var(--chipmunk--color--gray-light);
-  border-radius: var(--chipmunk--button--border-radius);
-  color: var(--chipmunk--color--gray);
+  border: var(--curato--button--border-width) solid var(--curato--color--gray-light);
+  border-radius: var(--curato--button--border-radius);
+  color: var(--curato--color--gray);
   line-height: 1;
   text-align: center;
 
   &:hover {
-    border-color: var(--chipmunk--color--primary);
-    color: var(--chipmunk--color--primary);
+    border-color: var(--curato--color--primary);
+    color: var(--curato--color--primary);
     opacity: 0.75;
   }
 }

@@ -11,23 +11,23 @@
             </nav>
         <?php endif; ?>
 
-        <?php if (Chipmunk\Helpers::is_addon_enabled('members')) : ?>
+        <?php if (Curato\Helpers::is_addon_enabled('members')) : ?>
             <div class="c-overlay__bottom">
                 <?php if (is_user_logged_in()) : ?>
-                    <?php Chipmunk\Helpers::get_template_part('partials/submit-button', ['class' => 'c-button c-button--primary-outline']); ?>
+                    <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-button c-button--primary-outline']); ?>
                 <?php else : ?>
-                    <a href="<?php echo esc_url(Chipmunk\Addons\Members\Helpers::get_page_permalink('login')); ?>" class="c-button c-button--primary-outline">
-                        <?php esc_html_e('Login', 'chipmunk'); ?>
+                    <a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('login')); ?>" class="c-button c-button--primary-outline">
+                        <?php esc_html_e('Login', 'curato'); ?>
                     </a>
 
-                    <a href="<?php echo esc_url(Chipmunk\Addons\Members\Helpers::get_page_permalink('register')); ?>" class="c-button c-button--primary-outline">
-                        <?php esc_html_e('Register', 'chipmunk'); ?>
+                    <a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('register')); ?>" class="c-button c-button--primary-outline">
+                        <?php esc_html_e('Register', 'curato'); ?>
                     </a>
                 <?php endif; ?>
             </div>
-        <?php elseif (!Chipmunk\Helpers::get_theme_option('disable_submissions')) : ?>
+        <?php elseif (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
             <div class="c-overlay__bottom">
-                <?php Chipmunk\Helpers::get_template_part('partials/submit-button', ['class' => 'c-button c-button--primary-outline']); ?>
+                <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-button c-button--primary-outline']); ?>
             </div>
         <?php endif; ?>
     </div>

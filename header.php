@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Chipmunk: Header
+ * Curato: Header
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 ?>
 <!doctype html>
@@ -22,4 +22,4 @@
 
     <?php wp_body_open(); ?>
 
-    <?php Chipmunk\Helpers::get_template_part('partials/page-head'); ?>
+    <?php Curato\Helpers::get_template_part('partials/page-head'); ?>

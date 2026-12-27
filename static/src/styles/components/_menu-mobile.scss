@@ -18,14 +18,14 @@
       padding-bottom: 0.5em;
 
       &:hover {
-        color: var(--chipmunk--color--black);
+        color: var(--curato--color--black);
       }
     }
 
     &.current-menu-item > a,
     &.current-menu-ancestor > a,
     &.current-page-ancestor > a {
-      color: var(--chipmunk--color--black);
+      color: var(--curato--color--black);
     }
   }
 
@@ -55,13 +55,13 @@
     width: calc(#{spacer-relative(1)} + 1em);
     margin-right: -0.75em;
     opacity: 0.5;
-    transition: transform var(--chipmunk--transition-duration);
+    transition: transform var(--curato--transition-duration);
   }
 
   // Sub menus
   .sub-menu {
     display: none;
-    border-left: 1px solid var(--chipmunk--color--gray-lighter);
+    border-left: 1px solid var(--curato--color--gray-lighter);
 
     .menu-item {
       margin-left: 1em;

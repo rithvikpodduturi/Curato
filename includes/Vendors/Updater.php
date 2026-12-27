@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Vendors;
+namespace Curato\Vendors;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * Theme updater class.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Updater
 {

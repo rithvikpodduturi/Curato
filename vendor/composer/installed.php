@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'chipmunk-theme/chipmunk-theme',
+        'name' => 'curato-theme/curato-theme',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
         'reference' => '58b067a2ad0fcdd4c72b7d6f03547c722887c1f2',
@@ -10,18 +10,18 @@
         'dev' => true,
     ),
     'versions' => array(
-        'chipmunk-theme/almond' => array(
+        'curato-theme/almond' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
             'reference' => '345cd614e70c7f08435c631b83a8ab87a6887803',
             'type' => 'library',
-            'install_path' => __DIR__ . '/../chipmunk-theme/almond',
+            'install_path' => __DIR__ . '/../curato-theme/almond',
             'aliases' => array(
                 0 => '9999999-dev',
             ),
             'dev_requirement' => false,
         ),
-        'chipmunk-theme/chipmunk-theme' => array(
+        'curato-theme/curato-theme' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
             'reference' => '58b067a2ad0fcdd4c72b7d6f03547c722887c1f2',

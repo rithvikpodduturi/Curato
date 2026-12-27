@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Extensions;
+namespace Curato\Extensions;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * View count functionality
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Views
 {
@@ -21,7 +21,7 @@ class Views
      */
     public static function get_views($id)
     {
-        $db_key = '_chipmunk_post_view_count';
+        $db_key = '_curato_post_view_count';
         $count = get_post_meta($id, $db_key, true);
 
         if ($count == '') {
@@ -42,7 +42,7 @@ class Views
      */
     public static function set_views($id)
     {
-        $db_key = '_chipmunk_post_view_count';
+        $db_key = '_curato_post_view_count';
         $count = get_post_meta($id, $db_key, true);
 
         if ($count == '') {

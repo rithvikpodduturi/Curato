@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
 /**
  * Registers custom theme support features
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Features
 {

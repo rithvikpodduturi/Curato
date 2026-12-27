@@ -8,6 +8,6 @@
   margin-left: auto;
 
   @include bp(lg) {
-    width: calc((var(--chipmunk--layout--content-width) / 12 * 100%));
+    width: calc((var(--curato--layout--content-width) / 12 * 100%));
   }
 }

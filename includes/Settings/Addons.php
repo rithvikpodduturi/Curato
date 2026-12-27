@@ -1,15 +1,15 @@
 <?php
 
-namespace Chipmunk\Settings;
+namespace Curato\Settings;
 
-use Chipmunk\Helpers;
-use Chipmunk\Settings;
+use Curato\Helpers;
+use Curato\Settings;
 
 /**
  * A Addons settings class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Addons extends Settings
 {
@@ -56,7 +56,7 @@ class Addons extends Settings
 
         // Setup hooks
         add_action('admin_init', [$this, 'register_option']);
-        add_filter('chipmunk_settings_tabs', [$this, 'add_settings_tab']);
+        add_filter('curato_settings_tabs', [$this, 'add_settings_tab']);
     }
 
     /**
@@ -97,7 +97,7 @@ class Addons extends Settings
      */
     private function get_settings_content()
     {
-        $addons = apply_filters('chipmunk_settings_addons', []);
+        $addons = apply_filters('curato_settings_addons', []);
         $options = get_option($this->option);
 
         // Sort addons by index
@@ -108,21 +108,21 @@ class Addons extends Settings
         <form action="options.php" method="post">
             <?php settings_fields($this->option); ?>
 
-            <div class="chipmunk__addons">
+            <div class="curato__addons">
                 <?php foreach ($addons as $addon) : ?>
                     <?php $setting_name = $this->option . "[{$addon['slug']}]"; ?>
 
-                    <div class="chipmunk__addons-item chipmunk__box">
-                        <h3 class="chipmunk__addons-title"><?php echo esc_html($addon['name']); ?></h3>
+                    <div class="curato__addons-item curato__box">
+                        <h3 class="curato__addons-title"><?php echo esc_html($addon['name']); ?></h3>
 
-                        <p class="chipmunk__addons-excerpt">
+                        <p class="curato__addons-excerpt">
                             <?php echo esc_html($addon['excerpt']); ?>
                         </p>
 
-                        <div class="chipmunk__addons-cta">
+                        <div class="curato__addons-cta">
                             <label for="<?php echo esc_attr($addon['slug']); ?>">
                                 <input type="checkbox" name="<?php echo esc_attr($setting_name); ?>" id="<?php echo esc_attr($addon['slug']); ?>" value="1" <?php checked(1, $options[$addon['slug']] ?? '0'); ?> />
-                                <?php printf(esc_html__('Enable %s Addon', 'chipmunk'), $addon['name']); ?>
+                                <?php printf(esc_html__('Enable %s Addon', 'curato'), $addon['name']); ?>
                             </label>
                         </div>
                     </div>

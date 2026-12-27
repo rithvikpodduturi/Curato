@@ -10,14 +10,14 @@
 }
 
 .l-header__copy {
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
 
   a:hover {
-    color: var(--chipmunk--color--black);
+    color: var(--curato--color--black);
   }
 
   @include bp(lg) {
     width: 100%;
-    padding-right: calc(33.3% - var(--chipmunk--layout--column-gutter) * 0.25);
+    padding-right: calc(33.3% - var(--curato--layout--column-gutter) * 0.25);
   }
 }

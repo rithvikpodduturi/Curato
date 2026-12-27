@@ -21,7 +21,7 @@
 
 // Adds relative spacer to the element
 @function spacer-relative($size: 1) {
-  @return calc(var(--chipmunk--typography--line-height) * $size * 1em);
+  @return calc(var(--curato--typography--line-height) * $size * 1em);
 }
 
 @mixin spacer-relative($size: 1, $direction: 'top', $property: 'margin') {
@@ -30,7 +30,7 @@
 
 // Adds fixed spacer to the element
 @function spacer-fixed($size: 1) {
-  @return calc(var(--chipmunk--spacer) * #{$size});
+  @return calc(var(--curato--spacer) * #{$size});
 }
 
 @mixin spacer-fixed($size: 1, $direction: 'top', $property: 'margin') {
@@ -39,8 +39,8 @@
 
 // Adds clamped spacer to the element
 @function spacer-clamped($size: 1, $scale: 1vw) {
-  $clamp-min: calc(var(--chipmunk--spacer) * #{$size * 0.5});
-  $clamp-max: calc(var(--chipmunk--spacer) * #{$size});
+  $clamp-min: calc(var(--curato--spacer) * #{$size * 0.5});
+  $clamp-max: calc(var(--curato--spacer) * #{$size});
 
   @return clamp(
     #{if($size < 0, $clamp-max, $clamp-min)},

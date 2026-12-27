@@ -1,6 +1,6 @@
 <?php
 $collections = get_terms([
-    'taxonomy'    => Chipmunk\Helpers::get_collection_taxonomy(),
+    'taxonomy'    => Curato\Helpers::get_collection_taxonomy(),
     'orderby'     => 'name',
     'pad_counts'  => true,
 ]);
@@ -14,12 +14,12 @@ $collections = !is_wp_error($collections) ? wp_list_filter($collections, ['paren
     <div class="l-container">
         <div class="l-component l-header">
             <<?php echo is_front_page() ? 'h2' : 'h1'; ?> class="c-heading c-heading--h4">
-                <?php esc_html_e('Collections', 'chipmunk'); ?>
+                <?php esc_html_e('Collections', 'curato'); ?>
             </<?php echo is_front_page() ? 'h2' : 'h1'; ?>>
 
             <?php if (empty($collections)) : ?>
                 <p class="l-header__copy">
-                    <?php esc_html_e('Sorry, there are no collections to display yet.', 'chipmunk'); ?>
+                    <?php esc_html_e('Sorry, there are no collections to display yet.', 'curato'); ?>
                 </p>
             <?php endif; ?>
         </div>
@@ -28,7 +28,7 @@ $collections = !is_wp_error($collections) ? wp_list_filter($collections, ['paren
             <div class="l-component">
                 <div class="c-tile__list">
                     <?php foreach ($collections as $collection) : ?>
-                        <?php Chipmunk\Helpers::get_template_part('sections/tile-collection', ['collection' => $collection]); ?>
+                        <?php Curato\Helpers::get_template_part('sections/tile-collection', ['collection' => $collection]); ?>
                     <?php endforeach; ?>
                 </div>
             </div>

@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Ratings;
+namespace Curato\Addons\Ratings;
 
 /**
  * Initializes the plugin renderers.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Renderers
 {
@@ -17,8 +17,8 @@ class Renderers
      */
     public function __construct()
     {
-        add_action('chipmunk_resource_extras', [$this, 'render_rating_form']);
-        add_action('chipmunk_post_extras', [$this, 'render_rating_form']);
+        add_action('curato_resource_extras', [$this, 'render_rating_form']);
+        add_action('curato_post_extras', [$this, 'render_rating_form']);
     }
 
     /**
@@ -31,7 +31,7 @@ class Renderers
         $ratings = new Ratings(get_the_ID());
 
         // Render form template
-        \Chipmunk\Helpers::get_template_part('addons/ratings/rating-form', [
+        \Curato\Helpers::get_template_part('addons/ratings/rating-form', [
             'ratings'    => $ratings->get_ratings(),
             'summary'    => $ratings->get_ratings_summary(),
             'max_rating' => $ratings->get_max_rating(),

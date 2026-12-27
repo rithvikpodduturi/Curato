@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Ratings;
+namespace Curato\Addons\Ratings;
 
 /**
  * Main ratings class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Ratings
 {
@@ -71,7 +71,7 @@ class Ratings
         global $current_user;
 
         $this->post_id = intval(wp_filter_kses($post_id));
-        $this->user_id = !empty($current_user->ID) ? $current_user->ID : \Chipmunk\Helpers::get_ip();
+        $this->user_id = !empty($current_user->ID) ? $current_user->ID : \Curato\Helpers::get_ip();
 
         if (!empty($rating)) {
             $this->rating = intval(wp_filter_kses($rating));
@@ -142,7 +142,7 @@ class Ratings
      */
     private function get_user_rating($ratings)
     {
-        return \Chipmunk\Helpers::find_key_value($ratings, 'user_id', $this->user_id);
+        return \Curato\Helpers::find_key_value($ratings, 'user_id', $this->user_id);
     }
 
     /**
@@ -196,8 +196,8 @@ class Ratings
     {
         $ratings = $this->get_ratings();
 
-        $summary = "<strong>" . $ratings['average'] . "</strong> " . __('out of', 'chipmunk') . " <span itemprop='bestRating'>" . self::$max_rating . "</span> " . __('stars', 'chipmunk')
-            . "<small class='u-visible-md-inline'>(" . $ratings['count'] . " " . _n('rating', 'ratings', $ratings['count'], 'chipmunk') . ")</small>";
+        $summary = "<strong>" . $ratings['average'] . "</strong> " . __('out of', 'curato') . " <span itemprop='bestRating'>" . self::$max_rating . "</span> " . __('stars', 'curato')
+            . "<small class='u-visible-md-inline'>(" . $ratings['count'] . " " . _n('rating', 'ratings', $ratings['count'], 'curato') . ")</small>";
 
         return $ratings['count'] > 0 ? $summary : "";
     }
@@ -239,7 +239,7 @@ class Ratings
     {
         // Check required attributes
         if (!$this->post_id || !$this->user_id || !$this->rating) {
-            wp_send_json_error(__('Not permitted.', 'chipmunk'));
+            wp_send_json_error(__('Not permitted.', 'curato'));
         }
 
         // Set proper Post meta values

@@ -19,12 +19,12 @@
   &--theme-light {
     @extend %bordered-box;
 
-    background-color: var(--chipmunk--color--section);
+    background-color: var(--curato--color--section);
   }
 
   &--theme-primary {
-    background-color: var(--chipmunk--color--primary);
-    color: var(--chipmunk--color--white);
+    background-color: var(--curato--color--primary);
+    color: var(--curato--color--white);
   }
 
   &--intro + &:not([class*='theme']) {

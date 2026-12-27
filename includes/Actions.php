@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
 /**
  * AJAX action callbacks
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Actions
 {
@@ -18,20 +18,20 @@ class Actions
     function __construct()
     {
         // Lazy loading posts
-        add_action('wp_ajax_chipmunk_load_posts', [$this, 'load_posts']);
-        add_action('wp_ajax_nopriv_chipmunk_load_posts', [$this, 'load_posts']);
+        add_action('wp_ajax_curato_load_posts', [$this, 'load_posts']);
+        add_action('wp_ajax_nopriv_curato_load_posts', [$this, 'load_posts']);
 
         // Submissions
-        add_action('wp_ajax_chipmunk_submit_resource', [$this, 'submit_resource']);
-        add_action('wp_ajax_nopriv_chipmunk_submit_resource', [$this, 'submit_resource']);
+        add_action('wp_ajax_curato_submit_resource', [$this, 'submit_resource']);
+        add_action('wp_ajax_nopriv_curato_submit_resource', [$this, 'submit_resource']);
 
         // Bookmarks
-        add_action('wp_ajax_chipmunk_toggle_bookmark', [$this, 'toggle_bookmark']);
-        add_action('wp_ajax_nopriv_chipmunk_toggle_bookmark', [$this, 'toggle_bookmark']);
+        add_action('wp_ajax_curato_toggle_bookmark', [$this, 'toggle_bookmark']);
+        add_action('wp_ajax_nopriv_curato_toggle_bookmark', [$this, 'toggle_bookmark']);
 
         // Upvotes
-        add_action('wp_ajax_chipmunk_toggle_upvote', [$this, 'toggle_upvote']);
-        add_action('wp_ajax_nopriv_chipmunk_toggle_upvote', [$this, 'toggle_upvote']);
+        add_action('wp_ajax_curato_toggle_upvote', [$this, 'toggle_upvote']);
+        add_action('wp_ajax_nopriv_curato_toggle_upvote', [$this, 'toggle_upvote']);
     }
 
     /**
@@ -61,7 +61,7 @@ class Actions
             wp_send_json_success($template);
         }
 
-        wp_send_json_error(__('No more results found.', 'chipmunk'));
+        wp_send_json_error(__('No more results found.', 'curato'));
     }
 
     /**

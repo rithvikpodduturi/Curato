@@ -5,11 +5,11 @@
 .c-popup {
   position: fixed;
   inset: 0;
-  z-index: var(--chipmunk--layer--popup);
+  z-index: var(--curato--layer--popup);
   overflow: hidden;
   pointer-events: none;
   transform: translateX(-300%);
-  transition: transform 0s var(--chipmunk--transition-duration);
+  transition: transform 0s var(--curato--transition-duration);
 
   .has-popup-open & {
     transform: translateX(0);
@@ -22,14 +22,14 @@
   position: absolute;
   top: spacer-clamped(2);
   right: spacer-clamped(2);
-  z-index: var(--chipmunk--layer--utils);
-  color: var(--chipmunk--color--black);
+  z-index: var(--curato--layer--utils);
+  color: var(--curato--color--black);
   line-height: 1;
   transition-property: opacity, color;
-  transition-duration: calc(var(--chipmunk--transition-duration) * 1.5);
+  transition-duration: calc(var(--curato--transition-duration) * 1.5);
 
   &:hover {
-    color: var(--chipmunk--color--primary);
+    color: var(--curato--color--primary);
   }
 }
 
@@ -37,19 +37,19 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc(100% - (var(--chipmunk--layout--container-gutter) * 2));
-  max-height: calc(100% - (var(--chipmunk--layout--column-gutter) * 2));
-  max-width: min(var(--chipmunk--layout--popup-width), calc(100vw - var(--chipmunk--layout--container-gutter) * 2));
+  width: calc(100% - (var(--curato--layout--container-gutter) * 2));
+  max-height: calc(100% - (var(--curato--layout--column-gutter) * 2));
+  max-width: min(var(--curato--layout--popup-width), calc(100vw - var(--curato--layout--container-gutter) * 2));
   margin-top: 5%;
   padding: spacer-clamped(4);
-  background-color: var(--chipmunk--color--section);
-  color: var(--chipmunk--color--black);
+  background-color: var(--curato--color--section);
+  color: var(--curato--color--black);
   opacity: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   transform: translate3d(-50%, -50%, 0);
-  transition: opacity calc(var(--chipmunk--transition-duration) * 1.5),
-    margin calc(var(--chipmunk--transition-duration) * 1.5);
+  transition: opacity calc(var(--curato--transition-duration) * 1.5),
+    margin calc(var(--curato--transition-duration) * 1.5);
 
   .has-popup-open & {
     opacity: 1;

@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Settings;
+namespace Curato\Settings;
 
-use \Chipmunk\Settings;
+use \Curato\Settings;
 
 /**
  * A Faker settings class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Faker extends Settings
 {
@@ -47,7 +47,7 @@ class Faker extends Settings
         add_action('admin_init', [$this, 'action']);
 
         // Output settings content
-        add_filter('chipmunk_settings_tabs', [$this, 'add_settings_tab']);
+        add_filter('curato_settings_tabs', [$this, 'add_settings_tab']);
     }
 
     /**
@@ -56,11 +56,11 @@ class Faker extends Settings
     public function action()
     {
         if (isset($_POST[THEME_SLUG . '_generator_upvote'])) {
-            self::generate('upvote', (int) $_POST[THEME_SLUG . '_generator_upvote_start'], (int) $_POST[THEME_SLUG . '_generator_upvote_end'], [\Chipmunk\Helpers::get_resource_post_type()]);
+            self::generate('upvote', (int) $_POST[THEME_SLUG . '_generator_upvote_start'], (int) $_POST[THEME_SLUG . '_generator_upvote_end'], [\Curato\Helpers::get_resource_post_type()]);
         }
 
         if (isset($_POST[THEME_SLUG . '_generator_view'])) {
-            self::generate('post_view', (int) $_POST[THEME_SLUG . '_generator_view_start'], (int) $_POST[THEME_SLUG . '_generator_view_end'], ['post', \Chipmunk\Helpers::get_resource_post_type()]);
+            self::generate('post_view', (int) $_POST[THEME_SLUG . '_generator_view_start'], (int) $_POST[THEME_SLUG . '_generator_view_end'], ['post', \Curato\Helpers::get_resource_post_type()]);
         }
     }
 
@@ -70,7 +70,7 @@ class Faker extends Settings
     private function generate($type, $start, $end, $post_types)
     {
         if (empty($start) && empty($end)) {
-            $this->add_settings_error($this->slug, __('You need to provide both values for the range!', 'chipmunk'));
+            $this->add_settings_error($this->slug, __('You need to provide both values for the range!', 'curato'));
             return;
         }
 
@@ -90,7 +90,7 @@ class Faker extends Settings
             }
         }
 
-        $this->add_settings_error($this->slug, __('Fake counters successfully generated!', 'chipmunk'), 'success');
+        $this->add_settings_error($this->slug, __('Fake counters successfully generated!', 'curato'), 'success');
     }
 
     /**
@@ -114,42 +114,42 @@ class Faker extends Settings
     {
         ob_start();
 ?>
-        <h2><?php esc_html_e('Fake counter generators', 'chipmunk'); ?></h2>
+        <h2><?php esc_html_e('Fake counter generators', 'curato'); ?></h2>
 
         <p class="description">
-            <?php esc_html_e('Adds fake values for your upvote or view counters.', 'chipmunk'); ?>
+            <?php esc_html_e('Adds fake values for your upvote or view counters.', 'curato'); ?>
         </p>
 
         <table class="form-table">
             <tbody>
                 <tr>
-                    <th><?php esc_html_e('Upvotes', 'chipmunk'); ?></th>
+                    <th><?php esc_html_e('Upvotes', 'curato'); ?></th>
 
                     <td>
                         <form method="post" action="">
-                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote_start'); ?>" value="" min="0" placeholder="<?php esc_attr_e('Start', 'chipmunk'); ?>" />
-                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote_end'); ?>" value="" min="0" placeholder="<?php esc_attr_e('End', 'chipmunk'); ?>" />
-                            <button type="submit" class="button-primary" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote'); ?>"><?php esc_html_e('Generate', 'chipmunk'); ?></button>
+                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote_start'); ?>" value="" min="0" placeholder="<?php esc_attr_e('Start', 'curato'); ?>" />
+                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote_end'); ?>" value="" min="0" placeholder="<?php esc_attr_e('End', 'curato'); ?>" />
+                            <button type="submit" class="button-primary" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote'); ?>"><?php esc_html_e('Generate', 'curato'); ?></button>
                         </form>
 
                         <p class="description">
-                            <?php printf(esc_html__('Pick a range to generate %1$s from.', 'chipmunk'), esc_html__('upvotes', 'chipmunk')); ?>
+                            <?php printf(esc_html__('Pick a range to generate %1$s from.', 'curato'), esc_html__('upvotes', 'curato')); ?>
                         </p>
                     </td>
                 </tr>
 
                 <tr>
-                    <th><?php esc_html_e('Views', 'chipmunk'); ?></th>
+                    <th><?php esc_html_e('Views', 'curato'); ?></th>
 
                     <td>
                         <form method="post" action="">
-                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_view_start'); ?>" value="" min="0" placeholder="<?php esc_attr_e('Start', 'chipmunk'); ?>" />
-                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_view_end'); ?>" value="" min="0" placeholder="<?php esc_attr_e('End', 'chipmunk'); ?>" />
-                            <button type="submit" class="button-primary" name="<?php echo esc_attr(THEME_SLUG . '_generator_view'); ?>"><?php esc_html_e('Generate', 'chipmunk'); ?></button>
+                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_view_start'); ?>" value="" min="0" placeholder="<?php esc_attr_e('Start', 'curato'); ?>" />
+                            <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_view_end'); ?>" value="" min="0" placeholder="<?php esc_attr_e('End', 'curato'); ?>" />
+                            <button type="submit" class="button-primary" name="<?php echo esc_attr(THEME_SLUG . '_generator_view'); ?>"><?php esc_html_e('Generate', 'curato'); ?></button>
                         </form>
 
                         <p class="description">
-                            <?php printf(esc_html__('Pick a range to generate %1$s from.', 'chipmunk'), esc_html__('views', 'chipmunk')); ?>
+                            <?php printf(esc_html__('Pick a range to generate %1$s from.', 'curato'), esc_html__('views', 'curato')); ?>
                         </p>
                     </td>
                 </tr>

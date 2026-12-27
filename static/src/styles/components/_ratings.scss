@@ -21,35 +21,35 @@
 }
 
 .c-ratings__button {
-  color: var(--chipmunk--color--gray-light);
+  color: var(--curato--color--gray-light);
   padding: 0.1em;
   cursor: pointer;
-  transition: color var(--chipmunk--transition-duration);
+  transition: color var(--curato--transition-duration);
 
   :not(.is-active) > &.is-selected,
   :not(.is-active) > &.is-selected ~ & {
-    color: var(--chipmunk--color--gray);
+    color: var(--curato--color--gray);
   }
 
   &.is-active,
   &.is-active ~ & {
-    color: var(--chipmunk--color--primary);
+    color: var(--curato--color--primary);
   }
 
   [class]:hover > &,
   [class]:hover > & ~ & {
-    color: var(--chipmunk--color--gray-light);
+    color: var(--curato--color--gray-light);
   }
 
   [class]:hover > &:hover,
   [class]:hover > &:hover ~ & {
-    color: var(--chipmunk--color--primary);
+    color: var(--curato--color--primary);
   }
 
   &.is-active {
     animation-name: grow;
     animation-timing-function: ease-in-out;
-    animation-duration: calc(var(--chipmunk--transition-duration) * 2);
+    animation-duration: calc(var(--curato--transition-duration) * 2);
   }
 }
 

@@ -10,7 +10,7 @@ const Actions = {
       transformRequest: [
         (data) => {
           // Prefix the action name
-          data.set('action', `chipmunk_${data.get('action')}`);
+          data.set('action', `curato_${data.get('action')}`);
 
           return data;
         },

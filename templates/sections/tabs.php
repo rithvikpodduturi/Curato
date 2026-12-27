@@ -1,14 +1,14 @@
 <?php
-$resources_count    = Chipmunk\Helpers::get_theme_option('resources_count', 9);
-$disable_sliders    = Chipmunk\Helpers::get_theme_option('disable_homepage_listings_sliders');
-$infinite_sliders   = Chipmunk\Helpers::get_theme_option('infinite_sliders');
+$resources_count    = Curato\Helpers::get_theme_option('resources_count', 9);
+$disable_sliders    = Curato\Helpers::get_theme_option('disable_homepage_listings_sliders');
+$infinite_sliders   = Curato\Helpers::get_theme_option('infinite_sliders');
 
 $sections = [
     'featured'  => [
-        'label'     => esc_html__('Featured', 'chipmunk'),
-        'results'   => Chipmunk\Helpers::get_theme_option('disable_featured')
+        'label'     => esc_html__('Featured', 'curato'),
+        'results'   => Curato\Helpers::get_theme_option('disable_featured')
             ? new \WP_Query
-            : Chipmunk\Query::get_resources([
+            : Curato\Query::get_resources([
                 'posts_per_page'    => $resources_count,
                 'meta_query'        => [
                     'featured'          => [
@@ -24,18 +24,18 @@ $sections = [
             ]),
     ],
     'latest'    => [
-        'label'     => esc_html__('Latest', 'chipmunk'),
-        'results'   => Chipmunk\Query::get_resources([
+        'label'     => esc_html__('Latest', 'curato'),
+        'results'   => Curato\Query::get_resources([
             'posts_per_page'    => $resources_count,
             'orderby'           => 'date',
             'order'             => 'DESC',
         ]),
     ],
     'popular'   => [
-        'label'     => esc_html__('Popular', 'chipmunk'),
-        'results'   => !Chipmunk\Helpers::is_feature_enabled('views', 'resource', false)
+        'label'     => esc_html__('Popular', 'curato'),
+        'results'   => !Curato\Helpers::is_feature_enabled('views', 'resource', false)
             ? new \WP_Query
-            : Chipmunk\Query::get_resources([
+            : Curato\Query::get_resources([
                 'posts_per_page'    => $resources_count,
                 'meta_key'          => '_' . THEME_SLUG . '_post_view_count',
                 'orderby'           => 'meta_value_num',
@@ -45,7 +45,7 @@ $sections = [
 ];
 
 // Get the proper tab order
-$tabs = apply_filters('chipmunk_resource_tabs', ['featured', 'latest', 'popular']);
+$tabs = apply_filters('curato_resource_tabs', ['featured', 'latest', 'popular']);
 
 // Filter out empty resource tabs
 $tabs = array_filter($tabs, function ($tab) use ($sections) {
@@ -76,7 +76,7 @@ $tabs = array_filter($tabs, function ($tab) use ($sections) {
                             <div class="c-tile__list" <?php echo $disable_sliders ? '' : " data-carousel='{ \"wrapAround\": " . json_encode($infinite_sliders) . " }'"; ?>>
                                 <?php while ($sections[$key]['results']->have_posts()) : $sections[$key]['results']->the_post(); ?>
 
-                                    <?php Chipmunk\Helpers::get_template_part('sections/tile-resource'); ?>
+                                    <?php Curato\Helpers::get_template_part('sections/tile-resource'); ?>
 
                                 <?php endwhile;
                                 wp_reset_postdata(); ?>

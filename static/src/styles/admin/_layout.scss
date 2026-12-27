@@ -2,7 +2,7 @@
 ** Admin / Layout
 ** ----------------------------------------------------------------------------- */
 
-.chipmunk {
+.curato {
   * {
     box-sizing: border-box;
   }
@@ -45,24 +45,24 @@
   }
 }
 
-.chipmunk__wrap {
+.curato__wrap {
   width: 100%;
   padding-right: clamp(1.5em, 2.5vw, 3em);
   padding-left: clamp(1.5em, 2.5vw, 3em);
 }
 
-.chipmunk__head {
+.curato__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--chipmunk--color--primary);
-  color: var(--chipmunk--color--white);
+  background-color: var(--curato--color--primary);
+  color: var(--curato--color--white);
 
   .wrap {
     width: 100%;
     margin: 0 !important;
-    color: var(--chipmunk--color--black);
+    color: var(--curato--color--black);
   }
 
   .notice {
@@ -83,7 +83,7 @@
   }
 }
 
-.chipmunk__title {
+.curato__title {
   position: relative;
   display: flex;
   align-items: center;
@@ -108,18 +108,18 @@
   }
 }
 
-.chipmunk__settings {
+.curato__settings {
   padding-top: 3em;
   padding-bottom: 3em;
 }
 
-.chipmunk__head,
-.chipmunk__main {
+.curato__head,
+.curato__main {
   padding-top: 3em;
   padding-bottom: 3em;
 }
 
-.chipmunk__main {
+.curato__main {
   .notice {
     margin: 0;
 

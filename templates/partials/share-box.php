@@ -18,7 +18,7 @@
 ]; ?>
 
 <nav class="c-menu-socials">
-    <h5 class="c-menu-socials__title"><?php esc_html_e('Share', 'chipmunk'); ?></h5>
+    <h5 class="c-menu-socials__title"><?php esc_html_e('Share', 'curato'); ?></h5>
 
     <ul class="c-menu-socials__list">
         <?php foreach ($providers as $provider) : ?>
@@ -34,7 +34,7 @@
                 ?>
 
                 <a href="<?php echo $link; ?>" class="c-menu-socials__link" title="<?php echo $provider['name']; ?>" target="_blank">
-                    <?php Chipmunk\Helpers::get_template_part('partials/icon', ['icon' => "social-{$slug}", 'stroke' => '2']); ?>
+                    <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => "social-{$slug}", 'stroke' => '2']); ?>
                     <span class="u-hidden-visually"><?php echo $provider['name']; ?></span>
                 </a>
             </li>

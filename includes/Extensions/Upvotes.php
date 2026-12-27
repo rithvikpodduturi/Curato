@@ -1,15 +1,15 @@
 <?php
 
-namespace Chipmunk\Extensions;
+namespace Curato\Extensions;
 
-use Chipmunk\Helpers;
-use Chipmunk\Customizer;
+use Curato\Helpers;
+use Curato\Customizer;
 
 /**
  * Upvotes class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Upvotes
 {
@@ -65,9 +65,9 @@ class Upvotes
 
         if ($upvoted) {
             $class = $class . ' is-active';
-            $title = esc_html__('Remove upvote', 'chipmunk');
+            $title = esc_html__('Remove upvote', 'curato');
         } else {
-            $title = esc_html__('Upvote', 'chipmunk');
+            $title = esc_html__('Upvote', 'curato');
         }
 
         $button = "<span class='$class' title='$title' data-action='$action' data-action-event='click' data-action-post-id='$this->post_id'>$content</span>";
@@ -158,7 +158,7 @@ class Upvotes
     {
         // Check required attributes
         if (!$this->post_id || !$this->user_id) {
-            wp_send_json_error(__('Not permitted.', 'chipmunk'));
+            wp_send_json_error(__('Not permitted.', 'curato'));
         }
 
         // Set proper Post meta values

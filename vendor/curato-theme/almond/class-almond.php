@@ -202,8 +202,8 @@ class Almond
      */
     private function version()
     {
-        if (!defined('CHIPMUNK_WIZARD_VERSION')) {
-            define('CHIPMUNK_WIZARD_VERSION', '@@pkg.version');
+        if (!defined('CURATO_WIZARD_VERSION')) {
+            define('CURATO_WIZARD_VERSION', '@@pkg.version');
         }
     }
 
@@ -411,10 +411,10 @@ class Almond
         $suffix = ((true === $this->dev_mode)) ? '' : '.min';
 
         // Enqueue styles.
-        wp_enqueue_style('almond', trailingslashit($this->base_url) . $this->directory . '/assets/css/almond' . $suffix . '.css', array('wp-admin'), CHIPMUNK_WIZARD_VERSION);
+        wp_enqueue_style('almond', trailingslashit($this->base_url) . $this->directory . '/assets/css/almond' . $suffix . '.css', array('wp-admin'), CURATO_WIZARD_VERSION);
 
         // Enqueue javascript.
-        wp_enqueue_script('almond', trailingslashit($this->base_url) . $this->directory . '/assets/js/almond' . $suffix . '.js', array('jquery-core'), CHIPMUNK_WIZARD_VERSION);
+        wp_enqueue_script('almond', trailingslashit($this->base_url) . $this->directory . '/assets/js/almond' . $suffix . '.js', array('jquery-core'), CURATO_WIZARD_VERSION);
 
         $texts = array(
             'something_went_wrong' => esc_html__('Something went wrong. Please refresh the page and try again!', '@@textdomain'),

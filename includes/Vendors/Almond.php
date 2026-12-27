@@ -1,6 +1,6 @@
 <?php
 
-namespace Chipmunk\Vendors;
+namespace Curato\Vendors;
 
 use Almond as AlmondWizard;
 
@@ -8,7 +8,7 @@ use Almond as AlmondWizard;
  * Configure MerlinWP plugin
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Almond
 {
@@ -22,59 +22,59 @@ class Almond
         new AlmondWizard(
             // Config settings
             [
-                'directory'            => 'vendor/chipmunk-theme/almond', // Location / directory where Almond is placed in your theme.
+                'directory'            => 'vendor/curato-theme/almond', // Location / directory where Almond is placed in your theme.
                 'child_action_btn_url' => 'https://developer.wordpress.org/themes/advanced-topics/child-themes', // URL for the 'child-action-link'.
                 'dev_mode'             => false, // Enable development mode for testing.
             ],
 
             // Strings
             [
-                'admin-menu'               => esc_html__('Theme Setup', 'chipmunk'),
+                'admin-menu'               => esc_html__('Theme Setup', 'curato'),
 
                 /* translators: 1: Title Tag 2: Theme Name 3: Closing Title Tag */
-                'title%s%s%s%s'            => esc_html__('%1$s%2$s Theme wizard &lsaquo; Theme Setup: %3$s%4$s', 'chipmunk'),
-                'return-to-dashboard'      => esc_html__('Return to the dashboard', 'chipmunk'),
-                'ignore'                   => esc_html__('Disable this wizard', 'chipmunk'),
+                'title%s%s%s%s'            => esc_html__('%1$s%2$s Theme wizard &lsaquo; Theme Setup: %3$s%4$s', 'curato'),
+                'return-to-dashboard'      => esc_html__('Return to the dashboard', 'curato'),
+                'ignore'                   => esc_html__('Disable this wizard', 'curato'),
 
-                'btn-skip'                 => esc_html__('Skip', 'chipmunk'),
-                'btn-next'                 => esc_html__('Next', 'chipmunk'),
-                'btn-start'                => esc_html__('Start', 'chipmunk'),
-                'btn-no'                   => esc_html__('Cancel', 'chipmunk'),
-                'btn-plugins-install'      => esc_html__('Install', 'chipmunk'),
-                'btn-child-install'        => esc_html__('Install', 'chipmunk'),
-                'btn-content-install'      => esc_html__('Install', 'chipmunk'),
-                'btn-import'               => esc_html__('Import', 'chipmunk'),
+                'btn-skip'                 => esc_html__('Skip', 'curato'),
+                'btn-next'                 => esc_html__('Next', 'curato'),
+                'btn-start'                => esc_html__('Start', 'curato'),
+                'btn-no'                   => esc_html__('Cancel', 'curato'),
+                'btn-plugins-install'      => esc_html__('Install', 'curato'),
+                'btn-child-install'        => esc_html__('Install', 'curato'),
+                'btn-content-install'      => esc_html__('Install', 'curato'),
+                'btn-import'               => esc_html__('Import', 'curato'),
 
                 /* translators: Theme Name */
-                'welcome-header%s'         => esc_html__('Welcome to %s', 'chipmunk'),
-                'welcome-header-success%s' => esc_html__('Hi. Welcome back', 'chipmunk'),
-                'welcome%s'                => esc_html__('This wizard will set up your theme and import the demo content. It should only take a few minutes.', 'chipmunk'),
-                'welcome-success%s'        => esc_html__('You may have already run this theme setup wizard. If you would like to proceed anyway, click on the "Start" button below.', 'chipmunk'),
+                'welcome-header%s'         => esc_html__('Welcome to %s', 'curato'),
+                'welcome-header-success%s' => esc_html__('Hi. Welcome back', 'curato'),
+                'welcome%s'                => esc_html__('This wizard will set up your theme and import the demo content. It should only take a few minutes.', 'curato'),
+                'welcome-success%s'        => esc_html__('You may have already run this theme setup wizard. If you would like to proceed anyway, click on the "Start" button below.', 'curato'),
 
-                'child-header'             => esc_html__('Install Child Theme', 'chipmunk'),
-                'child-header-success'     => esc_html__('You\'re good to go!', 'chipmunk'),
-                'child'                    => esc_html__('Let\'s build & activate a child theme so you may easily make theme changes.', 'chipmunk'),
-                'child-success%s'          => esc_html__('Your child theme has already been installed and is now activated, if it wasn\'t already.', 'chipmunk'),
-                'child-action-link'        => esc_html__('Learn about child themes', 'chipmunk'),
-                'child-json-success%s'     => esc_html__('Awesome. Your child theme has already been installed and is now activated.', 'chipmunk'),
-                'child-json-already%s'     => esc_html__('Awesome. Your child theme has been created and is now activated.', 'chipmunk'),
+                'child-header'             => esc_html__('Install Child Theme', 'curato'),
+                'child-header-success'     => esc_html__('You\'re good to go!', 'curato'),
+                'child'                    => esc_html__('Let\'s build & activate a child theme so you may easily make theme changes.', 'curato'),
+                'child-success%s'          => esc_html__('Your child theme has already been installed and is now activated, if it wasn\'t already.', 'curato'),
+                'child-action-link'        => esc_html__('Learn about child themes', 'curato'),
+                'child-json-success%s'     => esc_html__('Awesome. Your child theme has already been installed and is now activated.', 'curato'),
+                'child-json-already%s'     => esc_html__('Awesome. Your child theme has been created and is now activated.', 'curato'),
 
-                'plugins-header'           => esc_html__('Install Plugins', 'chipmunk'),
-                'plugins-header-success'   => esc_html__('You\'re up to speed!', 'chipmunk'),
-                'plugins'                  => esc_html__('Let\'s install some essential WordPress plugins to get your site up to speed.', 'chipmunk'),
-                'plugins-success%s'        => esc_html__('The required WordPress plugins are all installed and up to date. Press "Next" to continue the setup wizard.', 'chipmunk'),
-                'plugins-action-link'      => esc_html__('Advanced', 'chipmunk'),
+                'plugins-header'           => esc_html__('Install Plugins', 'curato'),
+                'plugins-header-success'   => esc_html__('You\'re up to speed!', 'curato'),
+                'plugins'                  => esc_html__('Let\'s install some essential WordPress plugins to get your site up to speed.', 'curato'),
+                'plugins-success%s'        => esc_html__('The required WordPress plugins are all installed and up to date. Press "Next" to continue the setup wizard.', 'curato'),
+                'plugins-action-link'      => esc_html__('Advanced', 'curato'),
 
-                'import-header'            => esc_html__('Import Content', 'chipmunk'),
-                'import'                   => esc_html__('Let\'s import content to your website, to help you get familiar with the theme.', 'chipmunk'),
-                'import-action-link'       => esc_html__('Advanced', 'chipmunk'),
+                'import-header'            => esc_html__('Import Content', 'curato'),
+                'import'                   => esc_html__('Let\'s import content to your website, to help you get familiar with the theme.', 'curato'),
+                'import-action-link'       => esc_html__('Advanced', 'curato'),
 
-                'ready-header'             => esc_html__('All done. Have fun!', 'chipmunk'),
+                'ready-header'             => esc_html__('All done. Have fun!', 'curato'),
 
                 /* translators: Theme Author */
-                'ready%s'                  => esc_html__('Your theme has been all set up. Enjoy your new theme.', 'chipmunk'),
-                'ready-action-link'        => esc_html__('Extras', 'chipmunk'),
-                'ready-big-button'         => esc_html__('View your website', 'chipmunk'),
+                'ready%s'                  => esc_html__('Your theme has been all set up. Enjoy your new theme.', 'curato'),
+                'ready-action-link'        => esc_html__('Extras', 'curato'),
+                'ready-big-button'         => esc_html__('View your website', 'curato'),
             ]
         );
 

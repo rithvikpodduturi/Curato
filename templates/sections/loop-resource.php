@@ -1,18 +1,18 @@
-<?php $resource_post_type = Chipmunk\Helpers::get_resource_post_type(); ?>
+<?php $resource_post_type = Curato\Helpers::get_resource_post_type(); ?>
 <?php if (is_singular($resource_post_type)) : ?>
-    <?php $query = Chipmunk\Query::get_related(get_the_ID(), ['posts_per_page' => apply_filters('chipmunk_related_resources_count', 3)]); ?>
+    <?php $query = Curato\Query::get_related(get_the_ID(), ['posts_per_page' => apply_filters('curato_related_resources_count', 3)]); ?>
 <?php elseif (is_author() && get_query_var('author_name')) : ?>
-    <?php $query = Chipmunk\Query::get_resources(['author_name' => get_query_var('author_name')]); ?>
+    <?php $query = Curato\Query::get_resources(['author_name' => get_query_var('author_name')]); ?>
 <?php else : ?>
-    <?php $query = Chipmunk\Query::get_resources(); ?>
+    <?php $query = Curato\Query::get_resources(); ?>
 <?php endif; ?>
 
 <?php if (is_singular('page')) : ?>
     <?php $resources_title = get_the_title(); ?>
 <?php elseif (is_post_type_archive($resource_post_type)) : ?>
-    <?php $resources_title = post_type_archive_title('', false) ?: __('Resources', 'chipmunk'); ?>
+    <?php $resources_title = post_type_archive_title('', false) ?: __('Resources', 'curato'); ?>
 <?php else : ?>
-    <?php $resources_title = __('Resources', 'chipmunk'); ?>
+    <?php $resources_title = __('Resources', 'curato'); ?>
 <?php endif; ?>
 
 <?php if ($query->have_posts() || !is_singular($resource_post_type)) : ?>
@@ -20,18 +20,18 @@
         <div class="l-container">
             <div class="l-component l-header">
                 <?php if (is_singular($resource_post_type)) : ?>
-                    <h2 class="l-section__title c-heading c-heading--h4"><?php esc_html_e('Related', 'chipmunk'); ?></h2>
+                    <h2 class="l-section__title c-heading c-heading--h4"><?php esc_html_e('Related', 'curato'); ?></h2>
                 <?php else : ?>
                     <h1 class="l-section__title c-heading c-heading--h4"><?php echo esc_html($resources_title); ?></h1>
 
                     <?php if ($query->have_posts()) : ?>
-                        <?php Chipmunk\Helpers::get_template_part('partials/filters'); ?>
+                        <?php Curato\Helpers::get_template_part('partials/filters'); ?>
                     <?php endif; ?>
                 <?php endif; ?>
 
                 <?php if (!$query->have_posts()) : ?>
                     <p class="l-header__copy">
-                        <?php esc_html_e('Sorry, there are no resources to display yet.', 'chipmunk'); ?>
+                        <?php esc_html_e('Sorry, there are no resources to display yet.', 'curato'); ?>
                     </p>
                 <?php endif; ?>
             </div>
@@ -41,14 +41,14 @@
                     <div class="c-tile__list" data-action-element="load_posts">
                         <?php while ($query->have_posts()) : $query->the_post(); ?>
 
-                            <?php Chipmunk\Helpers::get_template_part('sections/tile-resource'); ?>
+                            <?php Curato\Helpers::get_template_part('sections/tile-resource'); ?>
 
                         <?php endwhile; ?>
                     </div>
                 </div>
             <?php endif; ?>
 
-            <?php Chipmunk\Helpers::get_template_part('sections/pagination', ['query' => $query]); ?>
+            <?php Curato\Helpers::get_template_part('sections/pagination', ['query' => $query]); ?>
         </div>
     </div>
 <?php endif; ?>

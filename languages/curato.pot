@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"Project-Id-Version: Chipmunk\n"
+"Project-Id-Version: Curato\n"
 "POT-Creation-Date: 2022-04-20 12:09+0200\n"
 "PO-Revision-Date: 2017-08-30 14:30+0200\n"
 "Last-Translator: \n"
@@ -650,7 +650,7 @@ msgstr ""
 #: includes/Customizer.php:505
 msgid ""
 "Select one if you want to display the submit form on a standard page instead "
-"of in a popup. Make sure to put [chipmunk-submit] shortode on the page."
+"of in a popup. Make sure to put [curato-submit] shortode on the page."
 msgstr ""
 
 #: includes/Customizer.php:510
@@ -934,12 +934,12 @@ msgstr ""
 
 #: includes/Helpers.php:84
 #, php-format
-msgid "Chipmunk requires PHP %1$s or greater. You have %2$s."
+msgid "Curato requires PHP %1$s or greater. You have %2$s."
 msgstr ""
 
 #: includes/Helpers.php:95
 #, php-format
-msgid "Chipmunk requires WordPress %1$s or greater. You have %2$s."
+msgid "Curato requires WordPress %1$s or greater. You have %2$s."
 msgstr ""
 
 #: includes/Helpers.php:217
@@ -1653,7 +1653,7 @@ msgid "Follow"
 msgstr ""
 
 #: templates/partials/page-foot.php:9 templates/partials/page-foot.php:10
-msgid "Chipmunk WordPress Theme"
+msgid "Curato WordPress Theme"
 msgstr ""
 
 #: templates/partials/page-head.php:30
@@ -1791,16 +1791,16 @@ msgid "View this collection"
 msgstr ""
 
 #. Theme Name of the plugin/theme
-msgid "Chipmunk"
+msgid "Curato"
 msgstr ""
 
 #. Theme URI of the plugin/theme
-msgid "https://chipmunktheme.com"
+msgid "https://github.com/rithvikpodduturi/Curato"
 msgstr ""
 
 #. Description of the plugin/theme
 msgid ""
-"Chipmunk WordPress Theme makes it ridiculously easy to make a content "
+"Curato WordPress Theme makes it ridiculously easy to make a content "
 "curation website for marketing, authority or just for fun. No coding skills "
 "required. It’s clean, modern and highly customizable. Utilizing world class "
 "code and is built for speed. All of our customers and their users love it!"

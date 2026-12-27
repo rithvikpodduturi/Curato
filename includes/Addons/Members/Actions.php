@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Addons\Members;
+namespace Curato\Addons\Members;
 
-use Chipmunk\Addons\Members\Helpers;
+use Curato\Addons\Members\Helpers;
 
 /**
  * AJAX action callbacks
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Actions
 {
@@ -157,7 +157,7 @@ class Actions
                 exit;
             }
 
-            exit(__('Invalid request.', 'chipmunk'));
+            exit(__('Invalid request.', 'curato'));
         }
     }
 
@@ -166,7 +166,7 @@ class Actions
      */
     public function do_update_user()
     {
-        if ('POST' == $_SERVER['REQUEST_METHOD'] && isset($_POST['action']) && $_POST['action'] == 'chipmunk_update_user') {
+        if ('POST' == $_SERVER['REQUEST_METHOD'] && isset($_POST['action']) && $_POST['action'] == 'curato_update_user') {
             if (isset($_POST['user_id'])) {
                 $redirect_url = Helpers::get_page_permalink('profile');
                 $user_socials = wp_get_user_contact_methods();
@@ -197,7 +197,7 @@ class Actions
                 exit;
             }
 
-            exit(__('Invalid request.', 'chipmunk'));
+            exit(__('Invalid request.', 'curato'));
         }
     }
 
@@ -293,7 +293,7 @@ class Actions
     private function verify_recaptcha()
     {
         if (isset($_REQUEST['g-recaptcha-response'])) {
-            return \Chipmunk\Helpers::verify_recaptcha($_REQUEST['g-recaptcha-response']);
+            return \Curato\Helpers::verify_recaptcha($_REQUEST['g-recaptcha-response']);
         }
 
         return true;

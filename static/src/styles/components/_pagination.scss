@@ -10,7 +10,7 @@
 }
 
 .c-pagination__title {
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
 }
 
 .c-pagination__item {
@@ -25,7 +25,7 @@
     gap: spacer-clamped(0.5);
 
     &[href]:hover {
-      color: var(--chipmunk--color--primary);
+      color: var(--curato--color--primary);
     }
   }
 

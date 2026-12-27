@@ -66,7 +66,7 @@ class Almond_Logger
 
         if (empty($this->log_path)) {
             $upload_dir = wp_upload_dir();
-            $logger_dir = $upload_dir['basedir'] . '/chipmunk-almond';
+            $logger_dir = $upload_dir['basedir'] . '/curato-almond';
 
             if (!file_exists($logger_dir)) {
                 wp_mkdir_p($logger_dir);

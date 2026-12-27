@@ -58,20 +58,20 @@
   display: block;
   position: absolute;
   bottom: 100%;
-  z-index: var(--chipmunk--layer--utils);
+  z-index: var(--curato--layer--utils);
   width: 1em;
   height: 1em;
-  margin-bottom: calc(var(--chipmunk--layout--column-gutter) * 0.5 + 0.2em);
+  margin-bottom: calc(var(--curato--layout--column-gutter) * 0.5 + 0.2em);
   font-size: 1.25em;
   transition-property: font-size, opacity;
-  transition-duration: var(--chipmunk--transition-duration);
+  transition-duration: var(--curato--transition-duration);
 
   &.previous {
-    right: calc(var(--chipmunk--layout--column-gutter) * 0.5 + 1em + #{spacer-fixed(0.5)});
+    right: calc(var(--curato--layout--column-gutter) * 0.5 + 1em + #{spacer-fixed(0.5)});
   }
 
   &.next {
-    right: calc(var(--chipmunk--layout--column-gutter) * 0.5);
+    right: calc(var(--curato--layout--column-gutter) * 0.5);
   }
 
   svg {

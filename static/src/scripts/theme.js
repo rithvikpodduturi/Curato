@@ -1,5 +1,5 @@
 /*!
- ** Project:      Chipmunk Theme
+ ** Project:      Curato Theme
  ** Author:       Piotr Kulpinski
  ** Author URI:   https://kulpinski.dev
  ** ------------------------------------

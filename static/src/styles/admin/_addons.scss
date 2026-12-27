@@ -2,48 +2,48 @@
 ** Admin / Addons
 ** ----------------------------------------------------------------------------- */
 
-.chipmunk__addons {
+.curato__addons {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.5em, 2.5vw, 3em);
 }
 
-.chipmunk__addons-item {
+.curato__addons-item {
   align-items: flex-start;
   gap: 1.5em;
   padding: 1.5em;
 }
 
-.chipmunk__addons-head {
+.curato__addons-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5em;
 }
 
-.chipmunk__addons-title {
+.curato__addons-title {
   margin: 0;
 }
 
-.chipmunk__addons-excerpt a {
+.curato__addons-excerpt a {
   white-space: nowrap;
 }
 
-.chipmunk__addons-cta {
+.curato__addons-cta {
   margin-top: auto;
 }
 
-.chipmunk__addons-error,
-.chipmunk__addons-warning {
+.curato__addons-error,
+.curato__addons-warning {
   display: flex;
   align-items: center;
   gap: 1em;
 }
 
-.chipmunk__addons-error {
-  color: var(--chipmunk--color--status-error) !important;
+.curato__addons-error {
+  color: var(--curato--color--status-error) !important;
 }
 
-.chipmunk__addons-warning {
-  color: var(--chipmunk--color--status-warning) !important;
+.curato__addons-warning {
+  color: var(--curato--color--status-warning) !important;
 }

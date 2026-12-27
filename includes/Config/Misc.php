@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Config;
+namespace Curato\Config;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * Miscellaneous config hooks
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Misc
 {

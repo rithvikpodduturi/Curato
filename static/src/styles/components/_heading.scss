@@ -30,7 +30,7 @@
   }
 
   small {
-    color: var(--chipmunk--color--gray);
+    color: var(--curato--color--gray);
   }
 }
 
@@ -38,7 +38,7 @@
   display: inline-block;
   cursor: pointer;
   opacity: 0.5;
-  transition: opacity var(--chipmunk--transition-duration);
+  transition: opacity var(--curato--transition-duration);
 
   &:hover,
   &:focus {

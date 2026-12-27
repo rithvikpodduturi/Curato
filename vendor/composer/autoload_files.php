@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    '45d7a640c15384e6f135680e4f4be8db' => $vendorDir . '/chipmunk-theme/almond/class-almond.php',
+    '7c77ba47f756a672d3c1fad4c55db502' => $vendorDir . '/curato-theme/almond/class-almond.php',
 );

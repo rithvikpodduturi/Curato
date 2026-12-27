@@ -19,10 +19,10 @@
 }
 
 .c-stats__item {
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
 
   a:hover {
-    color: var(--chipmunk--color--gray-dark);
+    color: var(--curato--color--gray-dark);
   }
 
   .u-icon {
@@ -61,19 +61,19 @@
 
   padding-left: 0.75em;
   padding-right: 0.75em;
-  border-color: var(--chipmunk--color--gray);
+  border-color: var(--curato--color--gray);
   font-size: inherit;
   backface-visibility: hidden;
 
   &:not(.is-active):hover {
-    color: var(--chipmunk--color--primary);
-    border-color: var(--chipmunk--color--primary);
+    color: var(--curato--color--primary);
+    border-color: var(--curato--color--primary);
   }
 
   &.is-active {
-    background-color: var(--chipmunk--color--primary);
+    background-color: var(--curato--color--primary);
     border-color: transparent;
-    color: var(--chipmunk--color--white);
+    color: var(--curato--color--white);
   }
 
   .u-icon {

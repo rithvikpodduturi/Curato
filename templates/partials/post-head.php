@@ -8,7 +8,7 @@
     </h2>
 <?php endif; ?>
 
-<?php Chipmunk\Helpers::get_template_part('partials/stats', [
+<?php Curato\Helpers::get_template_part('partials/stats', [
     'class' => 'c-entry__stats',
     'stats' => [
         'author' => [

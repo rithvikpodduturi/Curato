@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Members;
+namespace Curato\Addons\Members;
 
 /**
  * Initializes the plugin settings.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Settings
 {
@@ -28,7 +28,7 @@ class Settings
         add_action('admin_init', [$this, 'register_settings_init'], 20);
 
         // Output settings content
-        add_filter('chipmunk_settings_tabs', [$this, 'add_settings_tab']);
+        add_filter('curato_settings_tabs', [$this, 'add_settings_tab']);
     }
 
     /**
@@ -40,12 +40,12 @@ class Settings
         $pages = get_pages();
 
         $fields = [
-            'chipmunk_login_page_id'            => __('Login Page', 'chipmunk'),
-            'chipmunk_register_page_id'         => __('Register Page', 'chipmunk'),
-            'chipmunk_lost_password_page_id'    => __('Forgot Password Page', 'chipmunk'),
-            'chipmunk_reset_password_page_id'   => __('Reset Password Page', 'chipmunk'),
-            'chipmunk_profile_page_id'          => __('Profile Page', 'chipmunk'),
-            'chipmunk_dashboard_page_id'        => __('Dashboard Page', 'chipmunk'),
+            'curato_login_page_id'            => __('Login Page', 'curato'),
+            'curato_register_page_id'         => __('Register Page', 'curato'),
+            'curato_lost_password_page_id'    => __('Forgot Password Page', 'curato'),
+            'curato_reset_password_page_id'   => __('Reset Password Page', 'curato'),
+            'curato_profile_page_id'          => __('Profile Page', 'curato'),
+            'curato_dashboard_page_id'        => __('Dashboard Page', 'curato'),
         ];
 
         // If the option don't exist, create it.
@@ -56,7 +56,7 @@ class Settings
         // Register section
         add_settings_section(
             $setting_name . '_section',
-            __('Page Options', 'chipmunk'),
+            __('Page Options', 'curato'),
             null,
             $setting_name
         );
@@ -86,7 +86,7 @@ class Settings
 
         <select name="<?php echo esc_attr($args['option']); ?>[<?php echo esc_attr($args['field']); ?>]">
             <option value="">
-                <?php esc_html_e('Choose page', 'chipmunk'); ?>
+                <?php esc_html_e('Choose page', 'curato'); ?>
             </option>
 
             <?php foreach ($args['pages'] as $page) : ?>
@@ -123,8 +123,8 @@ class Settings
 
         <form action="options.php" method="post">
             <?php
-            settings_fields('chipmunk_members_pages');
-            do_settings_sections('chipmunk_members_pages');
+            settings_fields('curato_members_pages');
+            do_settings_sections('curato_members_pages');
             ?>
 
             <?php submit_button(); ?>

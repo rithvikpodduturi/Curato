@@ -2,10 +2,10 @@
 
 /**
  * Template Name: Layout - Normal Width
- * Chipmunk: Page Normal Width
+ * Curato: Page Normal Width
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_template_part('page');

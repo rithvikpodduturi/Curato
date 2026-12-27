@@ -1,6 +1,6 @@
 <?php
 $options = [
-    'display_as' => Chipmunk\Helpers::get_theme_option('display_collection_as'),
+    'display_as' => Curato\Helpers::get_theme_option('display_collection_as'),
 ];
 
 $tile_classes = [
@@ -10,16 +10,16 @@ $tile_classes = [
     'card_blank' => ['blank'],
 ];
 
-$tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['display_as']]);
+$tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['display_as']]);
 ?>
 
 <div class="<?php echo esc_attr($tile_class); ?>">
     <a href="<?php echo esc_url(get_term_link($collection->term_id)); ?>" class="c-tile__inner">
-        <?php if (!Chipmunk\Helpers::get_theme_option('disable_collection_thumbs') || $options['display_as'] == 'tile') : ?>
-            <?php $media_class = Chipmunk\Helpers::class_name('c-media', Chipmunk\Helpers::get_theme_option('resource_image_aspect_ratio')); ?>
+        <?php if (!Curato\Helpers::get_theme_option('disable_collection_thumbs') || $options['display_as'] == 'tile') : ?>
+            <?php $media_class = Curato\Helpers::class_name('c-media', Curato\Helpers::get_theme_option('resource_image_aspect_ratio')); ?>
 
             <div class="c-tile__image <?php echo esc_attr($media_class); ?>">
-                <?php if (!Chipmunk\Helpers::get_theme_option('disable_collection_thumbs')) : ?>
+                <?php if (!Curato\Helpers::get_theme_option('disable_collection_thumbs')) : ?>
                     <?php $collection_image = function_exists('get_field') ? get_field('_' . THEME_SLUG . '_collection_image', $collection) : null; ?>
 
                     <?php if (!empty($collection_image)) : ?>
@@ -28,10 +28,10 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
                         <?php
                         $resources = new WP_Query([
                             'posts_per_archive_page' => 3,
-                            'post_type'       => Chipmunk\Helpers::get_resource_post_type(),
+                            'post_type'       => Curato\Helpers::get_resource_post_type(),
                             'tax_query'       => [
                                 [
-                                    'taxonomy'    => Chipmunk\Helpers::get_collection_taxonomy(),
+                                    'taxonomy'    => Curato\Helpers::get_collection_taxonomy(),
                                     'field'       => 'term_id',
                                     'terms'       => $collection->term_id,
                                 ],
@@ -54,21 +54,21 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
             </div>
         <?php endif; ?>
 
-        <div class="c-tile__content<?php echo ($options['display_as'] == 'tile' ? (Chipmunk\Helpers::get_theme_option('disable_collection_thumbs') ? ' c-tile__content--primary' : ' c-tile__content--dimmed') : ''); ?>">
+        <div class="c-tile__content<?php echo ($options['display_as'] == 'tile' ? (Curato\Helpers::get_theme_option('disable_collection_thumbs') ? ' c-tile__content--primary' : ' c-tile__content--dimmed') : ''); ?>">
             <div class="c-tile__head">
                 <<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?> class="c-tile__title c-heading c-heading--h5">
                     <?php echo $collection->name; ?>
                 </<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?>>
 
                 <?php if ($options['display_as'] == 'tile') : ?>
-                    <p class="c-tile__copy"><?php esc_html_e('View this collection', 'chipmunk'); ?></p>
+                    <p class="c-tile__copy"><?php esc_html_e('View this collection', 'curato'); ?></p>
                 <?php elseif (!empty($collection->description)) : ?>
                     <p class="c-tile__copy"><?php echo esc_html($collection->description); ?></p>
                 <?php endif; ?>
             </div>
 
-            <?php if (!Chipmunk\Helpers::get_theme_option('disable_collection_stats')) : ?>
-                <?php Chipmunk\Helpers::get_template_part('partials/stats', [
+            <?php if (!Curato\Helpers::get_theme_option('disable_collection_stats')) : ?>
+                <?php Curato\Helpers::get_template_part('partials/stats', [
                     'class' => 'c-tile__stats',
                     'stats' => [
                         'count-collections' => [

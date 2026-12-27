@@ -11,7 +11,7 @@ $grid-columns: (
 .c-tile {
   display: flex;
   position: relative;
-  transition: opacity var(--chipmunk--transition-duration);
+  transition: opacity var(--curato--transition-duration);
 
   &--wide {
     grid-column: 1 / -1;
@@ -19,7 +19,7 @@ $grid-columns: (
 
   .flickity-enabled & {
     width: 100%;
-    padding: calc(var(--chipmunk--layout--column-gutter) * 0.5);
+    padding: calc(var(--curato--layout--column-gutter) * 0.5);
 
     &:not(.c-tile--wide) {
       @include bp(md) {
@@ -39,7 +39,7 @@ $grid-columns: (
 
 .c-tile__list {
   display: grid;
-  gap: var(--chipmunk--layout--column-gutter);
+  gap: var(--curato--layout--column-gutter);
 
   // Grid variants
   @each $breakpoint, $columns in $grid-columns {
@@ -68,8 +68,8 @@ $grid-columns: (
 
   &.flickity-enabled {
     display: block;
-    width: calc(100% + var(--chipmunk--layout--column-gutter));
-    margin: calc(var(--chipmunk--layout--column-gutter) * -0.5);
+    width: calc(100% + var(--curato--layout--column-gutter));
+    margin: calc(var(--curato--layout--column-gutter) * -0.5);
   }
 
   .flickity-viewport {
@@ -91,8 +91,8 @@ $grid-columns: (
 
   .c-tile--card &,
   .c-tile--wide & {
-    background-color: var(--chipmunk--color--section);
-    border-radius: var(--chipmunk--border-radius);
+    background-color: var(--curato--color--section);
+    border-radius: var(--curato--border-radius);
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
 
@@ -106,8 +106,8 @@ $grid-columns: (
 
 .c-tile__image {
   position: relative;
-  background-color: var(--chipmunk--color--gray-light);
-  transition: opacity var(--chipmunk--transition-duration);
+  background-color: var(--curato--color--gray-light);
+  transition: opacity var(--curato--transition-duration);
 
   &:not([class*='c-media--']) {
     aspect-ratio: 4 / 3;
@@ -117,7 +117,7 @@ $grid-columns: (
   > svg,
   > video,
   > iframe {
-    transition: transform var(--chipmunk--transition-duration) ease-in-out 0.05s;
+    transition: transform var(--curato--transition-duration) ease-in-out 0.05s;
 
     &:not(:first-child) {
       position: absolute;
@@ -146,17 +146,17 @@ $grid-columns: (
   }
 
   .c-tile--card &:not(:empty) {
-    margin: var(--chipmunk--layout--tile-padding);
+    margin: var(--curato--layout--tile-padding);
     margin-bottom: 0;
   }
 
   .c-tile--wide &:not(:empty) {
-    margin: var(--chipmunk--layout--tile-padding);
+    margin: var(--curato--layout--tile-padding);
     margin-bottom: 0;
 
     @include bp(md) {
       width: 40%;
-      margin-bottom: var(--chipmunk--layout--tile-padding);
+      margin-bottom: var(--curato--layout--tile-padding);
       margin-right: 0;
     }
 
@@ -169,7 +169,7 @@ $grid-columns: (
     content: '';
     position: absolute;
     inset: 0;
-    background-color: var(--chipmunk--color--primary);
+    background-color: var(--curato--color--primary);
     opacity: 0.05;
   }
 }
@@ -181,7 +181,7 @@ $grid-columns: (
   gap: spacer-fixed(1);
   flex: 1;
   padding: spacer-fixed(1);
-  color: var(--chipmunk--color--black);
+  color: var(--curato--color--black);
 
   @include bp(md) {
     padding: spacer-fixed(1.5);
@@ -189,18 +189,18 @@ $grid-columns: (
 
   &--dimmed {
     background-color: rgba(0 0 0 / 0.75);
-    color: var(--chipmunk--color--white);
+    color: var(--curato--color--white);
   }
 
   &--primary {
-    background-color: var(--chipmunk--color--primary);
-    color: var(--chipmunk--color--white);
+    background-color: var(--curato--color--primary);
+    color: var(--curato--color--white);
   }
 
   .c-tile--tile & {
     position: absolute;
     inset: 0;
-    z-index: var(--chipmunk--layer--base);
+    z-index: var(--curato--layer--base);
   }
 
   .c-tile--card &:not(:first-child) {
@@ -264,7 +264,7 @@ $grid-columns: (
   opacity: 0.66;
   cursor: pointer;
   vertical-align: middle;
-  transition: opacity var(--chipmunk--transition-duration);
+  transition: opacity var(--curato--transition-duration);
   transform: translateY(0.5em);
 
   .u-icon {
@@ -316,9 +316,9 @@ $grid-columns: (
 
   [href]:hover &,
   &[href]:hover {
-    background-color: var(--chipmunk--color--primary);
+    background-color: var(--curato--color--primary);
     border-color: transparent;
-    color: var(--chipmunk--color--white);
+    color: var(--curato--color--white);
   }
 }
 
@@ -326,19 +326,19 @@ $grid-columns: (
   position: absolute;
   bottom: 2rem;
   left: 2rem;
-  z-index: var(--chipmunk--layer--base);
+  z-index: var(--curato--layer--base);
   padding: 0.5em 0.75em;
-  background-color: var(--chipmunk--color--gray);
-  border-radius: var(--chipmunk--button--border-radius);
-  color: var(--chipmunk--color--white);
+  background-color: var(--curato--color--gray);
+  border-radius: var(--curato--button--border-radius);
+  color: var(--curato--color--white);
   font-size: 0.75em;
   line-height: 1;
 
   &--publish {
-    background-color: var(--chipmunk--color--status-success);
+    background-color: var(--curato--color--status-success);
   }
 
   &--trash {
-    background-color: var(--chipmunk--color--status-error);
+    background-color: var(--curato--color--status-error);
   }
 }

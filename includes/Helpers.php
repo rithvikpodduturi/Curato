@@ -1,15 +1,15 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
-use Chipmunk\Customizer;
-use Chipmunk\Settings\Addons;
+use Curato\Customizer;
+use Curato\Settings\Addons;
 
 /**
  * Theme specific helpers.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Helpers
 {
@@ -25,7 +25,7 @@ class Helpers
     }
 
     /**
-     * Check if Chipmunk addon is enabled
+     * Check if Curato addon is enabled
      * (All addons are now freely available)
      *
      * @param string $addon   Addon slug
@@ -194,7 +194,7 @@ class Helpers
             $notices[] = [
                 'type' => 'error',
                 'message' => sprintf(
-                    __('Chipmunk requires PHP %1$s or greater. You have %2$s.', 'chipmunk'),
+                    __('Curato requires PHP %1$s or greater. You have %2$s.', 'curato'),
                     $php_min_version,
                     $php_version
                 ),
@@ -205,7 +205,7 @@ class Helpers
             $notices[] = [
                 'type' => 'error',
                 'message' => sprintf(
-                    __('Chipmunk requires WordPress %1$s or greater. You have %2$s.', 'chipmunk'),
+                    __('Curato requires WordPress %1$s or greater. You have %2$s.', 'curato'),
                     $wp_min_version,
                     $wp_version
                 ),
@@ -334,7 +334,7 @@ class Helpers
     public static function get_og_title()
     {
         if (!self::get_theme_option('disable_og_branding')) {
-            $title = sprintf(esc_html__('%s on %s', 'chipmunk'), get_the_title(), get_bloginfo('name'));
+            $title = sprintf(esc_html__('%s on %s', 'curato'), get_the_title(), get_bloginfo('name'));
         } else {
             $title = get_the_title();
         }
@@ -457,9 +457,9 @@ class Helpers
         $count = count($terms);
 
         // Max length of post term (set 0 to display full term)
-        $term_max_length = apply_filters('chipmunk_term_max_length', 25);
+        $term_max_length = apply_filters('curato_term_max_length', 25);
 
-        if ($args['quantity'] > 0 && $args['quantity'] < $count && apply_filters('chipmunk_shuffle_terms', false)) {
+        if ($args['quantity'] > 0 && $args['quantity'] < $count && apply_filters('curato_shuffle_terms', false)) {
             shuffle($terms);
         }
 
@@ -577,11 +577,11 @@ class Helpers
                     </div>
 
                     <div class="c-comment__reply">
-                        <?php comment_reply_link(array_merge($args, ['reply_text' => self::get_template_part('partials/icon', ['icon' => 'reply'], false) . esc_html__('Reply', 'chipmunk'), 'depth' => $depth, 'max_depth' => $args['max_depth']])); ?>
+                        <?php comment_reply_link(array_merge($args, ['reply_text' => self::get_template_part('partials/icon', ['icon' => 'reply'], false) . esc_html__('Reply', 'curato'), 'depth' => $depth, 'max_depth' => $args['max_depth']])); ?>
                     </div>
 
                     <?php if (!$comment->comment_approved) : ?>
-                        <p class="c-comment__note"><?php esc_html_e('Your comment is awaiting moderation.', 'chipmunk'); ?></p>
+                        <p class="c-comment__note"><?php esc_html_e('Your comment is awaiting moderation.', 'curato'); ?></p>
                     <?php endif; ?>
                 </div>
             </article>

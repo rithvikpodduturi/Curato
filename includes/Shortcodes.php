@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
 /**
  * Custom shortcodes
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Shortcodes
 {
@@ -17,8 +17,8 @@ class Shortcodes
      */
     function __construct()
     {
-        add_shortcode('chipmunk-counter', [$this, 'render_counter']);
-        add_shortcode('chipmunk-submit', [$this, 'render_submit']);
+        add_shortcode('curato-counter', [$this, 'render_counter']);
+        add_shortcode('curato-submit', [$this, 'render_submit']);
     }
 
     /**
@@ -70,11 +70,11 @@ class Shortcodes
 
         ob_start();
 
-        do_action('chipmunk_shortcode_template_before_' . $template_name);
+        do_action('curato_shortcode_template_before_' . $template_name);
 
         Helpers::get_template_part('shortcodes/' . $template_name, ['attributes' => $attributes]);
 
-        do_action('chipmunk_shortcode_template_after_' . $template_name);
+        do_action('curato_shortcode_template_after_' . $template_name);
 
         return trim(ob_get_clean());
     }

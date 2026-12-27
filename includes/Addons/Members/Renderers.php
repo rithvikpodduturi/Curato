@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Members;
+namespace Curato\Addons\Members;
 
 /**
  * Initializes the plugin renderers.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Renderers
 {
@@ -18,12 +18,12 @@ class Renderers
     public function __construct()
     {
         // Shortcodes
-        add_shortcode('chipmunk-login-form', [$this, 'render_login_form']);
-        add_shortcode('chipmunk-register-form', [$this, 'render_register_form']);
-        add_shortcode('chipmunk-lost-password-form', [$this, 'render_lost_password_form']);
-        add_shortcode('chipmunk-reset-password-form', [$this, 'render_reset_password_form']);
-        add_shortcode('chipmunk-profile-form', [$this, 'render_profile_form']);
-        add_shortcode('chipmunk-dashboard', [$this, 'render_dashboard']);
+        add_shortcode('curato-login-form', [$this, 'render_login_form']);
+        add_shortcode('curato-register-form', [$this, 'render_register_form']);
+        add_shortcode('curato-lost-password-form', [$this, 'render_lost_password_form']);
+        add_shortcode('curato-reset-password-form', [$this, 'render_reset_password_form']);
+        add_shortcode('curato-profile-form', [$this, 'render_profile_form']);
+        add_shortcode('curato-dashboard', [$this, 'render_dashboard']);
     }
 
     /**
@@ -55,7 +55,7 @@ class Renderers
         }
 
         // Render form template
-        return \Chipmunk\Helpers::get_template_part('addons/members/login-form', $attributes);
+        return \Curato\Helpers::get_template_part('addons/members/login-form', $attributes);
     }
 
     /**
@@ -86,7 +86,7 @@ class Renderers
         }
 
         // Render form template
-        return \Chipmunk\Helpers::get_template_part('addons/members/register-form', $attributes);
+        return \Curato\Helpers::get_template_part('addons/members/register-form', $attributes);
     }
 
     /**
@@ -117,7 +117,7 @@ class Renderers
         }
 
         // Render form template
-        return \Chipmunk\Helpers::get_template_part('addons/members/lost-password-form', $attributes);
+        return \Curato\Helpers::get_template_part('addons/members/lost-password-form', $attributes);
     }
 
     /**
@@ -151,7 +151,7 @@ class Renderers
         }
 
         // Render form template
-        return \Chipmunk\Helpers::get_template_part('addons/members/reset-password-form', $attributes);
+        return \Curato\Helpers::get_template_part('addons/members/reset-password-form', $attributes);
     }
 
     /**
@@ -192,7 +192,7 @@ class Renderers
         }
 
         // Render form template
-        return \Chipmunk\Helpers::get_template_part('addons/members/profile-form', $attributes);
+        return \Curato\Helpers::get_template_part('addons/members/profile-form', $attributes);
     }
 
     /**
@@ -215,6 +215,6 @@ class Renderers
         ]);
 
         // Render form template
-        return \Chipmunk\Helpers::get_template_part('addons/members/dashboard', $attributes);
+        return \Curato\Helpers::get_template_part('addons/members/dashboard', $attributes);
     }
 }

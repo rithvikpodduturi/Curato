@@ -1,6 +1,6 @@
 {
-  "name": "chipmunk-theme/chipmunk-theme",
-  "homepage": "https://chipmunktheme.com/",
+  "name": "curato-theme/curato-theme",
+  "homepage": "https://github.com/rithvikpodduturi/Curato",
   "description": "A WordPress Theme for Content Curation",
   "authors": [
     {
@@ -10,10 +10,10 @@
   ],
   "autoload": {
     "psr-4": {
-      "Chipmunk\\": "includes"
+      "Curato\\": "includes"
     },
     "files": [
-      "vendor/chipmunk-theme/almond/class-almond.php"
+      "vendor/curato-theme/almond/class-almond.php"
     ]
   },
   "repositories": [
@@ -23,7 +23,7 @@
     }
   ],
   "require": {
-    "chipmunk-theme/almond": "dev-master",
+    "curato-theme/almond": "dev-master",
     "wpengine/advanced-custom-fields-pro": "^6.0"
   },
   "config": {

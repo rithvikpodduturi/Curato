@@ -15,11 +15,11 @@
 
 .c-menu-secondary__link {
   display: inline-block;
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
 
   &[href]:hover,
   &[title]:hover,
   &[type]:hover {
-    color: var(--chipmunk--color--black);
+    color: var(--curato--color--black);
   }
 }

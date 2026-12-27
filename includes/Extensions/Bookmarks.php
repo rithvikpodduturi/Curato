@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Extensions;
+namespace Curato\Extensions;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * Bookmarks class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Bookmarks
 {
@@ -31,7 +31,7 @@ class Bookmarks
      *
      * @var string
      */
-    public static $db_key = '_chipmunk_bookmark';
+    public static $db_key = '_curato_bookmark';
 
     /**
      * Create a new bookmarks object
@@ -62,9 +62,9 @@ class Bookmarks
 
         if ($bookmarked) {
             $class = $class . ' is-active';
-            $title = esc_html__('Remove bookmark', 'chipmunk');
+            $title = esc_html__('Remove bookmark', 'curato');
         } else {
-            $title = esc_html__('Bookmark', 'chipmunk');
+            $title = esc_html__('Bookmark', 'curato');
         }
 
         $button = "<span class='$class' title='$title' data-action='$action' data-action-event='click' data-action-post-id='$this->post_id'>$content</span>";
@@ -118,7 +118,7 @@ class Bookmarks
     private function get_content($active)
     {
         $icon = Helpers::get_template_part('partials/icon', ['icon' => 'bookmark'], false);
-        $label = $active ? __('Bookmarked', 'chipmunk') : __('Bookmark', 'chipmunk');
+        $label = $active ? __('Bookmarked', 'curato') : __('Bookmark', 'curato');
 
         return '<span>' . $icon . $label . '</span>';
     }
@@ -132,7 +132,7 @@ class Bookmarks
     {
         // Check required attributes
         if (!$this->post_id || !$this->user_id) {
-            wp_send_json_error(__('Not permitted.', 'chipmunk'));
+            wp_send_json_error(__('Not permitted.', 'curato'));
         }
 
         // Set proper Post meta values

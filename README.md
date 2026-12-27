@@ -1,14 +1,14 @@
-# Chipmunk Theme
+# Curato Theme
  
 <p>
   <strong>A free and open-source WordPress theme for directory websites</strong>
 </p>
  
 <p>
-  <a href="https://github.com/chipmunktheme/chipmunk/blob/main/LICENSE">
+  <a href="https://github.com/rithvikpodduturi/Curato/blob/main/LICENSE">
       <img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License">
     </a>
-    <a href="https://github.com/chipmunktheme/chipmunk/releases">
+    <a href="https://github.com/rithvikpodduturi/Curato/releases">
       <img src="https://img.shields.io/badge/version-2.0.0-green.svg" alt="Version">
     </a>
   </p>
@@ -17,9 +17,9 @@
  
 ## Overview
  
-Chipmunk is a clean, modern WordPress theme built specifically for **content curation websites**. Whether you're building a marketing resource hub, establishing authority in your niche, or creating a community-driven collection, Chipmunk makes it ridiculously easy—no coding skills required.
+Curato is a clean, modern WordPress theme built specifically for **content curation websites**. Whether you're building a marketing resource hub, establishing authority in your niche, or creating a community-driven collection, Curato makes it ridiculously easy—no coding skills required.
  
-Built with professional development practices and optimized for speed, Chipmunk combines powerful curation features with a highly customizable interface that both site owners and visitors will love.
+Built with professional development practices and optimized for speed, Curato combines powerful curation features with a highly customizable interface that both site owners and visitors will love.
  
 ## Features
 
@@ -51,8 +51,8 @@ Built with professional development practices and optimized for speed, Chipmunk 
  
 1. **Download the theme**
    ```bash
-      git clone https://github.com/chipmunktheme/chipmunk.git
-      cd chipmunk
+      git clone https://github.com/rithvikpodduturi/Curato.git
+      cd curato
       ```
     
 2. **Install PHP dependencies**
@@ -66,7 +66,7 @@ Built with professional development practices and optimized for speed, Chipmunk 
       > ```
     
 3. **Upload to WordPress**
-   - Copy the entire theme folder to `wp-content/themes/chipmunk`
+   - Copy the entire theme folder to `wp-content/themes/curato`
       - Activate the theme in WordPress Admin → Appearance → Themes
     
 4. **Configure the theme**
@@ -102,7 +102,7 @@ The theme comes with pre-built assets in `static/dist/`, so you can use it immed
    ```
 
 2. **PHP / Vendor dependencies**
-   This repository commits `vendor/` (including `chipmunk-theme/almond` and `advanced-custom-fields-pro`), so you do **not** need to run `composer install` unless you are intentionally updating PHP packages (which requires an ACF Pro license key).
+   This repository commits `vendor/` (including `curato-theme/almond` and `advanced-custom-fields-pro`), so you do **not** need to run `composer install` unless you are intentionally updating PHP packages (which requires an ACF Pro license key).
 
 3. **Activate the theme**
    - Log in to WordPress Admin
@@ -116,11 +116,11 @@ The theme uses a root-level Node build pipeline ([`scripts/build.mjs`](scripts/b
 - `npm run build` - Compile SCSS, bundle/minify JS, copy static assets, and regenerate `static/dist/manifest.json` + `static/dist/entrypoints.json`
 - `npm run watch` - Watch `static/src/` and rebuild automatically on change
 
-> **Note:** `vendor/chipmunk-theme/almond/gulpfile.js` is an upstream legacy Gulp 3 build file for Almond itself and does **not** build this theme's `static/src/` assets.
+> **Note:** `vendor/curato-theme/almond/gulpfile.js` is an upstream legacy Gulp 3 build file for Almond itself and does **not** build this theme's `static/src/` assets.
 
 ### Custom Post Type & Taxonomy Slugs (Zero-Migration Support)
 
-By default, Curato registers `resource`, `resource-collection`, and `resource-tag`. To match an existing directory site (e.g., `tools` / `tool-category` on a site migrating from JetEngine or CPT UI), configure them under **WordPress Admin → Chipmunk → Directory** or define constants in `wp-config.php`:
+By default, Curato registers `resource`, `resource-collection`, and `resource-tag`. To match an existing directory site (e.g., `tools` / `tool-category` on a site migrating from JetEngine or CPT UI), configure them under **WordPress Admin → Curato → Directory** or define constants in `wp-config.php`:
 
 ```php
 define('CURATO_RESOURCE_POST_TYPE', 'tools');
@@ -135,7 +135,7 @@ After changing slugs, go to **Settings → Permalinks** and click **Save Changes
 ### File Structure
  
 ```
-chipmunk/
+curato/
 ├── includes/                   # PHP classes (PSR-4 autoloaded)
 │   ├── Setup.php              # Theme initialization
 │   ├── Assets.php             # Asset management
@@ -164,7 +164,7 @@ chipmunk/
 │       └── manifest.json    # Asset version map
 │
 ├── vendor/                    # Composer dependencies
-│   └── chipmunk-theme/
+│   └── curato-theme/
 │       └── almond/           # Build system
 │           ├── gulpfile.js
 │           └── package.json
@@ -236,8 +236,8 @@ The theme registers a custom post type called "Resources" with:
  
 Available shortcodes:
  
-- `[chipmunk-counter]` - Display resource counter
-- `[chipmunk-submit]` - Display submission form
+- `[curato-counter]` - Display resource counter
+- `[curato-submit]` - Display submission form
  
 ## Customization
  
@@ -285,7 +285,7 @@ Available shortcodes:
 ### From Git
  
 ```bash
-cd wp-content/themes/chipmunk
+cd wp-content/themes/curato
 git pull origin main
 composer install --no-dev
 ```
@@ -336,15 +336,15 @@ We welcome contributions from the community! Here's how you can help:
 - **Suggest features** - Share your ideas for improvements
 - **Submit pull requests** - Fix bugs or add features
 - **Improve documentation** - Help make these docs better
-- **Share feedback** - Let us know how you're using Chipmunk
+- **Share feedback** - Let us know how you're using Curato
  
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
  
 ## Support
  
 - **Documentation** - You're reading it!
-- **Issues** - [GitHub Issues](https://github.com/chipmunktheme/chipmunk/issues)
-- **Discussions** - [GitHub Discussions](https://github.com/chipmunktheme/chipmunk/discussions)
+- **Issues** - [GitHub Issues](https://github.com/rithvikpodduturi/Curato/issues)
+- **Discussions** - [GitHub Discussions](https://github.com/rithvikpodduturi/Curato/discussions)
  
 ## Credits
  
@@ -362,7 +362,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduc
  
 ## License
  
-Chipmunk Theme is open-source software licensed under the [GNU General Public License v3.0](LICENSE).
+Curato Theme is open-source software licensed under the [GNU General Public License v3.0](LICENSE).
  
 You are free to use, modify, and distribute this theme under the terms of the GPL-3.0 license.
  
@@ -373,7 +373,7 @@ See [CHANGELOG.md](CHANGELOG.md) for a detailed version history.
 ---
  
 <p align="center">
-    <a href="https://github.com/chipmunktheme/chipmunk">GitHub</a> •
-    <a href="https://github.com/chipmunktheme/chipmunk/issues">Issues</a> •
-    <a href="https://github.com/chipmunktheme/chipmunk/discussions">Discussions</a>
+    <a href="https://github.com/rithvikpodduturi/Curato">GitHub</a> •
+    <a href="https://github.com/rithvikpodduturi/Curato/issues">Issues</a> •
+    <a href="https://github.com/rithvikpodduturi/Curato/discussions">Discussions</a>
   </p>

@@ -4,14 +4,14 @@
 
 %caption {
   margin: spacer-clamped(1) 0 0;
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
   font-size: 0.875em;
   word-wrap: break-word;
 }
 
 %caption-indented {
-  margin-left: var(--chipmunk--layout--container-gutter);
-  margin-right: var(--chipmunk--layout--container-gutter);
+  margin-left: var(--curato--layout--container-gutter);
+  margin-right: var(--curato--layout--container-gutter);
 }
 
 %caption-quote {

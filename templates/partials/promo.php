@@ -1,19 +1,19 @@
 <?php
-$ad_image_lg = Chipmunk\Helpers::get_theme_option('ad_image_lg');
-$ad_image_md = Chipmunk\Helpers::get_theme_option('ad_image_md');
-$ad_image_sm = Chipmunk\Helpers::get_theme_option('ad_image_sm');
-$ad_link = Chipmunk\Helpers::get_theme_option('ad_link');
-$ad_code = Chipmunk\Helpers::get_theme_option('ad_code');
+$ad_image_lg = Curato\Helpers::get_theme_option('ad_image_lg');
+$ad_image_md = Curato\Helpers::get_theme_option('ad_image_md');
+$ad_image_sm = Curato\Helpers::get_theme_option('ad_image_sm');
+$ad_link = Curato\Helpers::get_theme_option('ad_link');
+$ad_code = Curato\Helpers::get_theme_option('ad_code');
 
-$enabled = !Chipmunk\Helpers::get_theme_option('disable_ads');
-$enabled_home = (is_front_page() || !Chipmunk\Helpers::get_theme_option('ads_only_home'));
+$enabled = !Curato\Helpers::get_theme_option('disable_ads');
+$enabled_home = (is_front_page() || !Curato\Helpers::get_theme_option('ads_only_home'));
 
 $has_image = (!empty($ad_image_lg) || !empty($ad_image_md) || !empty($ad_image_sm));
 $has_content = ($has_image || !empty($ad_code));
 ?>
 
 <?php if ($enabled && $enabled_home && $has_content) : ?>
-    <div class="<?php echo Chipmunk\Helpers::class_name('l-section', ['theme-light', 'compact', 'sticky']); ?>">
+    <div class="<?php echo Curato\Helpers::class_name('l-section', ['theme-light', 'compact', 'sticky']); ?>">
         <div class="l-container">
             <?php if ($has_image && !empty($ad_link)) : ?>
 

@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Addons;
+namespace Curato\Addons;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * Adds a 5-star rating system to the theme
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Ratings
 {
@@ -31,7 +31,7 @@ class Ratings
     private $order_id = 1;
 
     /**
-     * Allowed post types supporting ChipmunkRatings
+     * Allowed post types supporting CuratoRatings
      *
      * @since 1.0
      * @var array
@@ -71,7 +71,7 @@ class Ratings
     private function hooks()
     {
         add_action('init', [$this, 'setup_addon']);
-        add_filter('chipmunk_settings_addons', [$this, 'add_settings_addon']);
+        add_filter('curato_settings_addons', [$this, 'add_settings_addon']);
     }
 
     /**
@@ -106,7 +106,7 @@ class Ratings
             '_' . THEME_SLUG . '_rating_rank'    => 0,
         ];
 
-        return \Chipmunk\Helpers::add_post_meta($post_ID, $defaut_values, $allowed_types);
+        return \Curato\Helpers::add_post_meta($post_ID, $defaut_values, $allowed_types);
     }
 
     /**

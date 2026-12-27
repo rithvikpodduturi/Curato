@@ -1,10 +1,10 @@
 <?php
-$tile_class = Chipmunk\Helpers::class_name('c-tile', ['blank']);
+$tile_class = Curato\Helpers::class_name('c-tile', ['blank']);
 ?>
 
 <div class="<?php echo esc_attr($tile_class); ?>">
     <div class="c-tile__inner">
-        <?php $media_class = Chipmunk\Helpers::class_name('c-media', Chipmunk\Helpers::get_theme_option('post_image_aspect_ratio')); ?>
+        <?php $media_class = Curato\Helpers::class_name('c-media', Curato\Helpers::get_theme_option('post_image_aspect_ratio')); ?>
 
         <a href="<?php the_permalink(); ?>" class="c-tile__image <?php echo esc_attr($media_class); ?>">
             <?php if (has_post_thumbnail()) : ?>
@@ -21,7 +21,7 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', ['blank']);
                 <p class="c-tile__copy"><?php echo esc_html(get_the_excerpt()); ?></p>
             </div>
 
-            <?php Chipmunk\Helpers::get_template_part('partials/stats', [
+            <?php Curato\Helpers::get_template_part('partials/stats', [
                 'class' => 'c-tile__stats',
                 'stats' => [
                     'terms' => [
@@ -36,7 +36,7 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', ['blank']);
             ]); ?>
 
             <a href="<?php the_permalink(); ?>" class="c-tile__button c-button c-button--primary-outline u-visible-lg-block">
-                <?php esc_html_e('Read more', 'chipmunk'); ?>
+                <?php esc_html_e('Read more', 'curato'); ?>
             </a>
         </div>
     </div>

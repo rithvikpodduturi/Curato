@@ -5,13 +5,13 @@
 @mixin dropdown($margin, $theme: 'dark', $position: 'left', $offset: 1.5rem) {
   position: absolute;
   top: calc(100% + #{$offset});
-  z-index: var(--chipmunk--layer--dropdown);
+  z-index: var(--curato--layer--dropdown);
   padding-top: 0.5em;
   padding-bottom: 0.5em;
-  background-color: if($theme == 'dark', var(--chipmunk--color--black), var(--chipmunk--color--section));
-  border-radius: var(--chipmunk--border-radius);
-  border: 1px solid if($theme == 'dark', transparent, var(--chipmunk--color--gray-lighter));
-  color: if($theme == 'dark', var(--chipmunk--color--section), var(--chipmunk--color--black));
+  background-color: if($theme == 'dark', var(--curato--color--black), var(--curato--color--section));
+  border-radius: var(--curato--border-radius);
+  border: 1px solid if($theme == 'dark', transparent, var(--curato--color--gray-lighter));
+  color: if($theme == 'dark', var(--curato--color--section), var(--curato--color--black));
   font-size: 1.4rem;
   opacity: 0;
   pointer-events: none;
@@ -45,8 +45,8 @@
 
   &::after {
     border: 0.75rem solid transparent;
-    border-bottom-color: if($theme == 'dark', var(--chipmunk--color--black), var(--chipmunk--color--section));
-    filter: drop-shadow(0 -1px 0 if($theme == 'dark', transparent, var(--chipmunk--color--gray-lighter)));
+    border-bottom-color: if($theme == 'dark', var(--curato--color--black), var(--curato--color--section));
+    filter: drop-shadow(0 -1px 0 if($theme == 'dark', transparent, var(--curato--color--gray-lighter)));
 
     @if ($position == 'left') {
       left: $margin;
@@ -94,14 +94,14 @@
 
       @if ($position == 'left') {
         left: -$offset;
-        border-right-color: if($theme == 'dark', var(--chipmunk--color--black), var(--chipmunk--color--section));
-        filter: drop-shadow(-1px 0 0 if($theme == 'dark', transparent, var(--chipmunk--color--gray-lighter)));
+        border-right-color: if($theme == 'dark', var(--curato--color--black), var(--curato--color--section));
+        filter: drop-shadow(-1px 0 0 if($theme == 'dark', transparent, var(--curato--color--gray-lighter)));
       }
 
       @if ($position == 'right') {
         right: -$offset;
-        border-left-color: if($theme == 'dark', var(--chipmunk--color--black), var(--chipmunk--color--section));
-        filter: drop-shadow(1px 0 0 if($theme == 'dark', transparent, var(--chipmunk--color--gray-lighter)));
+        border-left-color: if($theme == 'dark', var(--curato--color--black), var(--curato--color--section));
+        filter: drop-shadow(1px 0 0 if($theme == 'dark', transparent, var(--curato--color--gray-lighter)));
       }
     }
   }

@@ -7,46 +7,46 @@ namespace Composer\Autoload;
 class ComposerStaticInita89c6001e0a9c11056c9c98b07d4a1a9
 {
     public static $files = array (
-        '45d7a640c15384e6f135680e4f4be8db' => __DIR__ . '/..' . '/chipmunk-theme/almond/class-almond.php',
+        '7c77ba47f756a672d3c1fad4c55db502' => __DIR__ . '/..' . '/curato-theme/almond/class-almond.php',
     );
 
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Psr\\Log\\' => 8,
             'ProteusThemes\\WPContentImporter2\\' => 33,
         ),
-        'M' => 
+        'M' =>
         array (
             'Monolog\\' => 8,
         ),
-        'C' => 
+        'C' =>
         array (
+            'Curato\\' => 7,
             'Composer\\Installers\\' => 20,
-            'Chipmunk\\' => 9,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'ProteusThemes\\WPContentImporter2\\' => 
+        'ProteusThemes\\WPContentImporter2\\' =>
         array (
             0 => __DIR__ . '/..' . '/proteusthemes/wp-content-importer-v2/src',
         ),
-        'Monolog\\' => 
+        'Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Composer\\Installers\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
-        ),
-        'Chipmunk\\' => 
+        'Curato\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
+        ),
+        'Composer\\Installers\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
         ),
     );
 

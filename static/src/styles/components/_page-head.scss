@@ -5,8 +5,8 @@
 .c-page-head {
   @extend %bordered-box;
 
-  z-index: var(--chipmunk--layer--head);
-  background-color: var(--chipmunk--color--section);
+  z-index: var(--curato--layer--head);
+  background-color: var(--curato--color--section);
 
   &.is-sticky {
     position: sticky;
@@ -24,7 +24,7 @@
 
 .c-page-head__inner {
   position: relative;
-  z-index: var(--chipmunk--layer--head);
+  z-index: var(--curato--layer--head);
   padding-top: spacer-clamped(1.5);
   padding-bottom: spacer-clamped(1.5);
   position: relative;
@@ -32,26 +32,26 @@
   align-items: center;
   justify-content: space-between;
   gap: spacer-clamped(2);
-  min-height: var(--chipmunk--logo-height);
+  min-height: var(--curato--logo-height);
 }
 
 .c-page-head__logo {
   flex-shrink: 0;
-  color: var(--chipmunk--color--primary);
+  color: var(--curato--color--primary);
   font-weight: bold;
 
   a {
     display: block;
 
     &:hover {
-      color: var(--chipmunk--color--black);
+      color: var(--curato--color--black);
     }
   }
 
   img {
     display: inline-block;
     width: auto;
-    height: var(--chipmunk--logo-height);
+    height: var(--curato--logo-height);
     vertical-align: middle;
   }
 }
@@ -67,15 +67,15 @@
 .c-page-head__search {
   position: absolute;
   inset: -100% 0 100%;
-  z-index: var(--chipmunk--layer--base);
+  z-index: var(--curato--layer--base);
   display: flex;
   align-items: center;
   gap: spacer-fixed();
-  background-color: var(--chipmunk--color--section);
+  background-color: var(--curato--color--section);
   opacity: 0;
   pointer-events: none;
   transition-property: bottom, top, opacity;
-  transition-duration: calc(var(--chipmunk--transition-duration) * 1.5);
+  transition-duration: calc(var(--curato--transition-duration) * 1.5);
 
   .has-search-open & {
     top: 0;

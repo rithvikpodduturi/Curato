@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Config;
+namespace Curato\Config;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * Admin config hooks
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Admin
 {
@@ -32,7 +32,7 @@ class Admin
      */
     public static function display_admin_notices()
     {
-        $notices = apply_filters('chipmunk_admin_notices', Helpers::check_requirements());
+        $notices = apply_filters('curato_admin_notices', Helpers::check_requirements());
 
         foreach ($notices as $notice) { ?>
             <div class="notice notice-<?php echo esc_attr($notice['type'] ?? 'error'); ?>">
@@ -48,13 +48,13 @@ class Admin
      */
     public static function add_resource_permalink_setting()
     {
-        if (isset($_POST['chipmunk_resource_cpt_base'])) {
-            update_option('chipmunk_resource_cpt_base', sanitize_title(wp_unslash($_POST['chipmunk_resource_cpt_base'])));
+        if (isset($_POST['curato_resource_cpt_base'])) {
+            update_option('curato_resource_cpt_base', sanitize_title(wp_unslash($_POST['curato_resource_cpt_base'])));
         }
 
         add_settings_field(
-            'chipmunk_resource_cpt_base',
-            __('Resource base', 'chipmunk'),
+            'curato_resource_cpt_base',
+            __('Resource base', 'curato'),
             [self::class, 'add_resource_permalink_setting_callback'],
             'permalink',
             'optional'
@@ -63,8 +63,8 @@ class Admin
 
     public static function add_resource_permalink_setting_callback()
     {
-        $value = get_option('chipmunk_resource_cpt_base');
-        echo '<input type="text" value="' . esc_attr($value) . '" name="chipmunk_resource_cpt_base" id="chipmunk_resource_cpt_base" class="regular-text code" />';
+        $value = get_option('curato_resource_cpt_base');
+        echo '<input type="text" value="' . esc_attr($value) . '" name="curato_resource_cpt_base" id="curato_resource_cpt_base" class="regular-text code" />';
     }
 
     /**
@@ -74,13 +74,13 @@ class Admin
      */
     public static function add_collection_permalink_setting()
     {
-        if (isset($_POST['chipmunk_collection_cpt_base'])) {
-            update_option('chipmunk_collection_cpt_base', sanitize_title(wp_unslash($_POST['chipmunk_collection_cpt_base'])));
+        if (isset($_POST['curato_collection_cpt_base'])) {
+            update_option('curato_collection_cpt_base', sanitize_title(wp_unslash($_POST['curato_collection_cpt_base'])));
         }
 
         add_settings_field(
-            'chipmunk_collection_cpt_base',
-            __('Collection base', 'chipmunk'),
+            'curato_collection_cpt_base',
+            __('Collection base', 'curato'),
             [self::class, 'add_collection_permalink_setting_callback'],
             'permalink',
             'optional'
@@ -89,8 +89,8 @@ class Admin
 
     public static function add_collection_permalink_setting_callback()
     {
-        $value = get_option('chipmunk_collection_cpt_base');
-        echo '<input type="text" value="' . esc_attr($value) . '" name="chipmunk_collection_cpt_base" id="chipmunk_collection_cpt_base" class="regular-text code" />';
+        $value = get_option('curato_collection_cpt_base');
+        echo '<input type="text" value="' . esc_attr($value) . '" name="curato_collection_cpt_base" id="curato_collection_cpt_base" class="regular-text code" />';
     }
 
     /**
@@ -100,13 +100,13 @@ class Admin
      */
     public static function add_tag_permalink_setting()
     {
-        if (isset($_POST['chipmunk_tag_cpt_base'])) {
-            update_option('chipmunk_tag_cpt_base', sanitize_title(wp_unslash($_POST['chipmunk_tag_cpt_base'])));
+        if (isset($_POST['curato_tag_cpt_base'])) {
+            update_option('curato_tag_cpt_base', sanitize_title(wp_unslash($_POST['curato_tag_cpt_base'])));
         }
 
         add_settings_field(
-            'chipmunk_tag_cpt_base',
-            __('Resource tag base', 'chipmunk'),
+            'curato_tag_cpt_base',
+            __('Resource tag base', 'curato'),
             [self::class, 'add_tag_permalink_setting_callback'],
             'permalink',
             'optional'
@@ -115,7 +115,7 @@ class Admin
 
     public static function add_tag_permalink_setting_callback()
     {
-        $value = get_option('chipmunk_tag_cpt_base');
-        echo '<input type="text" value="' . esc_attr($value) . '" name="chipmunk_tag_cpt_base" id="chipmunk_tag_cpt_base" class="regular-text code" />';
+        $value = get_option('curato_tag_cpt_base');
+        echo '<input type="text" value="' . esc_attr($value) . '" name="curato_tag_cpt_base" id="curato_tag_cpt_base" class="regular-text code" />';
     }
 }

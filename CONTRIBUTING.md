@@ -1,6 +1,6 @@
-# Contributing to Chipmunk Theme
+# Contributing to Curato Theme
  
-First off, thank you for considering contributing to Chipmunk Theme! It's people like you that make open-source projects thrive. We welcome contributions from developers of all skill levels.
+First off, thank you for considering contributing to Curato Theme! It's people like you that make open-source projects thrive. We welcome contributions from developers of all skill levels.
  
 ## Table of Contents
  
@@ -24,7 +24,7 @@ This project and everyone participating in it is governed by our [Code of Conduc
  
 ### Reporting Bugs
  
-Bugs are tracked as [GitHub issues](https://github.com/chipmunktheme/chipmunk/issues). Before creating a bug report, please check existing issues to avoid duplicates.
+Bugs are tracked as [GitHub issues](https://github.com/rithvikpodduturi/Curato/issues). Before creating a bug report, please check existing issues to avoid duplicates.
  
 **When submitting a bug report, include:**
  
@@ -61,7 +61,7 @@ The resource should remain bookmarked after page reload.
 - PHP: 8.1
 - Theme: 1.19.1
 - Browser: Chrome 120
-- Console Error: "Uncaught ReferenceError: chipmunk is not defined"
+- Console Error: "Uncaught ReferenceError: curato is not defined"
 ```
  
 ### Suggesting Features
@@ -116,14 +116,14 @@ Follow these steps to set up your development environment:
  
 1. **Fork and clone:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/chipmunk.git
-   cd chipmunk
+   git clone https://github.com/YOUR_USERNAME/curato.git
+   cd curato
    ```
  
 2. **Install dependencies:**
    ```bash
    composer install
-   cd vendor/chipmunk-theme/almond
+   cd vendor/curato-theme/almond
    npm install
    ```
  
@@ -148,7 +148,7 @@ Follow these steps to set up your development environment:
 We follow [WordPress PHP Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/) with some additions:
  
 **General Rules:**
-- Use PSR-4 autoloading with `Chipmunk\` namespace
+- Use PSR-4 autoloading with `Curato\` namespace
 - Use type hints for function parameters and return types where possible
 - Write clear, descriptive function and variable names
 - Add DocBlocks for all classes, methods, and functions
@@ -159,7 +159,7 @@ We follow [WordPress PHP Coding Standards](https://developer.wordpress.org/codin
 ```php
 <?php
  
-namespace Chipmunk\Extensions;
+namespace Curato\Extensions;
  
 /**
  * Handles bookmark functionality for resources.
@@ -346,7 +346,7 @@ Add filter for customizing resource query args
 Allows developers to modify the query arguments used when fetching
 resources. Useful for adding custom sorting or filtering logic.
  
-- Added `chipmunk_resource_query_args` filter
+- Added `curato_resource_query_args` filter
 - Updated documentation
 - Added example usage in comments
 ```
@@ -390,4 +390,4 @@ Don't hesitate to ask questions! You can:
  
 ---
  
-Thank you for contributing to Chipmunk Theme! 🐿️
+Thank you for contributing to Curato Theme! 🐿️

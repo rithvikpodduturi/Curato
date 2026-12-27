@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
 /**
  * Theme helpers for retrieving data from DB.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Query
 {

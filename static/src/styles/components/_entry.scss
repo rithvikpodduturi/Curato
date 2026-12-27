@@ -40,14 +40,14 @@
 
 .c-entry__details {
   position: relative;
-  z-index: var(--chipmunk--layer--base);
+  z-index: var(--curato--layer--base);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   min-height: 56.25vw;
 
   &:not(:first-child) {
-    color: var(--chipmunk--color--white);
+    color: var(--curato--color--white);
   }
 }
 
@@ -66,7 +66,7 @@
     display: inline-block;
 
     &:hover {
-      color: var(--chipmunk--color--black);
+      color: var(--curato--color--black);
     }
   }
 }

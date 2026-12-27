@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Members;
+namespace Curato\Addons\Members;
 
 /**
  * Main plugin configuration
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Config
 {
@@ -86,12 +86,12 @@ class Config
         $reset_url = add_query_arg('login', rawurlencode($user_login), $reset_url);
 
         // Create new message
-        $msg  = __('Hello!', 'chipmunk') . "\r\n\r\n";
-        $msg .= sprintf(__('You asked us to reset your password for your account using the email address %s.', 'chipmunk'), $user_login) . "\r\n\r\n";
-        $msg .= __("If this was a mistake, or you didn't ask for a password reset, just ignore this email and nothing will happen.", 'chipmunk') . "\r\n\r\n";
-        $msg .= __('To reset your password, visit the following address:', 'chipmunk') . "\r\n\r\n";
+        $msg  = __('Hello!', 'curato') . "\r\n\r\n";
+        $msg .= sprintf(__('You asked us to reset your password for your account using the email address %s.', 'curato'), $user_login) . "\r\n\r\n";
+        $msg .= __("If this was a mistake, or you didn't ask for a password reset, just ignore this email and nothing will happen.", 'curato') . "\r\n\r\n";
+        $msg .= __('To reset your password, visit the following address:', 'curato') . "\r\n\r\n";
         $msg .= $reset_url . "\r\n\r\n";
-        $msg .= __('Thanks!', 'chipmunk') . "\r\n";
+        $msg .= __('Thanks!', 'curato') . "\r\n";
 
         return $msg;
     }

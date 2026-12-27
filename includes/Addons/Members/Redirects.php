@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Members;
+namespace Curato\Addons\Members;
 
 /**
  * Initializes the plugin redirects.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Redirects
 {

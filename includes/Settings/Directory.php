@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Settings;
+namespace Curato\Settings;
 
-use Chipmunk\Settings;
+use Curato\Settings;
 
 /**
  * Directory structure settings (post type, taxonomies, external plugin compatibility)
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Directory extends Settings
 {
@@ -51,7 +51,7 @@ class Directory extends Settings
     public function init()
     {
         add_action('admin_init', [$this, 'register_options']);
-        add_filter('chipmunk_settings_tabs', [$this, 'add_settings_tab']);
+        add_filter('curato_settings_tabs', [$this, 'add_settings_tab']);
     }
 
     /**
@@ -117,49 +117,49 @@ class Directory extends Settings
 
         ob_start();
 ?>
-        <form action="options.php" method="post" class="chipmunk__box">
+        <form action="options.php" method="post" class="curato__box">
             <?php settings_fields($this->option_group); ?>
 
-            <h3><?php esc_html_e('Directory Structure', 'chipmunk'); ?></h3>
+            <h3><?php esc_html_e('Directory Structure', 'curato'); ?></h3>
             <p class="description">
-                <?php esc_html_e('Match an existing site structure (for example, tools / tool-category on sites migrating from JetEngine) without losing URLs or SEO. After saving changes, re-save Settings → Permalinks.', 'chipmunk'); ?>
+                <?php esc_html_e('Match an existing site structure (for example, tools / tool-category on sites migrating from JetEngine) without losing URLs or SEO. After saving changes, re-save Settings → Permalinks.', 'curato'); ?>
             </p>
 
             <table class="form-table" role="presentation">
                 <tr>
-                    <th scope="row"><label for="curato_resource_post_type"><?php esc_html_e('Item post type slug', 'chipmunk'); ?></label></th>
+                    <th scope="row"><label for="curato_resource_post_type"><?php esc_html_e('Item post type slug', 'curato'); ?></label></th>
                     <td>
                         <input type="text" id="curato_resource_post_type" name="curato_resource_post_type" value="<?php echo esc_attr($post_type); ?>" class="regular-text code" placeholder="resource" />
-                        <p class="description"><?php esc_html_e('Default: resource. For Notable Tools, use: tools', 'chipmunk'); ?></p>
+                        <p class="description"><?php esc_html_e('Default: resource. For Notable Tools, use: tools', 'curato'); ?></p>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="curato_collection_taxonomy"><?php esc_html_e('Category taxonomy slug', 'chipmunk'); ?></label></th>
+                    <th scope="row"><label for="curato_collection_taxonomy"><?php esc_html_e('Category taxonomy slug', 'curato'); ?></label></th>
                     <td>
                         <input type="text" id="curato_collection_taxonomy" name="curato_collection_taxonomy" value="<?php echo esc_attr($collection); ?>" class="regular-text code" placeholder="resource-collection" />
-                        <p class="description"><?php esc_html_e('Default: resource-collection. For Notable Tools, use: tool-category', 'chipmunk'); ?></p>
+                        <p class="description"><?php esc_html_e('Default: resource-collection. For Notable Tools, use: tool-category', 'curato'); ?></p>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="curato_tag_taxonomy"><?php esc_html_e('Tag taxonomy slug', 'chipmunk'); ?></label></th>
+                    <th scope="row"><label for="curato_tag_taxonomy"><?php esc_html_e('Tag taxonomy slug', 'curato'); ?></label></th>
                     <td>
                         <input type="text" id="curato_tag_taxonomy" name="curato_tag_taxonomy" value="<?php echo esc_attr($tag); ?>" class="regular-text code" placeholder="resource-tag" />
-                        <p class="description"><?php esc_html_e('Default: resource-tag.', 'chipmunk'); ?></p>
+                        <p class="description"><?php esc_html_e('Default: resource-tag.', 'curato'); ?></p>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="curato_website_meta_key"><?php esc_html_e('External website meta key', 'chipmunk'); ?></label></th>
+                    <th scope="row"><label for="curato_website_meta_key"><?php esc_html_e('External website meta key', 'curato'); ?></label></th>
                     <td>
                         <input type="text" id="curato_website_meta_key" name="curato_website_meta_key" value="<?php echo esc_attr($website_key); ?>" class="regular-text code" placeholder="tool_url" />
-                        <p class="description"><?php esc_html_e('Optional fallback post meta key (e.g., from JetEngine) used if the built-in website/links field is empty.', 'chipmunk'); ?></p>
+                        <p class="description"><?php esc_html_e('Optional fallback post meta key (e.g., from JetEngine) used if the built-in website/links field is empty.', 'curato'); ?></p>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e('External CPT registration', 'chipmunk'); ?></th>
+                    <th scope="row"><?php esc_html_e('External CPT registration', 'curato'); ?></th>
                     <td>
                         <label for="curato_external_directory_types">
                             <input type="checkbox" id="curato_external_directory_types" name="curato_external_directory_types" value="1" <?php checked(true, $external_mode); ?> />
-                            <?php esc_html_e('Post type and taxonomies are already registered by another plugin (e.g., JetEngine, CPT UI)', 'chipmunk'); ?>
+                            <?php esc_html_e('Post type and taxonomies are already registered by another plugin (e.g., JetEngine, CPT UI)', 'curato'); ?>
                         </label>
                     </td>
                 </tr>

@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Ratings;
+namespace Curato\Addons\Ratings;
 
 /**
  * AJAX action callbacks
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Actions
 {
@@ -18,8 +18,8 @@ class Actions
     public function __construct()
     {
         // Handlers for ajax actions
-        add_action('wp_ajax_chipmunk_submit_rating', [$this, 'submit_rating']);
-        add_action('wp_ajax_nopriv_chipmunk_submit_rating', [$this, 'submit_rating']);
+        add_action('wp_ajax_curato_submit_rating', [$this, 'submit_rating']);
+        add_action('wp_ajax_nopriv_curato_submit_rating', [$this, 'submit_rating']);
     }
 
     /**

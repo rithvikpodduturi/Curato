@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Ratings;
+namespace Curato\Addons\Ratings;
 
 /**
  * Plugin specific helpers.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Helpers
 {

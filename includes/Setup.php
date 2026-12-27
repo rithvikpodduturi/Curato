@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
 /**
  * Main theme setup class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Setup
 {
@@ -62,17 +62,17 @@ class Setup
          */
         add_theme_support('editor-color-palette', [
             [
-                'name'  => __('Black', 'chipmunk'),
+                'name'  => __('Black', 'curato'),
                 'slug'  => 'black',
                 'color'    => '#000000',
             ],
             [
-                'name'  => __('Gray', 'chipmunk'),
+                'name'  => __('Gray', 'curato'),
                 'slug'  => 'gray',
                 'color' => '#666',
             ],
             [
-                'name'  => __('White', 'chipmunk'),
+                'name'  => __('White', 'curato'),
                 'slug'  => 'white',
                 'color' => '#FFF',
             ],
@@ -85,27 +85,27 @@ class Setup
          */
         add_theme_support('editor-font-sizes', [
             [
-                'name'      => __('Small', 'chipmunk'),
+                'name'      => __('Small', 'curato'),
                 'size'      => 16,
                 'slug'      => 'small'
             ],
             [
-                'name'      => __('Normal', 'chipmunk'),
+                'name'      => __('Normal', 'curato'),
                 'size'      => 21,
                 'slug'      => 'normal'
             ],
             [
-                'name'      => __('Medium', 'chipmunk'),
+                'name'      => __('Medium', 'curato'),
                 'size'      => 24,
                 'slug'      => 'medium'
             ],
             [
-                'name'      => __('Large', 'chipmunk'),
+                'name'      => __('Large', 'curato'),
                 'size'      => 36,
                 'slug'      => 'large'
             ],
             [
-                'name'      => __('Huge', 'chipmunk'),
+                'name'      => __('Huge', 'curato'),
                 'size'      => 48,
                 'slug'      => 'huge'
             ]
@@ -116,14 +116,14 @@ class Setup
             $collection_taxonomy = Helpers::get_collection_taxonomy();
             $tag_taxonomy        = Helpers::get_tag_taxonomy();
 
-            $resource_slug   = get_option('chipmunk_resource_cpt_base') ?: ($resource_post_type !== 'resource' ? $resource_post_type : lcfirst(esc_html__('Resource', 'chipmunk')));
-            $collection_slug = get_option('chipmunk_collection_cpt_base') ?: ($collection_taxonomy !== 'resource-collection' ? $collection_taxonomy : sanitize_title(esc_html__('Collection', 'chipmunk')));
-            $tag_slug        = get_option('chipmunk_tag_cpt_base') ?: ($tag_taxonomy !== 'resource-tag' ? $tag_taxonomy : sanitize_title(esc_html__('Resource Tag', 'chipmunk')));
+            $resource_slug   = get_option('curato_resource_cpt_base') ?: ($resource_post_type !== 'resource' ? $resource_post_type : lcfirst(esc_html__('Resource', 'curato')));
+            $collection_slug = get_option('curato_collection_cpt_base') ?: ($collection_taxonomy !== 'resource-collection' ? $collection_taxonomy : sanitize_title(esc_html__('Collection', 'curato')));
+            $tag_slug        = get_option('curato_tag_cpt_base') ?: ($tag_taxonomy !== 'resource-tag' ? $tag_taxonomy : sanitize_title(esc_html__('Resource Tag', 'curato')));
 
             add_theme_support('posts', [
                 $resource_post_type => [
-                    'singular'              => esc_html__('Resource', 'chipmunk'),
-                    'plural'                => esc_html__('Resources', 'chipmunk'),
+                    'singular'              => esc_html__('Resource', 'curato'),
+                    'plural'                => esc_html__('Resources', 'curato'),
                     'rewrite'               => ['slug' => $resource_slug, 'with_front' => false],
                     'supports'              => ['title', 'editor', 'excerpt', 'author', 'thumbnail', 'comments', 'publicize'],
                     'menu_icon'             => 'dashicons-screenoptions',
@@ -132,53 +132,53 @@ class Setup
                     'rest_base'             => $resource_post_type === 'resource' ? 'resources' : $resource_post_type,
                     'rest_controller_class' => 'WP_REST_Posts_Controller',
                     'labels'                => [
-                        'add_new_item'        => esc_html__('Add New Resource', 'chipmunk'),
-                        'edit_item'           => esc_html__('Edit Resource', 'chipmunk'),
-                        'new_item'            => esc_html__('New Resource', 'chipmunk'),
-                        'view_item'           => esc_html__('View Resource', 'chipmunk'),
-                        'all_items'           => esc_html__('All Resources', 'chipmunk'),
-                        'search_items'        => esc_html__('Search Resources', 'chipmunk'),
-                        'not_found'           => esc_html__('No Resources found.', 'chipmunk'),
-                        'not_found_in_trash'  => esc_html__('No Resources found in trash.', 'chipmunk'),
+                        'add_new_item'        => esc_html__('Add New Resource', 'curato'),
+                        'edit_item'           => esc_html__('Edit Resource', 'curato'),
+                        'new_item'            => esc_html__('New Resource', 'curato'),
+                        'view_item'           => esc_html__('View Resource', 'curato'),
+                        'all_items'           => esc_html__('All Resources', 'curato'),
+                        'search_items'        => esc_html__('Search Resources', 'curato'),
+                        'not_found'           => esc_html__('No Resources found.', 'curato'),
+                        'not_found_in_trash'  => esc_html__('No Resources found in trash.', 'curato'),
                     ],
                 ],
             ]);
 
             add_theme_support('taxonomies', [
                 $collection_taxonomy => [
-                    'singular'              => esc_html__('Collection', 'chipmunk'),
-                    'plural'                => esc_html__('Collections', 'chipmunk'),
+                    'singular'              => esc_html__('Collection', 'curato'),
+                    'plural'                => esc_html__('Collections', 'curato'),
                     'posts'                 => [$resource_post_type],
                     'rewrite'               => ['slug' => $collection_slug, 'with_front' => false, 'hierarchical' => true],
                     'rest_base'             => $collection_taxonomy === 'resource-collection' ? 'collections' : $collection_taxonomy,
                     'rest_controller_class' => 'WP_REST_Terms_Controller',
                     'labels'                => [
-                        'add_new_item'        => esc_html__('Add Collection', 'chipmunk'),
-                        'new_item_name'       => esc_html__('New Collection Name', 'chipmunk'),
-                        'edit_item'           => esc_html__('Edit Collection', 'chipmunk'),
-                        'update_item'         => esc_html__('Update Collection', 'chipmunk'),
-                        'parent_item'         => esc_html__('Parent Collection', 'chipmunk'),
-                        'parent_item_colon'   => esc_html__('Parent Collection:', 'chipmunk'),
-                        'all_items'           => esc_html__('All Collections', 'chipmunk'),
-                        'search_items'        => esc_html__('Search Collections', 'chipmunk'),
+                        'add_new_item'        => esc_html__('Add Collection', 'curato'),
+                        'new_item_name'       => esc_html__('New Collection Name', 'curato'),
+                        'edit_item'           => esc_html__('Edit Collection', 'curato'),
+                        'update_item'         => esc_html__('Update Collection', 'curato'),
+                        'parent_item'         => esc_html__('Parent Collection', 'curato'),
+                        'parent_item_colon'   => esc_html__('Parent Collection:', 'curato'),
+                        'all_items'           => esc_html__('All Collections', 'curato'),
+                        'search_items'        => esc_html__('Search Collections', 'curato'),
                     ],
                 ],
 
                 $tag_taxonomy => [
-                    'singular'              => esc_html__('Tag', 'chipmunk'),
-                    'plural'                => esc_html__('Tags', 'chipmunk'),
+                    'singular'              => esc_html__('Tag', 'curato'),
+                    'plural'                => esc_html__('Tags', 'curato'),
                     'posts'                 => [$resource_post_type],
                     'rewrite'               => ['slug' => $tag_slug, 'with_front' => false, 'hierarchical' => true],
                     'hierarchical'          => false,
                     'labels'                => [
-                        'add_new_item'        => esc_html__('Add Tag', 'chipmunk'),
-                        'new_item_name'       => esc_html__('New Tag Name', 'chipmunk'),
-                        'edit_item'           => esc_html__('Edit Tag', 'chipmunk'),
-                        'update_item'         => esc_html__('Update Tag', 'chipmunk'),
-                        'parent_item'         => esc_html__('Parent Tag', 'chipmunk'),
-                        'parent_item_colon'   => esc_html__('Parent Tag:', 'chipmunk'),
-                        'all_items'           => esc_html__('All Tags', 'chipmunk'),
-                        'search_items'        => esc_html__('Search Tags', 'chipmunk'),
+                        'add_new_item'        => esc_html__('Add Tag', 'curato'),
+                        'new_item_name'       => esc_html__('New Tag Name', 'curato'),
+                        'edit_item'           => esc_html__('Edit Tag', 'curato'),
+                        'update_item'         => esc_html__('Update Tag', 'curato'),
+                        'parent_item'         => esc_html__('Parent Tag', 'curato'),
+                        'parent_item_colon'   => esc_html__('Parent Tag:', 'curato'),
+                        'all_items'           => esc_html__('All Tags', 'curato'),
+                        'search_items'        => esc_html__('Search Tags', 'curato'),
                     ],
                 ],
             ]);

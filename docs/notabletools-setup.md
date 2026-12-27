@@ -42,5 +42,5 @@ In **Appearance → Customize**:
 ## 3. Dependency & Build Notes
 
 - Run `npm install && npm run build` from the theme root to rebuild `static/dist/` on Node 18+/22.
-- The legacy `vendor/chipmunk-theme/almond/gulpfile.js` is only Almond's upstream Gulp 3 config and is no longer needed.
+- The legacy `vendor/curato-theme/almond/gulpfile.js` is only Almond's upstream Gulp 3 config and is no longer needed.
 - Bundled ACF Pro (`vendor/advanced-custom-fields-pro/`, v6.6.2) is loaded only when no standalone ACF plugin is active. If you later want zero ACF Pro dependency, the remaining theme uses are limited to `get_field`/`have_rows`/`update_field` on `links`, `submitter`, `is_featured`, and collection `image`.

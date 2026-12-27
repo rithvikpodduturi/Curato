@@ -1,17 +1,17 @@
 {
     "packages": [
         {
-            "name": "chipmunk-theme/almond",
+            "name": "curato-theme/almond",
             "version": "dev-master",
             "version_normalized": "dev-master",
             "source": {
                 "type": "git",
-                "url": "https://github.com/chipmunk-theme/almond.git",
+                "url": "https://github.com/rithvikpodduturi/Curato.git",
                 "reference": "345cd614e70c7f08435c631b83a8ab87a6887803"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chipmunk-theme/almond/zipball/345cd614e70c7f08435c631b83a8ab87a6887803",
+                "url": "https://api.github.com/repos/rithvikpodduturi/Curato/zipball/345cd614e70c7f08435c631b83a8ab87a6887803",
                 "reference": "345cd614e70c7f08435c631b83a8ab87a6887803",
                 "shasum": ""
             },
@@ -29,11 +29,11 @@
             ],
             "authors": [
                 {
-                    "name": "Chipmunk Theme",
-                    "homepage": "https://chipmunktheme.com"
+                    "name": "Curato Theme",
+                    "homepage": "https://github.com/rithvikpodduturi/Curato"
                 }
             ],
-            "description": "Onboarding for Chipmunk Theme.",
+            "description": "Onboarding for Curato Theme.",
             "keywords": [
                 "content",
                 "import",
@@ -43,9 +43,9 @@
                 "wp"
             ],
             "support": {
-                "source": "https://github.com/chipmunk-theme/almond/tree/1.0.1"
+                "source": "https://github.com/rithvikpodduturi/Curato/tree/1.0.1"
             },
-            "install-path": "../chipmunk-theme/almond"
+            "install-path": "../curato-theme/almond"
         },
         {
             "name": "composer/installers",

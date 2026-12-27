@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk;
+namespace Curato;
 
 /**
- * Enqueue Chipmunk assets
+ * Enqueue Curato assets
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Assets
 {
@@ -39,14 +39,14 @@ class Assets
      */
     public static function enqueue_custom_assets()
     {
-        // Load Chipmunk main stylesheet
+        // Load Curato main stylesheet
         if (self::has_file('theme.css')) {
-            wp_enqueue_style('chipmunk-styles', self::revisioned_path('theme.css'));
+            wp_enqueue_style('curato-styles', self::revisioned_path('theme.css'));
         }
 
-        // Load Chipmunk main script
+        // Load Curato main script
         if (self::has_file('theme.js')) {
-            wp_enqueue_script('chipmunk-scripts', self::revisioned_path('theme.js'));
+            wp_enqueue_script('curato-scripts', self::revisioned_path('theme.js'));
         }
     }
 
@@ -98,20 +98,20 @@ class Assets
 
         $custom_style .= "
 			body {
-				" . (!empty($primary_font) ? "--chipmunk--typography--font-family: '$primary_font';" : "") . "
-				" . (!empty($heading_font) ? "--chipmunk--typography--heading-font-family: '$heading_font';" : "") . "
-				--chipmunk--color--primary: $primary_color;
-				--chipmunk--color--link: $link_color;
-				--chipmunk--color--background: $background_color;
-				--chipmunk--color--section: $section_color;
-				--chipmunk--typography--content-size: $content_size;
-				--chipmunk--layout--content-width: $content_width;
-				--chipmunk--border-opacity: " . (empty($disable_borders) ? "0.075" : "0") . ";
-				--chipmunk--logo-height: " . $logo_height / 10 . "rem;
+				" . (!empty($primary_font) ? "--curato--typography--font-family: '$primary_font';" : "") . "
+				" . (!empty($heading_font) ? "--curato--typography--heading-font-family: '$heading_font';" : "") . "
+				--curato--color--primary: $primary_color;
+				--curato--color--link: $link_color;
+				--curato--color--background: $background_color;
+				--curato--color--section: $section_color;
+				--curato--typography--content-size: $content_size;
+				--curato--layout--content-width: $content_width;
+				--curato--border-opacity: " . (empty($disable_borders) ? "0.075" : "0") . ";
+				--curato--logo-height: " . $logo_height / 10 . "rem;
 			}
 		";
 
-        wp_add_inline_style('chipmunk-styles', $custom_style);
+        wp_add_inline_style('curato-styles', $custom_style);
     }
 
     /**
@@ -135,7 +135,7 @@ class Assets
         }
 
         if (!empty($fonts)) {
-            wp_enqueue_style('chipmunk-fonts', Helpers::get_google_fonts_url($fonts));
+            wp_enqueue_style('curato-fonts', Helpers::get_google_fonts_url($fonts));
         }
     }
 
@@ -150,9 +150,9 @@ class Assets
         $site_key = Helpers::get_theme_option('recaptcha_site_key');
 
         if ($enabled && $site_key) {
-            wp_enqueue_script('chipmunk-recaptcha', '//google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit', false, null, true);
+            wp_enqueue_script('curato-recaptcha', '//google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit', false, null, true);
 
-            wp_add_inline_script('chipmunk-recaptcha', "
+            wp_add_inline_script('curato-recaptcha', "
 				var CaptchaCallback = function() {
 					if (document.getElementById('submit-recaptcha')) {
 						grecaptcha.render('submit-recaptcha', {'sitekey' : '$site_key'});
@@ -184,7 +184,7 @@ class Assets
     public static function enqueue_admin_scripts()
     {
         if (self::has_file('admin.css')) {
-            wp_enqueue_style('chipmunk-admin-styles', self::revisioned_path('admin.css'));
+            wp_enqueue_style('curato-admin-styles', self::revisioned_path('admin.css'));
         }
     }
 
@@ -197,8 +197,8 @@ class Assets
     {
         // add script handles to the array below
         $scripts = [
-            'defer' => ['chipmunk-scripts'],
-            'async' => ['chipmunk-recaptcha'],
+            'defer' => ['curato-scripts'],
+            'async' => ['curato-recaptcha'],
         ];
 
         if (in_array($handle, $scripts['defer'])) {

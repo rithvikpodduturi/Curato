@@ -8,10 +8,10 @@
   top: 100%;
   left: 0;
   right: 0;
-  z-index: var(--chipmunk--layer--overlay);
+  z-index: var(--curato--layer--overlay);
   display: flex;
-  max-height: calc(100dvh - var(--chipmunk--logo-height) - #{spacer-clamped(3)});
-  background-color: var(--chipmunk--color--section);
+  max-height: calc(100dvh - var(--curato--logo-height) - #{spacer-clamped(3)});
+  background-color: var(--curato--color--section);
   opacity: 0;
   transform: translate3d(0, 1rem, 0);
   pointer-events: none;

@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Vendors;
+namespace Curato\Vendors;
 
 /**
  * Configure ACF plugin
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class ACF
 {
@@ -44,15 +44,15 @@ class ACF
             return;
         }
 
-        $resource_post_type = \Chipmunk\Helpers::get_resource_post_type();
-        $collection_taxonomy = \Chipmunk\Helpers::get_collection_taxonomy();
+        $resource_post_type = \Curato\Helpers::get_resource_post_type();
+        $collection_taxonomy = \Curato\Helpers::get_collection_taxonomy();
 
         $groups = [
 
             // Resource
             [
                 'key'      => 'resource',
-                'title'     => __('Resource', 'chipmunk'),
+                'title'     => __('Resource', 'curato'),
 
                 'location' => [[[
                     'param'     => 'post_type',
@@ -60,25 +60,25 @@ class ACF
                     'value'     => $resource_post_type,
                 ]]],
 
-                'fields'   => apply_filters('chipmunk_acf_fields_resource', [
+                'fields'   => apply_filters('curato_acf_fields_resource', [
                     [
                         'key' => 'is_featured',
-                        'label' => __('Featured on homepage', 'chipmunk'),
+                        'label' => __('Featured on homepage', 'curato'),
                         'type' => 'true_false',
                         'ui' => 1,
                         'width' => '50',
                     ],
                     [
                         'key' => 'links',
-                        'label' => __('Links', 'chipmunk'),
+                        'label' => __('Links', 'curato'),
                         'type' => 'repeater',
                         'width' => '50',
                         'layout' => 'table',
-                        'button_label' => __('Add link', 'chipmunk'),
+                        'button_label' => __('Add link', 'curato'),
                         'sub_fields' => [
                             [
                                 'key' => 'link',
-                                'label' => __('Link', 'chipmunk'),
+                                'label' => __('Link', 'curato'),
                                 'type' => 'link',
                                 'required' => 1,
                             ],
@@ -86,17 +86,17 @@ class ACF
                     ],
                     [
                         'key' => 'website',
-                        'label' => __('Website', 'chipmunk'),
+                        'label' => __('Website', 'curato'),
                         'type' => 'text',
                         'width' => '50',
-                        'instructions' => __('Deprecated. Please use "Links" functionality above.', 'chipmunk'),
+                        'instructions' => __('Deprecated. Please use "Links" functionality above.', 'curato'),
                     ],
                     [
                         'key' => 'submitter',
-                        'label' => __('Submitter', 'chipmunk'),
+                        'label' => __('Submitter', 'curato'),
                         'type' => 'text',
                         'width' => '50',
-                        'instructions' => __('Read only, will contain the email of resource submitter.', 'chipmunk'),
+                        'instructions' => __('Read only, will contain the email of resource submitter.', 'curato'),
                         'readonly' => 1,
                     ],
                 ]),
@@ -105,7 +105,7 @@ class ACF
             // Collection
             [
                 'key'      => 'collection',
-                'title'     => __('Collection', 'chipmunk'),
+                'title'     => __('Collection', 'curato'),
 
                 'location' => [[[
                     'param'     => 'taxonomy',
@@ -113,10 +113,10 @@ class ACF
                     'value'     => $collection_taxonomy,
                 ]]],
 
-                'fields'   => apply_filters('chipmunk_acf_fields_collection', [
+                'fields'   => apply_filters('curato_acf_fields_collection', [
                     [
                         'key' => 'image',
-                        'label' => __('Image', 'chipmunk'),
+                        'label' => __('Image', 'curato'),
                         'type' => 'image',
                         'return_format' => 'id',
                     ],
@@ -192,7 +192,7 @@ class ACF
      */
     function acf_settings_show_admin()
     {
-        return apply_filters('chipmunk_acf_show_admin', false);
+        return apply_filters('curato_acf_show_admin', false);
     }
 
     /**

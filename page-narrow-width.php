@@ -2,10 +2,10 @@
 
 /**
  * Template Name: Layout - Narrow Width
- * Chipmunk: Page Narrow Width
+ * Curato: Page Narrow Width
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_template_part('page');

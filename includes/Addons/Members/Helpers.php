@@ -1,12 +1,12 @@
 <?php
 
-namespace Chipmunk\Addons\Members;
+namespace Curato\Addons\Members;
 
 /**
  * Plugin specific helpers.
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Helpers
 {
@@ -49,8 +49,8 @@ class Helpers
     {
         $options = self::get_options('pages');
 
-        if (isset($options['chipmunk_' . $page . '_page_id'])) {
-            $page_id = apply_filters('chipmunk_get_' . $page . '_page_id', $options['chipmunk_' . $page . '_page_id']);
+        if (isset($options['curato_' . $page . '_page_id'])) {
+            $page_id = apply_filters('curato_get_' . $page . '_page_id', $options['curato_' . $page . '_page_id']);
         }
 
         return isset($page_id) ? absint($page_id) : null;
@@ -72,7 +72,7 @@ class Helpers
             $permalink = empty($fallback) ? get_home_url() : $fallback;
         }
 
-        return apply_filters('chipmunk_get_' . $page . '_page_permalink', $permalink);
+        return apply_filters('curato_get_' . $page . '_page_permalink', $permalink);
     }
 
     /**
@@ -157,49 +157,49 @@ class Helpers
         switch ($error_code) {
             case 'empty_username':
             case 'empty_email':
-                return __('You need to enter your username or email address to continue.', 'chipmunk');
+                return __('You need to enter your username or email address to continue.', 'curato');
 
             case 'invalid_username':
             case 'invalid_email':
             case 'invalidcombo':
-                return __('There is no account with that username or email address.', 'chipmunk');
+                return __('There is no account with that username or email address.', 'curato');
 
             case 'empty_password':
-                return __('You need to enter a password to login.', 'chipmunk');
+                return __('You need to enter a password to login.', 'curato');
 
             case 'incorrect_password':
-                return __('The password you entered wasn\'t quite right. Did you forget your password?', 'chipmunk');
+                return __('The password you entered wasn\'t quite right. Did you forget your password?', 'curato');
 
             case 'email':
-                return __('The email address you entered is not valid.', 'chipmunk');
+                return __('The email address you entered is not valid.', 'curato');
 
             case 'existing_user_email':
-                return __('An account exists with this email address. Please choose a different one.', 'chipmunk');
+                return __('An account exists with this email address. Please choose a different one.', 'curato');
 
             case 'existing_user_login':
-                return __('An account exists with this username. Please choose a different one.', 'chipmunk');
+                return __('An account exists with this username. Please choose a different one.', 'curato');
 
             case 'closed':
-                return __('Registering new users is currently not allowed.', 'chipmunk');
+                return __('Registering new users is currently not allowed.', 'curato');
 
             case 'captcha':
-                return __('Please verify that you are not a robot.', 'chipmunk');
+                return __('Please verify that you are not a robot.', 'curato');
 
             case 'expiredkey':
             case 'invalidkey':
-                return __('The password reset link you used is not valid anymore.', 'chipmunk');
+                return __('The password reset link you used is not valid anymore.', 'curato');
 
             case 'password_mismatch':
-                return __('The two passwords you entered don\'t match.', 'chipmunk');
+                return __('The two passwords you entered don\'t match.', 'curato');
 
             case 'reset_password_empty':
-                return __('Sorry, we don\'t accept empty passwords.', 'chipmunk');
+                return __('Sorry, we don\'t accept empty passwords.', 'curato');
 
             case 'login_required':
-                return __('You have to be signed in to view this page.', 'chipmunk');
+                return __('You have to be signed in to view this page.', 'curato');
 
             default:
-                return __('An unknown error occurred. Please try again later.', 'chipmunk');
+                return __('An unknown error occurred. Please try again later.', 'curato');
                 break;
         }
     }
@@ -217,31 +217,31 @@ class Helpers
             case 'logged_out':
                 return [
                     'type' => 'warning',
-                    'message' => __('You have signed out. Would you like to sign in again?', 'chipmunk'),
+                    'message' => __('You have signed out. Would you like to sign in again?', 'curato'),
                 ];
 
             case 'registered':
                 return [
                     'type' => 'success',
-                    'message' => __('You have successfully registered your account. You can login now.', 'chipmunk'),
+                    'message' => __('You have successfully registered your account. You can login now.', 'curato'),
                 ];
 
             case 'lost_password_sent':
                 return [
                     'type' => 'warning',
-                    'message' => __('Check your email for a link to reset your password.', 'chipmunk'),
+                    'message' => __('Check your email for a link to reset your password.', 'curato'),
                 ];
 
             case 'password_changed':
                 return [
                     'type' => 'success',
-                    'message' => __('Your password has been changed. You can sign in now.', 'chipmunk'),
+                    'message' => __('Your password has been changed. You can sign in now.', 'curato'),
                 ];
 
             case 'profile_updated':
                 return [
                     'type' => 'success',
-                    'message' => __('Your profile has been updated successfully.', 'chipmunk'),
+                    'message' => __('Your profile has been updated successfully.', 'curato'),
                 ];
 
             default:
@@ -260,16 +260,16 @@ class Helpers
     {
         switch ($blocker) {
             case 'guest_required':
-                return __('You are already signed in.', 'chipmunk');
+                return __('You are already signed in.', 'curato');
 
             case 'user_required':
-                return __('You have to be signed in to view this page.', 'chipmunk');
+                return __('You have to be signed in to view this page.', 'curato');
 
             case 'registration_closed':
-                return __('Registering new users is currently not allowed.', 'chipmunk');
+                return __('Registering new users is currently not allowed.', 'curato');
 
             case 'invalid_link':
-                return __('Invalid password reset link.', 'chipmunk');
+                return __('Invalid password reset link.', 'curato');
 
             default:
                 break;

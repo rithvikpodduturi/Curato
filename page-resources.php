@@ -2,14 +2,14 @@
 
 /**
  * Template Name: Listing - Resources
- * Chipmunk: Page Resources
+ * Curato: Page Resources
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_header(); ?>
 
-    <?php Chipmunk\Helpers::get_template_part(['sections/loop', 'resource']); ?>
+    <?php Curato\Helpers::get_template_part(['sections/loop', 'resource']); ?>
 
 <?php get_footer(); ?>

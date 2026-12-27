@@ -6,7 +6,7 @@
     <?php endif; ?>
 
     <div class="c-entry__head">
-        <?php Chipmunk\Helpers::get_template_part('partials/post-head'); ?>
+        <?php Curato\Helpers::get_template_part('partials/post-head'); ?>
     </div>
 
     <?php if (!empty(get_the_content())) : ?>
@@ -16,6 +16,6 @@
     <?php endif; ?>
 
     <a href="<?php the_permalink(); ?>" class="c-button c-button--primary-outline">
-        <?php esc_html_e('Read more', 'chipmunk'); ?>
+        <?php esc_html_e('Read more', 'curato'); ?>
     </a>
 </div>

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Chipmunk Theme\n"
+"Project-Id-Version: Curato Theme\n"
 "POT-Creation-Date: 2022-04-20 12:10+0200\n"
 "PO-Revision-Date: 2022-04-20 12:18+0200\n"
 "Last-Translator: Piotr Kulpinski <piotr@kulpinski.pl>\n"
@@ -660,10 +660,10 @@ msgstr "Strona z formularzem zgłoszeń"
 #: includes/Customizer.php:505
 msgid ""
 "Select one if you want to display the submit form on a standard page instead "
-"of in a popup. Make sure to put [chipmunk-submit] shortode on the page."
+"of in a popup. Make sure to put [curato-submit] shortode on the page."
 msgstr ""
 "Select one if you want to display the submit form on a standard page instead "
-"of in a popup. Make sure to put [chipmunk-submit] shortode on the page."
+"of in a popup. Make sure to put [curato-submit] shortode on the page."
 
 #: includes/Customizer.php:510
 msgid "Submission tagline"
@@ -960,13 +960,13 @@ msgstr "Zagłosuj"
 
 #: includes/Helpers.php:84
 #, php-format
-msgid "Chipmunk requires PHP %1$s or greater. You have %2$s."
-msgstr "Chipmunk wymaga PHP %1$s lub nowszego. Ty posiadasz %2$s."
+msgid "Curato requires PHP %1$s or greater. You have %2$s."
+msgstr "Curato wymaga PHP %1$s lub nowszego. Ty posiadasz %2$s."
 
 #: includes/Helpers.php:95
 #, php-format
-msgid "Chipmunk requires WordPress %1$s or greater. You have %2$s."
-msgstr "Chipmunk wymaga WordPress %1$s lub nowszego. Ty posiadasz %2$s."
+msgid "Curato requires WordPress %1$s or greater. You have %2$s."
+msgstr "Curato wymaga WordPress %1$s lub nowszego. Ty posiadasz %2$s."
 
 #: includes/Helpers.php:217
 #, php-format
@@ -1697,8 +1697,8 @@ msgid "Follow"
 msgstr "Obserwuj"
 
 #: templates/partials/page-foot.php:9 templates/partials/page-foot.php:10
-msgid "Chipmunk WordPress Theme"
-msgstr "Motyw WordPressa: Chipmunk"
+msgid "Curato WordPress Theme"
+msgstr "Motyw WordPressa: Curato"
 
 #: templates/partials/page-head.php:30
 msgid "Search"
@@ -2589,16 +2589,16 @@ msgstr "Zobacz kolekcję"
 #~ msgid "Curators"
 #~ msgstr "Redaktorzy"
 
-#~ msgid "Chipmunk"
-#~ msgstr "Chipmunk"
+#~ msgid "Curato"
+#~ msgstr "Curato"
 
-#~ msgid "https://chipmunktheme.com"
-#~ msgstr "https://chipmunktheme.com"
+#~ msgid "https://github.com/rithvikpodduturi/Curato"
+#~ msgstr "https://github.com/rithvikpodduturi/Curato"
 
 #, fuzzy
-#~| msgid "https://chipmunktheme.com"
+#~| msgid "https://github.com/rithvikpodduturi/Curato"
 #~ msgid "https://kulpinski.dev"
-#~ msgstr "https://chipmunktheme.com"
+#~ msgstr "https://github.com/rithvikpodduturi/Curato"
 
 #, fuzzy
 #~| msgid "Edit Resource"
@@ -2630,11 +2630,11 @@ msgstr "Zobacz kolekcję"
 #~ msgstr "kolekcja"
 
 #~ msgid ""
-#~ "Chipmunk WordPress Theme is tailored to meet the increased demand in "
+#~ "Curato WordPress Theme is tailored to meet the increased demand in "
 #~ "curated content. Carefully crafted with the user in mind, to aid in great "
 #~ "content discovery. Have fun becoming a curator and influencer."
 #~ msgstr ""
-#~ "Chipmunk WordPress Theme is tailored to meet the increased demand in "
+#~ "Curato WordPress Theme is tailored to meet the increased demand in "
 #~ "curated content. Carefully crafted with the user in mind, to aid in great "
 #~ "content discovery. Have fun becoming a curator and influencer."
 

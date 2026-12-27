@@ -21,12 +21,12 @@
   }
 
   @include bp(lg) {
-    width: calc(100vw #{if($gutters, '- calc(var(--chipmunk--layout--container-gutter) * 2)', null)});
+    width: calc(100vw #{if($gutters, '- calc(var(--curato--layout--container-gutter) * 2)', null)});
     margin-left: 50%;
     transform: translateX(-50%);
 
     @if ($container) {
-      max-width: var(--chipmunk--layout--container-width);
+      max-width: var(--curato--layout--container-width);
     } @else {
       max-width: 256rem;
     }
@@ -36,6 +36,6 @@
 // Add negative spacing to make the element
 @function negative-margin() {
   @return calc(
-    ((12 - var(--chipmunk--layout--content-width)) / 2) / var(--chipmunk--layout--content-width) * 100% * -1
+    ((12 - var(--curato--layout--content-width)) / 2) / var(--curato--layout--content-width) * 100% * -1
   );
 }

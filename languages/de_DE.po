@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Chipmunk\n"
+"Project-Id-Version: Curato\n"
 "POT-Creation-Date: 2018-10-22 13:49+0200\n"
 "PO-Revision-Date: 2018-10-22 13:50+0200\n"
 "Last-Translator: \n"
@@ -681,13 +681,13 @@ msgstr "Fehler bei der Erfassung von %s"
 
 #: inc/helpers.php:82
 #, php-format
-msgid "Chipmunk requires PHP %1$s or greater. You have %2$s."
-msgstr "Chipmunk setzt PHP %1$s oder neuer voraus. Du verwendest %2$s."
+msgid "Curato requires PHP %1$s or greater. You have %2$s."
+msgstr "Curato setzt PHP %1$s oder neuer voraus. Du verwendest %2$s."
 
 #: inc/helpers.php:90
 #, php-format
-msgid "Chipmunk requires WordPress %1$s or greater. You have %2$s."
-msgstr "Chipmunk setzt WordPress %1$s oder neuer voraus. Du verwendest %2$s."
+msgid "Curato requires WordPress %1$s or greater. You have %2$s."
+msgstr "Curato setzt WordPress %1$s oder neuer voraus. Du verwendest %2$s."
 
 #: inc/helpers.php:128
 #, php-format
@@ -853,8 +853,8 @@ msgid "&copy; %1$s %2$s."
 msgstr "&copy; %1$s %2$s."
 
 #: templates/partials/page-foot.php:10 templates/partials/page-foot.php:11
-msgid "Chipmunk WordPress Theme"
-msgstr "Chipmunk WordPress Theme"
+msgid "Curato WordPress Theme"
+msgstr "Curato WordPress Theme"
 
 #: templates/partials/page-head.php:25 templates/partials/popup.php:10
 #: templates/partials/search-bar.php:14
@@ -968,21 +968,21 @@ msgid "Curators"
 msgstr "Kuratoren"
 
 #. Theme Name of the plugin/theme
-msgid "Chipmunk"
-msgstr "Chipmunk"
+msgid "Curato"
+msgstr "Curato"
 
 #. Theme URI of the plugin/theme
-msgid "https://chipmunktheme.com"
-msgstr "https://chipmunktheme.com"
+msgid "https://github.com/rithvikpodduturi/Curato"
+msgstr "https://github.com/rithvikpodduturi/Curato"
 
 #. Description of the plugin/theme
 msgid ""
-"Chipmunk WordPress Theme makes it ridiculously easy to make a content "
+"Curato WordPress Theme makes it ridiculously easy to make a content "
 "curation website for marketing, authority or just for fun. No coding skills "
 "required. It’s clean, modern and highly customizable. Utilizing world class "
 "code and is built for speed. All of our customers and their users love it!"
 msgstr ""
-"Chipmunk WordPress Theme makes it ridiculously easy to make a content "
+"Curato WordPress Theme makes it ridiculously easy to make a content "
 "curation website for marketing, authority or just for fun. No coding skills "
 "required. It’s clean, modern and highly customizable. Utilizing world class "
 "code and is built for speed. All of our customers and their users love it!"

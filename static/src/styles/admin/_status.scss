@@ -2,7 +2,7 @@
 ** Admin / Status
 ** ----------------------------------------------------------------------------- */
 
-.chipmunk__status {
+.curato__status {
   display: flex;
   align-items: center;
   gap: 0.75em;
@@ -14,18 +14,18 @@
   color: #333;
 }
 
-.chipmunk__status-content {
+.curato__status-content {
   max-width: 16rem;
 }
 
-.chipmunk__status-icon {
+.curato__status-icon {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 1.5em;
   width: 1.5em;
-  background-color: var(--chipmunk--color--status-success);
+  background-color: var(--curato--color--status-success);
   border-radius: 50%;
-  color: var(--chipmunk--color--white);
+  color: var(--curato--color--white);
 }

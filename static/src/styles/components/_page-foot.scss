@@ -6,7 +6,7 @@
   a,
   button {
     &:hover {
-      color: var(--chipmunk--color--black);
+      color: var(--curato--color--black);
     }
   }
 }
@@ -16,7 +16,7 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  column-gap: var(--chipmunk--layout--column-gutter);
+  column-gap: var(--curato--layout--column-gutter);
   row-gap: spacer-clamped(1);
 
   @include bp(md) {
@@ -50,12 +50,12 @@
 }
 
 .c-page-foot__description {
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
 }
 
 .c-page-foot__copy,
 .c-page-foot__credits {
-  color: var(--chipmunk--color--gray);
+  color: var(--curato--color--gray);
   text-align: center;
 
   @include bp(md) {

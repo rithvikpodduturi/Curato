@@ -1,9 +1,9 @@
-<?php if (Chipmunk\Helpers::is_feature_enabled('author', get_post_type())) : ?>
-    <li class="c-stats__item c-stats__item--author" title="<?php esc_attr_e('Author', 'chipmunk'); ?>">
+<?php if (Curato\Helpers::is_feature_enabled('author', get_post_type())) : ?>
+    <li class="c-stats__item c-stats__item--author" title="<?php esc_attr_e('Author', 'curato'); ?>">
         <?php if (!empty($show_avatar)) : ?>
             <div class="u-avatar"><?php echo get_avatar(get_the_author_meta('ID'), 32); ?></div>
         <?php else : ?>
-            <?php Chipmunk\Helpers::get_template_part('partials/icon', ['icon' => 'user']); ?>
+            <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'user']); ?>
         <?php endif; ?>
 
         <?php if (!empty($show_link)) : ?>

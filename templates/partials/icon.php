@@ -1,4 +1,4 @@
-<svg class="<?php echo Chipmunk\Helpers::class_name('u-icon', [$size ?? 'md'], $icon); ?>"width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="<?php echo $stroke ?? '1.5'; ?>" stroke-linecap="round" stroke-linejoin="round">
+<svg class="<?php echo Curato\Helpers::class_name('u-icon', [$size ?? 'md'], $icon); ?>"width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="<?php echo $stroke ?? '1.5'; ?>" stroke-linecap="round" stroke-linejoin="round">
     <?php if ('arrow-up' === $icon) : ?>
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
         <path d="M12 5l0 14" />

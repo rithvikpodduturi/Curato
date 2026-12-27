@@ -1,14 +1,14 @@
 <?php
 
-namespace Chipmunk\Addons;
+namespace Curato\Addons;
 
-use Chipmunk\Helpers;
+use Curato\Helpers;
 
 /**
  * Allows users to sign-up and improve the experience of the theme
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Members
 {
@@ -61,7 +61,7 @@ class Members
     private function hooks()
     {
         add_action('init', [$this, 'setup_addon']);
-        add_filter('chipmunk_settings_addons', [$this, 'add_settings_addon']);
+        add_filter('curato_settings_addons', [$this, 'add_settings_addon']);
     }
 
     /**
@@ -76,45 +76,45 @@ class Members
         // Information needed for creating the addon's pages
         $page_definitions = [
             'login' => [
-                'title' => __('Login', 'chipmunk'),
-                'content' => '[chipmunk-login-form]',
+                'title' => __('Login', 'curato'),
+                'content' => '[curato-login-form]',
                 'template' => 'page-narrow-width.php',
             ],
 
             'register' => [
-                'title' => __('Register', 'chipmunk'),
-                'content' => '[chipmunk-register-form]',
+                'title' => __('Register', 'curato'),
+                'content' => '[curato-register-form]',
                 'template' => 'page-narrow-width.php',
             ],
 
             'lost-password' => [
-                'title' => __('Forgot Your Password?', 'chipmunk'),
-                'content' => '[chipmunk-lost-password-form]',
+                'title' => __('Forgot Your Password?', 'curato'),
+                'content' => '[curato-lost-password-form]',
                 'template' => 'page-narrow-width.php',
             ],
 
             'reset-password' => [
-                'title' => __('Reset Password', 'chipmunk'),
-                'content' => '[chipmunk-reset-password-form]',
+                'title' => __('Reset Password', 'curato'),
+                'content' => '[curato-reset-password-form]',
                 'template' => 'page-narrow-width.php',
             ],
 
             'profile' => [
-                'title' => __('Edit Profile', 'chipmunk'),
-                'content' => '[chipmunk-profile-form]',
+                'title' => __('Edit Profile', 'curato'),
+                'content' => '[curato-profile-form]',
                 'template' => 'page-narrow-width.php',
             ],
 
             'dashboard' => [
-                'title' => __('Dashboard', 'chipmunk'),
-                'content' => '[chipmunk-dashboard]',
+                'title' => __('Dashboard', 'curato'),
+                'content' => '[curato-dashboard]',
                 'template' => 'page-full-width.php',
             ],
         ];
 
         foreach ($page_definitions as $slug => $page) {
             $normalized_slug = str_replace('-', '_', $slug);
-            $option_slug = "chipmunk_{$normalized_slug}_page_id";
+            $option_slug = "curato_{$normalized_slug}_page_id";
             $current_page = $options[$option_slug];
 
             if (empty($current_page) || !get_post($current_page) || get_post_status($current_page) != 'publish') {

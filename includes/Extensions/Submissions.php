@@ -1,16 +1,16 @@
 <?php
 
-namespace Chipmunk\Extensions;
+namespace Curato\Extensions;
 
-use Chipmunk\Helpers;
-use Chipmunk\Customizer;
-use Chipmunk\Vendors\OpenGraph;
+use Curato\Helpers;
+use Curato\Customizer;
+use Curato\Vendors\OpenGraph;
 
 /**
  * Submission form class
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 class Submissions
 {
@@ -61,20 +61,20 @@ class Submissions
     private function validate()
     {
         if (isset($this->data['g-recaptcha-response']) && !Helpers::verify_recaptcha($this->data['g-recaptcha-response'])) {
-            throw new \Exception(esc_html__('Please verify that you are not a robot.', 'chipmunk'));
+            throw new \Exception(esc_html__('Please verify that you are not a robot.', 'curato'));
             return false;
         }
 
-        foreach (apply_filters('chipmunk_submission_required_fields', $this->required) as $field) {
+        foreach (apply_filters('curato_submission_required_fields', $this->required) as $field) {
             if (empty($this->data[$field])) {
-                throw new \Exception(esc_html__('Please fill out required fields.', 'chipmunk'));
+                throw new \Exception(esc_html__('Please fill out required fields.', 'curato'));
                 return false;
             }
         }
 
         foreach ($this->required_empty as $field) {
             if (!empty($this->data[$field])) {
-                throw new \Exception(esc_html__('Your request could not be processed.', 'chipmunk'));
+                throw new \Exception(esc_html__('Your request could not be processed.', 'curato'));
                 return false;
             }
         }
@@ -135,7 +135,7 @@ class Submissions
         $submitter  = function_exists('get_field') ? get_field($this->meta_prefix . '_submitter', $post_id) : get_post_meta($post_id, $this->meta_prefix . '_submitter', true);
         $headers    = ['Content-Type: text/html; charset=UTF-8'];
 
-        $subject    = sprintf(esc_html__('%s: New user submission', 'chipmunk'), $name);
+        $subject    = sprintf(esc_html__('%s: New user submission', 'curato'), $name);
         $template   = Helpers::get_template_part('emails/submission', ['subject' => $subject, 'post' => $post, 'submitter' => $submitter], false);
 
         wp_mail($admin, $subject, $template, $headers);
@@ -214,7 +214,7 @@ class Submissions
 
         $post_object = [
             'post_type'     => Helpers::get_resource_post_type(),
-            'post_status'   => apply_filters('chipmunk_submission_post_status', 'pending'),
+            'post_status'   => apply_filters('curato_submission_post_status', 'pending'),
             'post_title'    => $name,
             'post_content'  => $content,
             'post_author'   => $author_id,
@@ -229,7 +229,7 @@ class Submissions
                 update_field($this->meta_prefix . '_links', [
                     [
                         'link' => [
-                            'title'  => apply_filters('chipmunk_submission_link_title', __('Visit website', 'chipmunk')),
+                            'title'  => apply_filters('curato_submission_link_title', __('Visit website', 'curato')),
                             'url'    => esc_url($website),
                             'target' => '_blank',
                         ],

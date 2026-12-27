@@ -1,17 +1,17 @@
 <?php
 
 /**
- * Chipmunk: Single template
+ * Curato: Single template
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
-Chipmunk\Extensions\Views::set_views(get_the_ID());
+Curato\Extensions\Views::set_views(get_the_ID());
 get_header(); ?>
 
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
-        <?php Chipmunk\Helpers::get_template_part(['sections/entry', Chipmunk\Helpers::get_template_slug(get_post_type())]); ?>
+        <?php Curato\Helpers::get_template_part(['sections/entry', Curato\Helpers::get_template_slug(get_post_type())]); ?>
 <?php endwhile;
 endif; ?>
 
@@ -23,6 +23,6 @@ endif; ?>
     </div>
 <?php endif; ?>
 
-<?php Chipmunk\Helpers::get_template_part(['sections/loop', Chipmunk\Helpers::get_template_slug(get_post_type())]); ?>
+<?php Curato\Helpers::get_template_part(['sections/loop', Curato\Helpers::get_template_slug(get_post_type())]); ?>
 
 <?php get_footer(); ?>

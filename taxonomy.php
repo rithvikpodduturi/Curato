@@ -1,17 +1,17 @@
 <?php
 
 /**
- * Chipmunk: Taxonomy
+ * Curato: Taxonomy
  *
  * @package WordPress
- * @subpackage Chipmunk
+ * @subpackage Curato
  */
 
 get_header(); ?>
 
 <?php $term = get_queried_object(); ?>
-<?php $query = Chipmunk\Query::get_resources([], $term); ?>
-<?php $collection_taxonomy = Chipmunk\Helpers::get_collection_taxonomy(); ?>
+<?php $query = Curato\Query::get_resources([], $term); ?>
+<?php $collection_taxonomy = Curato\Helpers::get_collection_taxonomy(); ?>
 <?php $children_collections = $term->taxonomy === $collection_taxonomy ? get_terms(['taxonomy' => $collection_taxonomy, 'parent' => $term->term_id]) : []; ?>
 
 <div class="l-section">
@@ -19,10 +19,10 @@ get_header(); ?>
         <?php $title = ucfirst(single_term_title(null, false)); ?>
 
         <div class="l-component l-header">
-            <?php if (Chipmunk\Helpers::is_feature_enabled('sorting', 'resource', false) && $query->have_posts()) : ?>
+            <?php if (Curato\Helpers::is_feature_enabled('sorting', 'resource', false) && $query->have_posts()) : ?>
                 <h1 class="c-heading c-heading--h4"><?php echo esc_html($title); ?></h1>
 
-                <?php Chipmunk\Helpers::get_template_part('partials/filters'); ?>
+                <?php Curato\Helpers::get_template_part('partials/filters'); ?>
 
                 <?php if (!empty($term->description)) : ?>
                     <p class="l-header__copy"><?php echo $term->description; ?></p>
@@ -37,16 +37,16 @@ get_header(); ?>
 
             <?php if (!$query->have_posts() && empty($children_collections)) : ?>
                 <p class="l-header__copy">
-                    <?php esc_html_e('Sorry, there are no resources to display yet.', 'chipmunk'); ?>
+                    <?php esc_html_e('Sorry, there are no resources to display yet.', 'curato'); ?>
                 </p>
             <?php endif; ?>
         </div>
 
-        <?php if (!empty($children_collections) && Chipmunk\Helpers::get_current_page() == 1) : ?>
+        <?php if (!empty($children_collections) && Curato\Helpers::get_current_page() == 1) : ?>
             <div class="l-component">
                 <div class="c-tile__list">
                     <?php foreach ($children_collections as $collection) : ?>
-                        <?php Chipmunk\Helpers::get_template_part('sections/tile-collection', ['collection' => $collection]); ?>
+                        <?php Curato\Helpers::get_template_part('sections/tile-collection', ['collection' => $collection]); ?>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -57,7 +57,7 @@ get_header(); ?>
                 <div class="c-tile__list" data-action-element="load_posts">
                     <?php while ($query->have_posts()) : $query->the_post(); ?>
 
-                        <?php Chipmunk\Helpers::get_template_part('sections/tile-resource'); ?>
+                        <?php Curato\Helpers::get_template_part('sections/tile-resource'); ?>
 
                     <?php endwhile;
                     wp_reset_postdata(); ?>
@@ -66,7 +66,7 @@ get_header(); ?>
         </div>
 
         <div class="l-component l-component--md">
-            <?php Chipmunk\Helpers::get_template_part('sections/pagination', ['query' => $query]); ?>
+            <?php Curato\Helpers::get_template_part('sections/pagination', ['query' => $query]); ?>
         </div>
     </div>
 </div>

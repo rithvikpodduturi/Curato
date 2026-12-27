@@ -2,7 +2,7 @@
 
 <?php foreach ($stats as $stat => $args) : ?>
     <?php if (isset($args)) : ?>
-        <?php $stat_output .= Chipmunk\Helpers::get_template_part("partials/stats/$stat", $args, false); ?>
+        <?php $stat_output .= Curato\Helpers::get_template_part("partials/stats/$stat", $args, false); ?>
     <?php endif; ?>
 <?php endforeach; ?>
 
