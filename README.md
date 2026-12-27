@@ -11,6 +11,7 @@ Curato combines a structured directory CMS with Product Hunt-style discovery mec
 ## Features
 
 - **3 Ready-Made Homepage Designs** — Switch in one click under **WP Admin → Curato → Quick Setup** (or live in Customizer) between **Launch Board** (Product Hunt feed + sidebar), **Directory Hub** (search-first SaaS directory + quick pills), and **Editorial Showcase** (#1 featured spotlight + Top 5 picks).
+- **One-Click Demo Data (Safely Removable)** — Import 12 sample products across every leaderboard tab, 6 categories, 6 tags, 3 blog posts, upvotes, comments with Maker replies, 5-star ratings, and 15 local cover images from **WP Admin → Curato → Demo Data** (or straight from Quick Setup), and remove everything cleanly anytime without touching real content.
 - **Product Launch Leaderboard** — Tabbed `Today`, `This Week`, `This Month`, and `All Time` rankings ordered by upvotes, with automatic fallback to the first non-empty window. Available on the homepage and anywhere via `[curato-leaderboard]`.
 - **Launch List & Multiple Layouts** — Choose between `Launch List (Product Hunt style)`, `Card`, `Card (blank)`, `Tile`, or `List` views in **Appearance → Customize → Resources**.
 - **Timestamped Upvotes & Rate Limiting** — AJAX upvote toggles with live counter sync across all buttons on the page, UTC vote logs (`_curato_upvote_log`), and per-voter transient rate limiting.

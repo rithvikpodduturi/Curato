@@ -5,6 +5,7 @@ namespace Curato;
 use Curato\Settings\Faker;
 use Curato\Settings\Addons;
 use Curato\Settings\Directory;
+use Curato\Settings\DemoData;
 use Curato\Settings\SetupGuide;
 
 /**
@@ -25,8 +26,9 @@ class Settings
         add_action('admin_menu', [$this, 'add_menu_page'], 1);
         add_action('curato_settings_nav', [$this, 'add_menu_page'], 1);
 
-        // Initialize other settings (Quick Setup appears first)
+        // Initialize other settings (Quick Setup appears first, Demo Data second)
         SetupGuide::get_instance()->init();
+        DemoData::get_instance()->init();
         Directory::get_instance()->init();
         Faker::get_instance()->init();
         Addons::get_instance()->init();

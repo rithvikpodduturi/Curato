@@ -154,7 +154,7 @@ class SetupGuide extends Settings
      * @param string $key
      * @return int|false Created/existing page ID
      */
-    private static function ensure_page($key)
+    public static function ensure_page($key)
     {
         $defs = self::get_recommended_pages();
         if (!isset($defs[$key])) {
@@ -314,7 +314,65 @@ class SetupGuide extends Settings
         <div class="curato__setup-grid">
             <?php if (isset($_GET['setup_done'])) : ?>
                 <div class="notice notice-success inline"><p><?php esc_html_e('Setup updated successfully!', 'curato'); ?></p></div>
+            <?php elseif (!empty($_GET['demo_status']) && $_GET['demo_status'] === 'installed') : ?>
+                <div class="notice notice-success inline">
+                    <p>
+                        <?php
+                        printf(
+                            esc_html__('Demo data ready! Created %1$d new listing(s) and %2$d blog post(s).', 'curato'),
+                            isset($_GET['demo_listings']) ? (int) $_GET['demo_listings'] : 0,
+                            isset($_GET['demo_posts']) ? (int) $_GET['demo_posts'] : 0
+                        );
+                        ?>
+                        <a href="<?php echo esc_url(home_url('/')); ?>" target="_blank" style="margin-left:8px;"><strong><?php esc_html_e('View Site →', 'curato'); ?></strong></a>
+                    </p>
+                </div>
+            <?php elseif (!empty($_GET['demo_status']) && $_GET['demo_status'] === 'removed') : ?>
+                <div class="notice notice-info inline">
+                    <p>
+                        <?php
+                        printf(
+                            esc_html__('Removed %d demo item(s). Your real content was untouched.', 'curato'),
+                            isset($_GET['demo_removed']) ? (int) $_GET['demo_removed'] : 0
+                        );
+                        ?>
+                    </p>
+                </div>
             <?php endif; ?>
+
+            <?php $demo_counts = DemoData::get_installed_counts(); ?>
+            <div class="curato__demo-banner">
+                <div>
+                    <h3><?php esc_html_e('Want to see Curato filled with sample products?', 'curato'); ?></h3>
+                    <p>
+                        <?php if ($demo_counts['total'] > 0) : ?>
+                            <?php
+                            printf(
+                                esc_html__('%1$d demo listing(s), %2$d categories, and %3$d blog post(s) are currently loaded.', 'curato'),
+                                (int) $demo_counts['listings'],
+                                (int) $demo_counts['categories'],
+                                (int) $demo_counts['posts']
+                            );
+                            ?>
+                        <?php else : ?>
+                            <?php esc_html_e('Import 12 sample products, 6 categories, upvotes, comments, ratings, and 3 blog posts in one click — safely removable anytime.', 'curato'); ?>
+                        <?php endif; ?>
+                    </p>
+                </div>
+                <div class="curato__demo-actions">
+                    <?php if ($demo_counts['total'] === 0) : ?>
+                        <form method="post" action="">
+                            <?php wp_nonce_field(DemoData::NONCE_ACTION, DemoData::NONCE_NAME); ?>
+                            <input type="hidden" name="curato_demo_action" value="install" />
+                            <input type="hidden" name="curato_demo_return_tab" value="setup" />
+                            <button type="submit" class="button button-primary"><?php esc_html_e('Load Demo Data', 'curato'); ?></button>
+                        </form>
+                    <?php endif; ?>
+                    <a href="?page=<?php echo esc_attr(THEME_SLUG); ?>&tab=demo" class="button">
+                        <?php echo $demo_counts['total'] > 0 ? esc_html__('Manage Demo Data', 'curato') : esc_html__('Options', 'curato'); ?>
+                    </a>
+                </div>
+            </div>
 
             <div class="curato__box curato__box--wide">
                 <div class="curato__box-head">
