@@ -5,7 +5,7 @@ namespace Curato\Settings;
 use Curato\Settings;
 
 /**
- * Directory structure settings (post type, taxonomies, external plugin compatibility)
+ * User-friendly Directory Structure settings with auto-detection and automatic permalink flush
  *
  * @package WordPress
  * @subpackage Curato
@@ -39,6 +39,11 @@ class Directory extends Settings
     private $slug = 'directory';
 
     /**
+     * Transient flag used to flush rewrite rules automatically after settings change
+     */
+    const FLUSH_TRANSIENT = 'curato_flush_rewrite_rules';
+
+    /**
      * Protected constructor for singleton
      */
     protected function __construct()
@@ -51,6 +56,8 @@ class Directory extends Settings
     public function init()
     {
         add_action('admin_init', [$this, 'register_options']);
+        add_action('admin_init', [$this, 'handle_connect_action']);
+        add_action('init', [$this, 'maybe_flush_rewrites'], 99);
         add_filter('curato_settings_tabs', [$this, 'add_settings_tab']);
     }
 
@@ -59,35 +66,223 @@ class Directory extends Settings
      */
     public function register_options()
     {
-        register_setting($this->option_group, 'curato_resource_post_type', [
-            'type'              => 'string',
-            'sanitize_callback' => 'sanitize_key',
-            'default'           => 'resource',
+        $options = [
+            'curato_resource_post_type' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_key',
+                'default'           => 'resource',
+            ],
+            'curato_collection_taxonomy' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_key',
+                'default'           => 'resource-collection',
+            ],
+            'curato_tag_taxonomy' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_key',
+                'default'           => 'resource-tag',
+            ],
+            'curato_website_meta_key' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_key',
+                'default'           => '',
+            ],
+            'curato_external_directory_types' => [
+                'type'              => 'boolean',
+                'sanitize_callback' => 'rest_sanitize_boolean',
+                'default'           => false,
+            ],
+        ];
+
+        foreach ($options as $name => $args) {
+            register_setting($this->option_group, $name, $args);
+            add_action("update_option_{$name}", [$this, 'schedule_rewrite_flush']);
+            add_action("add_option_{$name}", [$this, 'schedule_rewrite_flush']);
+        }
+    }
+
+    /**
+     * Schedule an automatic rewrite rule flush on the next request
+     */
+    public function schedule_rewrite_flush()
+    {
+        set_transient(self::FLUSH_TRANSIENT, 1, 5 * MINUTE_IN_SECONDS);
+    }
+
+    /**
+     * Flush rewrite rules automatically if Directory settings were recently updated
+     */
+    public function maybe_flush_rewrites()
+    {
+        if (get_transient(self::FLUSH_TRANSIENT)) {
+            delete_transient(self::FLUSH_TRANSIENT);
+            flush_rewrite_rules(false);
+        }
+    }
+
+    /**
+     * Handle friendly form submission (auto-detect mode switcher, dropdowns, and permalink flush)
+     */
+    public function handle_connect_action()
+    {
+        if (empty($_POST['curato_directory_save'])) {
+            return;
+        }
+
+        if (!current_user_can('edit_theme_options')) {
+            return;
+        }
+
+        if (!isset($_POST['curato_directory_nonce']) || !wp_verify_nonce(wp_unslash($_POST['curato_directory_nonce']), 'curato_directory_save')) {
+            return;
+        }
+
+        $mode = isset($_POST['curato_directory_mode']) ? sanitize_key(wp_unslash($_POST['curato_directory_mode'])) : 'builtin';
+
+        if ($mode === 'builtin') {
+            update_option('curato_resource_post_type', 'resource');
+            update_option('curato_collection_taxonomy', 'resource-collection');
+            update_option('curato_tag_taxonomy', 'resource-tag');
+            update_option('curato_external_directory_types', false);
+            if (isset($_POST['curato_website_meta_key'])) {
+                update_option('curato_website_meta_key', sanitize_key(wp_unslash($_POST['curato_website_meta_key'])));
+            }
+        } elseif ($mode === 'external') {
+            $post_type = isset($_POST['curato_external_post_type']) ? sanitize_key(wp_unslash($_POST['curato_external_post_type'])) : '';
+            if (!empty($post_type)) {
+                update_option('curato_resource_post_type', $post_type);
+                update_option('curato_external_directory_types', true);
+
+                // Auto-pick taxonomies if user left them empty
+                $tax_objects = get_object_taxonomies($post_type, 'objects');
+                $selected_col = isset($_POST['curato_external_collection_tax']) ? sanitize_key(wp_unslash($_POST['curato_external_collection_tax'])) : '';
+                $selected_tag = isset($_POST['curato_external_tag_tax']) ? sanitize_key(wp_unslash($_POST['curato_external_tag_tax'])) : '';
+
+                if ($selected_col === '' && !empty($tax_objects)) {
+                    foreach ($tax_objects as $tax_slug => $tax_obj) {
+                        if (!empty($tax_obj->hierarchical)) {
+                            $selected_col = $tax_slug;
+                            break;
+                        }
+                    }
+                }
+                if ($selected_tag === '' && !empty($tax_objects)) {
+                    foreach ($tax_objects as $tax_slug => $tax_obj) {
+                        if (empty($tax_obj->hierarchical) && $tax_slug !== $selected_col) {
+                            $selected_tag = $tax_slug;
+                            break;
+                        }
+                    }
+                }
+
+                update_option('curato_collection_taxonomy', $selected_col ?: 'resource-collection');
+                update_option('curato_tag_taxonomy', $selected_tag ?: 'resource-tag');
+
+                $meta_key = isset($_POST['curato_external_website_meta']) ? sanitize_key(wp_unslash($_POST['curato_external_website_meta'])) : '';
+                update_option('curato_website_meta_key', $meta_key);
+            }
+        } else {
+            // Custom slugs (advanced)
+            $post_type = sanitize_key(wp_unslash($_POST['curato_resource_post_type'] ?? 'resource')) ?: 'resource';
+            $collection = sanitize_key(wp_unslash($_POST['curato_collection_taxonomy'] ?? 'resource-collection')) ?: 'resource-collection';
+            $tag = sanitize_key(wp_unslash($_POST['curato_tag_taxonomy'] ?? 'resource-tag')) ?: 'resource-tag';
+            $meta_key = sanitize_key(wp_unslash($_POST['curato_website_meta_key'] ?? ''));
+            $external = !empty($_POST['curato_external_directory_types']);
+
+            update_option('curato_resource_post_type', $post_type);
+            update_option('curato_collection_taxonomy', $collection);
+            update_option('curato_tag_taxonomy', $tag);
+            update_option('curato_website_meta_key', $meta_key);
+            update_option('curato_external_directory_types', $external);
+        }
+
+        // Flush rewrite rules immediately so URLs work right away without visiting Permalinks
+        $this->schedule_rewrite_flush();
+        flush_rewrite_rules(false);
+
+        $redirect_url = add_query_arg([
+            'page'    => THEME_SLUG,
+            'tab'     => $this->slug,
+            'updated' => '1',
+        ], admin_url('admin.php'));
+
+        wp_safe_redirect($redirect_url);
+        exit;
+    }
+
+    /**
+     * Detect public custom post types registered by plugins (JetEngine, CPT UI, etc.)
+     *
+     * @return array
+     */
+    public static function get_detected_post_types()
+    {
+        $all = get_post_types(['public' => true, '_builtin' => false], 'objects');
+        $current = get_option('curato_resource_post_type', 'resource');
+        $is_external = (bool) get_option('curato_external_directory_types', false);
+        $detected = [];
+
+        foreach ($all as $slug => $obj) {
+            // Skip Curato's own built-in 'resource' CPT unless another plugin manages it
+            if ($slug === 'resource' && !$is_external) {
+                continue;
+            }
+            $counts = wp_count_posts($slug);
+            $published = isset($counts->publish) ? (int) $counts->publish : 0;
+            $detected[$slug] = [
+                'slug'  => $slug,
+                'label' => $obj->labels->name ?? ucfirst($slug),
+                'count' => $published,
+                'active' => ($slug === $current && $is_external),
+            ];
+        }
+
+        return $detected;
+    }
+
+    /**
+     * Sample custom post meta keys from an existing post of the given CPT
+     *
+     * @param string $post_type
+     * @return array
+     */
+    public static function get_sample_meta_keys($post_type)
+    {
+        if (empty($post_type)) {
+            return [];
+        }
+
+        $sample_posts = get_posts([
+            'post_type'      => $post_type,
+            'posts_per_page' => 5,
+            'post_status'    => ['publish', 'draft', 'pending'],
+            'fields'         => 'ids',
         ]);
 
-        register_setting($this->option_group, 'curato_collection_taxonomy', [
-            'type'              => 'string',
-            'sanitize_callback' => 'sanitize_key',
-            'default'           => 'resource-collection',
-        ]);
+        $keys = [];
+        $ignore_prefixes = ['_edit_', '_wp_', '_thumbnail', '_elementor', '_jet_', '_oembed', '_rank_math', '_yoast', '_curato_'];
 
-        register_setting($this->option_group, 'curato_tag_taxonomy', [
-            'type'              => 'string',
-            'sanitize_callback' => 'sanitize_key',
-            'default'           => 'resource-tag',
-        ]);
+        foreach ($sample_posts as $post_id) {
+            $meta = get_post_meta($post_id);
+            if (!is_array($meta)) {
+                continue;
+            }
+            foreach ($meta as $key => $values) {
+                $skip = false;
+                foreach ($ignore_prefixes as $prefix) {
+                    if (strpos($key, $prefix) === 0) {
+                        $skip = true;
+                        break;
+                    }
+                }
+                if (!$skip && !empty($values[0]) && is_string($values[0])) {
+                    $keys[$key] = $values[0];
+                }
+            }
+        }
 
-        register_setting($this->option_group, 'curato_website_meta_key', [
-            'type'              => 'string',
-            'sanitize_callback' => 'sanitize_key',
-            'default'           => '',
-        ]);
-
-        register_setting($this->option_group, 'curato_external_directory_types', [
-            'type'              => 'boolean',
-            'sanitize_callback' => 'rest_sanitize_boolean',
-            'default'           => false,
-        ]);
+        ksort($keys);
+        return $keys;
     }
 
     /**
@@ -105,7 +300,7 @@ class Directory extends Settings
     }
 
     /**
-     * Render settings form
+     * Render user-friendly Directory settings form
      */
     private function get_settings_content()
     {
@@ -115,58 +310,200 @@ class Directory extends Settings
         $website_key   = get_option('curato_website_meta_key', '');
         $external_mode = (bool) get_option('curato_external_directory_types', false);
 
+        $detected_cpts = self::get_detected_post_types();
+        $locked_by_config = defined('CURATO_RESOURCE_POST_TYPE')
+            || defined('CURATO_COLLECTION_TAXONOMY')
+            || defined('CURATO_TAG_TAXONOMY')
+            || defined('CURATO_REGISTER_DIRECTORY_TYPES');
+
+        if ($external_mode && isset($detected_cpts[$post_type])) {
+            $current_mode = 'external';
+        } elseif (!$external_mode && $post_type === 'resource' && $collection === 'resource-collection' && $tag === 'resource-tag') {
+            $current_mode = 'builtin';
+        } else {
+            $current_mode = 'custom';
+        }
+
+        $selected_external_cpt = isset($detected_cpts[$post_type])
+            ? $post_type
+            : (empty($detected_cpts) ? '' : array_key_first($detected_cpts));
+
+        $taxonomies = !empty($selected_external_cpt) ? get_object_taxonomies($selected_external_cpt, 'objects') : [];
+        $meta_keys  = !empty($selected_external_cpt) ? self::get_sample_meta_keys($selected_external_cpt) : [];
+
         ob_start();
 ?>
-        <form action="options.php" method="post" class="curato__box">
-            <?php settings_fields($this->option_group); ?>
+        <div class="curato__box curato__box--wide">
+            <?php if (!empty($_GET['updated'])) : ?>
+                <div class="notice notice-success inline"><p><?php esc_html_e('Directory settings saved and URLs refreshed automatically.', 'curato'); ?></p></div>
+            <?php endif; ?>
 
-            <h3><?php esc_html_e('Directory Structure', 'curato'); ?></h3>
-            <p class="description">
-                <?php esc_html_e('Match an existing site structure (for example, tools / tool-category on sites migrating from JetEngine) without losing URLs or SEO. After saving changes, re-save Settings → Permalinks.', 'curato'); ?>
+            <?php if ($locked_by_config) : ?>
+                <div class="notice notice-warning inline"><p><?php esc_html_e('One or more directory settings are currently overridden by constants in wp-config.php.', 'curato'); ?></p></div>
+            <?php endif; ?>
+
+            <h2><?php esc_html_e('Choose Where Your Listings Live', 'curato'); ?></h2>
+            <p class="curato__lead">
+                <?php esc_html_e('Pick an option below — no code or manual permalink flushing needed. Curato updates your URLs automatically when you save.', 'curato'); ?>
             </p>
 
-            <table class="form-table" role="presentation">
-                <tr>
-                    <th scope="row"><label for="curato_resource_post_type"><?php esc_html_e('Item post type slug', 'curato'); ?></label></th>
-                    <td>
-                        <input type="text" id="curato_resource_post_type" name="curato_resource_post_type" value="<?php echo esc_attr($post_type); ?>" class="regular-text code" placeholder="resource" />
-                        <p class="description"><?php esc_html_e('Default: resource. For Notable Tools, use: tools', 'curato'); ?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><label for="curato_collection_taxonomy"><?php esc_html_e('Category taxonomy slug', 'curato'); ?></label></th>
-                    <td>
-                        <input type="text" id="curato_collection_taxonomy" name="curato_collection_taxonomy" value="<?php echo esc_attr($collection); ?>" class="regular-text code" placeholder="resource-collection" />
-                        <p class="description"><?php esc_html_e('Default: resource-collection. For Notable Tools, use: tool-category', 'curato'); ?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><label for="curato_tag_taxonomy"><?php esc_html_e('Tag taxonomy slug', 'curato'); ?></label></th>
-                    <td>
-                        <input type="text" id="curato_tag_taxonomy" name="curato_tag_taxonomy" value="<?php echo esc_attr($tag); ?>" class="regular-text code" placeholder="resource-tag" />
-                        <p class="description"><?php esc_html_e('Default: resource-tag.', 'curato'); ?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><label for="curato_website_meta_key"><?php esc_html_e('External website meta key', 'curato'); ?></label></th>
-                    <td>
-                        <input type="text" id="curato_website_meta_key" name="curato_website_meta_key" value="<?php echo esc_attr($website_key); ?>" class="regular-text code" placeholder="tool_url" />
-                        <p class="description"><?php esc_html_e('Optional fallback post meta key (e.g., from JetEngine) used if the built-in website/links field is empty.', 'curato'); ?></p>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><?php esc_html_e('External CPT registration', 'curato'); ?></th>
-                    <td>
-                        <label for="curato_external_directory_types">
-                            <input type="checkbox" id="curato_external_directory_types" name="curato_external_directory_types" value="1" <?php checked(true, $external_mode); ?> />
-                            <?php esc_html_e('Post type and taxonomies are already registered by another plugin (e.g., JetEngine, CPT UI)', 'curato'); ?>
-                        </label>
-                    </td>
-                </tr>
-            </table>
+            <form action="" method="post" class="curato__dir-form">
+                <?php wp_nonce_field('curato_directory_save', 'curato_directory_nonce'); ?>
+                <input type="hidden" name="curato_directory_save" value="1" />
 
-            <?php submit_button(); ?>
-        </form>
+                <div class="curato__choice-cards">
+                    <label class="curato__choice-card<?php echo $current_mode === 'builtin' ? ' is-selected' : ''; ?>">
+                        <input type="radio" name="curato_directory_mode" value="builtin" <?php checked($current_mode, 'builtin'); ?> />
+                        <span class="curato__choice-title"><?php esc_html_e('Use Curato’s Built-in Directory', 'curato'); ?></span>
+                        <span class="curato__choice-desc"><?php esc_html_e('Best for new sites. Uses simple built-in listings, categories, and tags.', 'curato'); ?></span>
+                    </label>
+
+                    <label class="curato__choice-card<?php echo $current_mode === 'external' ? ' is-selected' : ''; ?>">
+                        <input type="radio" name="curato_directory_mode" value="external" <?php checked($current_mode, 'external'); ?> <?php disabled(empty($detected_cpts)); ?> />
+                        <span class="curato__choice-title"><?php esc_html_e('Connect Existing Listings', 'curato'); ?></span>
+                        <span class="curato__choice-desc">
+                            <?php if (!empty($detected_cpts)) : ?>
+                                <?php printf(esc_html__('Detected %d existing content type(s) on this site (e.g., from JetEngine or CPT UI). Keep all existing URLs & SEO.', 'curato'), count($detected_cpts)); ?>
+                            <?php else : ?>
+                                <?php esc_html_e('No plugin-created post types detected yet. Activate JetEngine or CPT UI first, or choose Built-in above.', 'curato'); ?>
+                            <?php endif; ?>
+                        </span>
+                    </label>
+
+                    <label class="curato__choice-card<?php echo $current_mode === 'custom' ? ' is-selected' : ''; ?>">
+                        <input type="radio" name="curato_directory_mode" value="custom" <?php checked($current_mode, 'custom'); ?> />
+                        <span class="curato__choice-title"><?php esc_html_e('Custom Slugs (Advanced)', 'curato'); ?></span>
+                        <span class="curato__choice-desc"><?php esc_html_e('Manually set post type, category, and tag slugs (for example, when replacing a plugin while preserving URLs).', 'curato'); ?></span>
+                    </label>
+                </div>
+
+                <div class="curato__mode-panel" data-curato-mode="external" <?php echo $current_mode === 'external' ? '' : 'style="display:none;"'; ?>>
+                    <?php if (!empty($detected_cpts)) : ?>
+                        <table class="form-table" role="presentation">
+                            <tr>
+                                <th scope="row"><label for="curato_external_post_type"><?php esc_html_e('Existing listings type', 'curato'); ?></label></th>
+                                <td>
+                                    <select id="curato_external_post_type" name="curato_external_post_type" class="regular-text">
+                                        <?php foreach ($detected_cpts as $cpt) : ?>
+                                            <option value="<?php echo esc_attr($cpt['slug']); ?>" <?php selected($selected_external_cpt, $cpt['slug']); ?>>
+                                                <?php printf(esc_html__('%1$s (%2$d items) — %3$s', 'curato'), $cpt['label'], $cpt['count'], $cpt['slug']); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <p class="description"><?php esc_html_e('Select the post type created by your plugin (for example, Tools).', 'curato'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="curato_external_collection_tax"><?php esc_html_e('Category taxonomy', 'curato'); ?></label></th>
+                                <td>
+                                    <select id="curato_external_collection_tax" name="curato_external_collection_tax" class="regular-text">
+                                        <option value=""><?php esc_html_e('Auto-detect best match', 'curato'); ?></option>
+                                        <?php foreach ($taxonomies as $tax_slug => $tax_obj) : ?>
+                                            <option value="<?php echo esc_attr($tax_slug); ?>" <?php selected($collection, $tax_slug); ?>>
+                                                <?php echo esc_html(($tax_obj->labels->name ?? $tax_slug) . ' — ' . $tax_slug); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="curato_external_tag_tax"><?php esc_html_e('Tag taxonomy (optional)', 'curato'); ?></label></th>
+                                <td>
+                                    <select id="curato_external_tag_tax" name="curato_external_tag_tax" class="regular-text">
+                                        <option value=""><?php esc_html_e('Auto-detect / None', 'curato'); ?></option>
+                                        <?php foreach ($taxonomies as $tax_slug => $tax_obj) : ?>
+                                            <option value="<?php echo esc_attr($tax_slug); ?>" <?php selected($tag, $tax_slug); ?>>
+                                                <?php echo esc_html(($tax_obj->labels->name ?? $tax_slug) . ' — ' . $tax_slug); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><label for="curato_external_website_meta"><?php esc_html_e('Website URL field (optional)', 'curato'); ?></label></th>
+                                <td>
+                                    <input type="text" id="curato_external_website_meta" name="curato_external_website_meta" list="curato_detected_meta_keys" value="<?php echo esc_attr($website_key); ?>" class="regular-text code" placeholder="<?php esc_attr_e('Pick from dropdown or type field name', 'curato'); ?>" />
+                                    <?php if (!empty($meta_keys)) : ?>
+                                        <datalist id="curato_detected_meta_keys">
+                                            <?php foreach ($meta_keys as $mk => $sample_val) : ?>
+                                                <option value="<?php echo esc_attr($mk); ?>"><?php echo esc_html(wp_html_excerpt($sample_val, 50, '…')); ?></option>
+                                            <?php endforeach; ?>
+                                        </datalist>
+                                        <p class="description"><?php esc_html_e('Click the box to pick from fields detected on your existing listings (e.g., affiliate or website link).', 'curato'); ?></p>
+                                    <?php else : ?>
+                                        <p class="description"><?php esc_html_e('Optional custom field name storing each item’s website URL.', 'curato'); ?></p>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        </table>
+                    <?php endif; ?>
+                </div>
+
+                <div class="curato__mode-panel" data-curato-mode="custom" <?php echo $current_mode === 'custom' ? '' : 'style="display:none;"'; ?>>
+                    <table class="form-table" role="presentation">
+                        <tr>
+                            <th scope="row"><label for="curato_resource_post_type"><?php esc_html_e('Item post type slug', 'curato'); ?></label></th>
+                            <td>
+                                <input type="text" id="curato_resource_post_type" name="curato_resource_post_type" value="<?php echo esc_attr($post_type); ?>" class="regular-text code" placeholder="resource" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><label for="curato_collection_taxonomy"><?php esc_html_e('Category taxonomy slug', 'curato'); ?></label></th>
+                            <td>
+                                <input type="text" id="curato_collection_taxonomy" name="curato_collection_taxonomy" value="<?php echo esc_attr($collection); ?>" class="regular-text code" placeholder="resource-collection" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><label for="curato_tag_taxonomy"><?php esc_html_e('Tag taxonomy slug', 'curato'); ?></label></th>
+                            <td>
+                                <input type="text" id="curato_tag_taxonomy" name="curato_tag_taxonomy" value="<?php echo esc_attr($tag); ?>" class="regular-text code" placeholder="resource-tag" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><label for="curato_website_meta_key"><?php esc_html_e('External website meta key', 'curato'); ?></label></th>
+                            <td>
+                                <input type="text" id="curato_website_meta_key" name="curato_website_meta_key" value="<?php echo esc_attr($website_key); ?>" class="regular-text code" placeholder="tool_url" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><?php esc_html_e('Managed by another plugin', 'curato'); ?></th>
+                            <td>
+                                <label for="curato_external_directory_types">
+                                    <input type="checkbox" id="curato_external_directory_types" name="curato_external_directory_types" value="1" <?php checked(true, $external_mode); ?> />
+                                    <?php esc_html_e('Do not register post type/taxonomies in Curato (another plugin already registers them)', 'curato'); ?>
+                                </label>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <?php submit_button(__('Save Directory Settings', 'curato')); ?>
+            </form>
+        </div>
+
+        <script>
+            (function() {
+                const radios = document.querySelectorAll('input[name="curato_directory_mode"]');
+                const panels = document.querySelectorAll('.curato__mode-panel');
+                const cards = document.querySelectorAll('.curato__choice-card');
+
+                function sync() {
+                    const checked = document.querySelector('input[name="curato_directory_mode"]:checked');
+                    const mode = checked ? checked.value : 'builtin';
+
+                    cards.forEach((card) => {
+                        const input = card.querySelector('input[type="radio"]');
+                        card.classList.toggle('is-selected', Boolean(input && input.checked));
+                    });
+
+                    panels.forEach((panel) => {
+                        panel.style.display = panel.dataset.curatoMode === mode ? '' : 'none';
+                    });
+                }
+
+                radios.forEach((radio) => radio.addEventListener('change', sync));
+            })();
+        </script>
 <?php
         return ob_get_clean();
     }

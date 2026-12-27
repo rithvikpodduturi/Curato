@@ -1,0 +1,228 @@
+/*
+** Admin / Quick Setup & Directory Picker
+** ----------------------------------------------------------------------------- */
+
+.curato__box--wide {
+  padding: 1.75rem 2rem;
+
+  @include bp(md) {
+    max-width: 960px;
+  }
+
+  > h2,
+  .curato__box-head h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1d2327;
+  }
+
+  .notice.inline {
+    margin: 0 0 1.25rem;
+  }
+}
+
+.curato__box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.curato__lead {
+  margin: 0 0 1.25rem !important;
+  color: #50575e;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.curato__setup-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.curato__checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e2e4e7;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.curato__check-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f1;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  form {
+    margin: 0;
+  }
+}
+
+.curato__check-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-weight: 700;
+  font-size: 0.85rem;
+
+  .is-done & {
+    background: #eaf6ec;
+    color: #1f6b2e;
+  }
+}
+
+.curato__check-body {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  strong {
+    font-size: 0.95rem;
+    color: #1d2327;
+  }
+
+  span {
+    font-size: 0.85rem;
+    color: #646970;
+    line-height: 1.45;
+  }
+}
+
+.curato__check-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.curato__choice-cards {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  @include bp(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.curato__choice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.25rem;
+  border: 2px solid #dcdcde;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: var(--curato--color--primary);
+  }
+
+  &.is-selected {
+    border-color: var(--curato--color--primary);
+    background: #f7f7fb;
+    box-shadow: 0 0 0 1px var(--curato--color--primary);
+  }
+
+  input[type='radio'] {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+.curato__choice-title {
+  padding-right: 1.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1d2327;
+}
+
+.curato__choice-desc {
+  font-size: 0.83rem;
+  color: #646970;
+  line-height: 1.45;
+}
+
+.curato__mode-panel {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: #f9f9fb;
+  border: 1px solid #e2e4e7;
+  border-radius: 6px;
+
+  .form-table {
+    margin-top: 0 !important;
+  }
+}
+
+.curato__shortcode-list {
+  display: grid;
+  gap: 1rem;
+
+  @include bp(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.curato__shortcode-card {
+  padding: 1rem 1.15rem;
+  border: 1px solid #e2e4e7;
+  border-radius: 6px;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  strong {
+    font-size: 0.92rem;
+    color: #1d2327;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: #646970;
+  }
+}
+
+.curato__copy-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+
+  code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

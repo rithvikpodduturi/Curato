@@ -41,31 +41,49 @@ Curato combines a structured directory CMS with Product Hunt-style discovery mec
 
 ---
 
-## Configuring Post Types & Taxonomies
+## Quick Setup (No Coding Required)
 
-By default, Curato registers `resource`, `resource-collection`, and `resource-tag`. To match an existing directory site (for example, `tools` and `tool-category` on a site using JetEngine or CPT UI), configure them in **WP Admin → Curato → Directory** or in `wp-config.php`:
+After activating Curato, open **WP Admin → Curato → Quick Setup**:
+
+1. **Checklist & Launch Layout** — See your site status at a glance and enable the **Product Hunt-style Launch View** in one click.
+2. **One-Click Essential Pages** — Click **Create Missing Page(s)** to automatically create **Submit**, **Top Launches**, **Browse All**, **Categories**, and **Blog** pages with the right blocks/templates and Customizer links already wired.
+3. **Connect Existing Listings (JetEngine, CPT UI, etc.)** — Open **WP Admin → Curato → Directory** and choose:
+   - **Use Curato’s Built-in Directory** *(best for new sites)*
+   - **Connect Existing Listings** — automatically detects existing custom post types (e.g., `tools`), categories (e.g., `tool-category`), tags, and website URL fields in dropdown menus
+   - **Custom Slugs (Advanced)** — override slugs manually if replacing a plugin while keeping URLs
+   - Permalinks refresh **automatically** when you save (no manual visit to Settings → Permalinks needed).
+4. **Add Sections Visually (Gutenberg Blocks)** — In the WordPress Block Editor, click **`+`**, search for **Curato**, and insert:
+   - **Curato: Top Launches** — tabbed leaderboard with sidebar controls for heading, default tab, and item limit
+   - **Curato: Submit Form** — login-gated submission form with custom heading
+   - **Curato: Directory Counter** — live published/pending/draft item count
+
+---
+
+## Shortcodes (Optional — for Elementor / Classic Editor)
+
+Copy any shortcode directly with 1-click **Copy** buttons under **WP Admin → Curato → Quick Setup**:
+
+| Shortcode | Description |
+| --- | --- |
+| `[curato-leaderboard title="Top Launches" period="today" limit="10"]` | Renders the tabbed upvote leaderboard (`today`, `week`, `month`, `all`). |
+| `[curato-submit title="Submit a Product"]` | Renders the frontend submission form (login-only by default). |
+| `[curato-counter]` | Displays the total count of published directory items. |
+
+<details>
+<summary><strong>Advanced: Override via <code>wp-config.php</code> constants</strong></summary>
+
+Developers can optionally lock directory settings in `wp-config.php`:
 
 ```php
 define('CURATO_RESOURCE_POST_TYPE', 'tools');
 define('CURATO_COLLECTION_TAXONOMY', 'tool-category');
 define('CURATO_TAG_TAXONOMY', 'tool-tag');
-define('CURATO_WEBSITE_META_KEY', 'tool_url');       // optional fallback post meta key
-define('CURATO_REGISTER_DIRECTORY_TYPES', true);     // set false if JetEngine/CPT UI registers them
+define('CURATO_WEBSITE_META_KEY', 'tool_url');
+define('CURATO_REGISTER_DIRECTORY_TYPES', true); // set false if JetEngine/CPT UI registers them
 ```
 
-After updating slugs, visit **Settings → Permalinks** and click **Save Changes** to flush rewrite rules.
-
-For a full walkthrough using `notabletools.com` as an example, see [`docs/notabletools-setup.md`](docs/notabletools-setup.md).
-
----
-
-## Shortcodes
-
-| Shortcode | Description |
-| --- | --- |
-| `[curato-leaderboard title="Top Launches" period="today" limit="10"]` | Renders the tabbed upvote leaderboard (`today`, `week`, `month`, `all`). |
-| `[curato-submit title="Submit a Tool"]` | Renders the frontend submission form (login-only by default). |
-| `[curato-counter]` | Displays the total count of published directory items. |
+See [`docs/notabletools-setup.md`](docs/notabletools-setup.md) for a walkthrough using `notabletools.com`.
+</details>
 
 ---
 

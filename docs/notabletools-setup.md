@@ -1,46 +1,29 @@
 # Using Curato for Notable Tools (`notabletools.com`)
 
-Curato stays white-label and reusable. You apply Notable Tools' structure, branding, and content compatibility via configuration rather than hardcoding brand values into the theme.
+Curato stays white-label and reusable. You can set up Notable Tools completely inside WordPress Admin—no coding or `wp-config.php` edits required.
 
-## 1. Preserve Existing URLs & SEO Structure
+## 1. Connect Existing `/tools/` Listings (2 Clicks)
 
-`notabletools.com` currently serves directory content via:
+1. Activate **Curato** under **Appearance → Themes**.
+2. Go to **WP Admin → Curato → Directory**.
+3. Select **Connect Existing Listings**:
+   - Curato auto-detects JetEngine's `tools` post type and `tool-category` taxonomy.
+   - Pick **Tools** as the listings type, **Tool Category** as the category taxonomy, and choose your website/affiliate URL field from the dropdown suggestions.
+4. Click **Save Directory Settings**. Permalinks refresh automatically—your `/tools/` and `/tool-category/` URLs keep working immediately.
 
-- Archive: `/tools/`
-- Single listing: `/tools/<slug>/`
-- Categories: `/tool-category/<slug>/`
+> Want to deactivate JetEngine later? Switch to **Custom Slugs (Advanced)**, enter `tools` and `tool-category`, uncheck *Do not register post type/taxonomies in Curato*, and save.
 
-Configure these in **WP Admin → Directory** (under the theme's settings menu) or in `wp-config.php`:
+## 2. Create Essential Pages & Enable Launch View
 
-```php
-define('CURATO_RESOURCE_POST_TYPE', 'tools');
-define('CURATO_COLLECTION_TAXONOMY', 'tool-category');
-define('CURATO_TAG_TAXONOMY', 'tool-tag');
-define('CURATO_WEBSITE_META_KEY', ''); // Set to your JetEngine website/affiliate URL meta key if different
-```
+Open **WP Admin → Curato → Quick Setup**:
+- Click **Enable Launch View** to turn on the Product Hunt-style rows (rank, logo, pricing badge, tagline, comment count, vertical upvote button).
+- Click **Create Missing Page(s)** to create and wire **Submit**, **Top Launches**, **Browse All**, **Categories**, and **Blog** automatically.
+- To add sections anywhere else, click **`+`** in the WordPress Block Editor and search for **Curato** (or copy a shortcode from the Quick Setup tab for Elementor).
 
-### Coexisting with JetEngine vs. Replacing It
-
-- **Option A — Keep JetEngine active during transition:** Set `CURATO_REGISTER_DIRECTORY_TYPES` to `false` (or check *External CPT registration* in the Directory settings tab). Curato will use JetEngine's existing `tools` CPT and `tool-category` taxonomy without registration conflicts.
-- **Option B — Replace JetEngine:** Leave `CURATO_REGISTER_DIRECTORY_TYPES` as `true`. Once JetEngine is deactivated, Curato registers `tools` and `tool-category` with matching rewrite slugs (`with_front => false`).
-
-After saving either option, go to **Settings → Permalinks → Save Changes** to flush WordPress rewrite rules.
-
-## 2. Branding via Customizer
+## 3. Branding & SEO in Customizer
 
 In **Appearance → Customize**:
-
-- **Site Identity:** Upload the Notable Tools logo (`https://notabletools.com/wp-content/uploads/2025/02/21.png` or an updated SVG/PNG).
-- **Theme Options:**
-  - Set Copyright text (e.g., `All Rights Reserved | A Part of Newleaf Networks`).
-  - Toggle theme credits as desired.
-- **Menus:**
-  - Assign Header nav (`nav-primary`) with your **Free Tools** dropdown (`QR Code Generator`, `Free Developer Tools`, `Free Policy Page Generator`), **Categories**, **Blog**, and **Submit Your Tool**.
-- **SEO / Open Graph:**
-  - Because `notabletools.com` already runs **Rank Math SEO**, enable **Disable Open Graph tags** in Curato's Customizer so Rank Math remains the single source of OG/Twitter metadata.
-
-## 3. Dependency & Build Notes
-
-- Run `npm install && npm run build` from the theme root to rebuild `static/dist/` on Node 18+/22.
-- The legacy `vendor/curato-theme/almond/gulpfile.js` is only Almond's upstream Gulp 3 config and is no longer needed.
-- Bundled ACF Pro (`vendor/advanced-custom-fields-pro/`, v6.6.2) is loaded only when no standalone ACF plugin is active. If you later want zero ACF Pro dependency, the remaining theme uses are limited to `get_field`/`have_rows`/`update_field` on `links`, `submitter`, `is_featured`, and collection `image`.
+- **Site Identity:** Upload the Notable Tools logo.
+- **Theme Options:** Set Copyright text (e.g., `All Rights Reserved | A Part of Newleaf Networks`).
+- **Menus:** Assign your header menu (**Free Tools** dropdown, **Categories**, **Blog**, **Submit**).
+- **SEO / Open Graph:** Because `notabletools.com` uses **Rank Math SEO**, enable **Disable Open Graph tags** so Rank Math remains the single source of OG/Twitter metadata.
