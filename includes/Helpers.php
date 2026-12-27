@@ -165,6 +165,45 @@ class Helpers
     }
 
     /**
+     * Available built-in homepage layouts
+     *
+     * @return array
+     */
+    public static function get_homepage_layouts()
+    {
+        return apply_filters('curato_homepage_layouts', [
+            'launch' => [
+                'title'       => __('Launch Board', 'curato'),
+                'subtitle'    => __('Product Hunt-style feed', 'curato'),
+                'description' => __('Compact hero + 2-column tabbed upvote leaderboard with a sticky categories & submit sidebar.', 'curato'),
+            ],
+            'directory' => [
+                'title'       => __('Directory Hub', 'curato'),
+                'subtitle'    => __('Search-first SaaS directory', 'curato'),
+                'description' => __('Big search hero with category quick pills, featured/latest card grid, categories showcase, and blog.', 'curato'),
+            ],
+            'editorial' => [
+                'title'       => __('Editorial Showcase', 'curato'),
+                'subtitle'    => __('Spotlight & curated picks', 'curato'),
+                'description' => __('Full-width #1 featured product spotlight, compact Top 5 picks list, category cards, and latest articles.', 'curato'),
+            ],
+        ]);
+    }
+
+    /**
+     * Get the currently selected homepage layout slug
+     *
+     * @return string launch|directory|editorial
+     */
+    public static function get_active_homepage_layout()
+    {
+        $layouts = self::get_homepage_layouts();
+        $selected = (string) self::get_theme_option('homepage_layout', 'launch');
+
+        return isset($layouts[$selected]) ? $selected : 'launch';
+    }
+
+    /**
      * Map the configured directory post type slug to the theme's 'resource' template slug
      *
      * @param string|null $post_type

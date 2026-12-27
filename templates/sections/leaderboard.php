@@ -30,10 +30,13 @@ $active_period = in_array($default_period, $available_periods, true)
     ? $default_period
     : reset($available_periods);
 $instance_id = 'leaderboard-' . Curato\Helpers::get_salt(4);
+$is_embedded = !empty($embedded);
 ?>
 
+<?php if (!$is_embedded) : ?>
 <div class="l-section">
     <div class="l-container">
+<?php endif; ?>
         <div class="c-leaderboard" data-tabs role="tablist">
             <div class="c-leaderboard__head">
                 <?php if (!empty($section_title)) : ?>
@@ -62,5 +65,7 @@ $instance_id = 'leaderboard-' . Curato\Helpers::get_salt(4);
                 </div>
             <?php endforeach; ?>
         </div>
+<?php if (!$is_embedded) : ?>
     </div>
 </div>
+<?php endif; ?>

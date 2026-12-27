@@ -228,6 +228,18 @@ class SetupGuide extends Settings
                 $settings['disable_homepage_leaderboard'] = false;
                 update_option('curato_settings', $settings);
                 $created = 1;
+            } elseif (strpos($action, 'set_homepage_') === 0) {
+                $layout_key = substr($action, strlen('set_homepage_'));
+                $layouts = Helpers::get_homepage_layouts();
+                if (isset($layouts[$layout_key])) {
+                    $settings = get_option('curato_settings', []);
+                    if (!is_array($settings)) {
+                        $settings = [];
+                    }
+                    $settings['homepage_layout'] = $layout_key;
+                    update_option('curato_settings', $settings);
+                    $created = 1;
+                }
             }
 
             $redirect = add_query_arg([
@@ -303,6 +315,67 @@ class SetupGuide extends Settings
             <?php if (isset($_GET['setup_done'])) : ?>
                 <div class="notice notice-success inline"><p><?php esc_html_e('Setup updated successfully!', 'curato'); ?></p></div>
             <?php endif; ?>
+
+            <div class="curato__box curato__box--wide">
+                <div class="curato__box-head">
+                    <div>
+                        <h2><?php esc_html_e('Choose Your Homepage Design', 'curato'); ?></h2>
+                        <p class="curato__lead"><?php esc_html_e('Switch between 3 ready-made homepage layouts in one click (or preview live inside Customizer).', 'curato'); ?></p>
+                    </div>
+                    <a href="<?php echo esc_url(admin_url('customize.php?autofocus[section]=homepage_section')); ?>" class="button">
+                        <?php esc_html_e('Live Preview in Customizer', 'curato'); ?>
+                    </a>
+                </div>
+
+                <?php $active_home = Helpers::get_active_homepage_layout(); ?>
+                <?php $home_layouts = Helpers::get_homepage_layouts(); ?>
+                <div class="curato__home-picker">
+                    <?php foreach ($home_layouts as $layout_slug => $layout_meta) : ?>
+                        <?php $is_active_home = ($active_home === $layout_slug); ?>
+                        <div class="curato__home-card<?php echo $is_active_home ? ' is-active' : ''; ?>">
+                            <div class="curato__home-preview curato__home-preview--<?php echo esc_attr($layout_slug); ?>" aria-hidden="true">
+                                <?php if ($layout_slug === 'launch') : ?>
+                                    <div class="wf-bar"></div>
+                                    <div class="wf-split">
+                                        <div class="wf-col"><span></span><span></span><span></span></div>
+                                        <div class="wf-side"><span></span><span></span></div>
+                                    </div>
+                                <?php elseif ($layout_slug === 'directory') : ?>
+                                    <div class="wf-search-hero"><span></span><i></i></div>
+                                    <div class="wf-grid3"><span></span><span></span><span></span></div>
+                                    <div class="wf-grid3 wf-grid3--sm"><span></span><span></span><span></span></div>
+                                <?php else : ?>
+                                    <div class="wf-spotlight"><div></div><div></div></div>
+                                    <div class="wf-list"><span></span><span></span></div>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="curato__home-body">
+                                <div class="curato__home-title-row">
+                                    <strong><?php echo esc_html($layout_meta['title']); ?></strong>
+                                    <?php if ($is_active_home) : ?>
+                                        <span class="curato__active-pill"><?php esc_html_e('Active', 'curato'); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                                <span class="curato__home-sub"><?php echo esc_html($layout_meta['subtitle']); ?></span>
+                                <p><?php echo esc_html($layout_meta['description']); ?></p>
+                            </div>
+
+                            <div class="curato__home-actions">
+                                <?php if ($is_active_home) : ?>
+                                    <a href="<?php echo esc_url(home_url('/')); ?>" class="button" target="_blank"><?php esc_html_e('View Homepage', 'curato'); ?></a>
+                                <?php else : ?>
+                                    <form method="post" action="">
+                                        <?php wp_nonce_field('curato_setup_action', 'curato_setup_nonce'); ?>
+                                        <input type="hidden" name="curato_quick_action" value="<?php echo esc_attr('set_homepage_' . $layout_slug); ?>" />
+                                        <button type="submit" class="button button-primary"><?php esc_html_e('Use This Layout', 'curato'); ?></button>
+                                    </form>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
 
             <div class="curato__box curato__box--wide">
                 <h2><?php esc_html_e('1. Directory & Site Status', 'curato'); ?></h2>

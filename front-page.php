@@ -1,35 +1,18 @@
 <?php
 
 /**
- * Curato: Front page
+ * Curato: Front page router
+ *
+ * Renders one of three selectable homepage layouts configured in
+ * WP Admin → Curato → Quick Setup or Appearance → Customize → Homepage.
  *
  * @package WordPress
  * @subpackage Curato
  */
 
-get_header(); ?>
-    <?php Curato\Helpers::get_template_part('partials/intro-text'); ?>
+get_header();
 
-    <?php if (!Curato\Helpers::get_theme_option('disable_homepage_leaderboard')) : ?>
-       	<?php Curato\Helpers::get_template_part('sections/leaderboard'); ?>
-    <?php endif; ?>
+$layout = Curato\Helpers::get_active_homepage_layout();
+Curato\Helpers::get_template_part('home/' . $layout);
 
-    <?php if (!Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
-       	<?php do_action('curato_before_resources_tabs'); ?>
-
-       	<?php Curato\Helpers::get_template_part('sections/tabs'); ?>
-
-       	<?php do_action('curato_after_resources_tabs'); ?>
-
-       	<?php Curato\Helpers::get_template_part('partials/toolbox'); ?>
-    <?php endif; ?>
-
-    <?php if (!Curato\Helpers::get_theme_option('disable_homepage_collections')) : ?>
-       	<?php Curato\Helpers::get_template_part('sections/collections'); ?>
-    <?php endif; ?>
-
-    <?php if (!Curato\Helpers::get_theme_option('disable_homepage_posts')) : ?>
-       	<?php Curato\Helpers::get_template_part(['sections/loop', 'post']); ?>
-    <?php endif; ?>
-
-<?php get_footer(); ?>
+get_footer();

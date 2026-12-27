@@ -219,6 +219,18 @@ class Customizer
                 'slug'          => 'homepage_section',
                 'fields'        => [
                     [
+                        'name'        => 'homepage_layout',
+                        'type'        => 'select',
+                        'label'       => esc_html__('Homepage layout', 'curato'),
+                        'default'     => 'launch',
+                        'description' => esc_html__('Choose from 3 ready-made homepage designs (preview updates live).', 'curato'),
+                        'choices'     => [
+                            'launch'    => esc_html__('Launch Board (Product Hunt style)', 'curato'),
+                            'directory' => esc_html__('Directory Hub (Search-first SaaS)', 'curato'),
+                            'editorial' => esc_html__('Editorial Showcase (Spotlight & picks)', 'curato'),
+                        ],
+                    ],
+                    [
                         'name'        => 'intro_text',
                         'type'        => 'text',
                         'label'       => esc_html__('Intro text', 'curato'),
