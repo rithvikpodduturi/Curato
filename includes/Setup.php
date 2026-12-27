@@ -227,6 +227,7 @@ class Setup
         new Features();
         new Settings();
         new Shortcodes();
+        new Extensions\Launches();
 
         new Config\Admin();
         new Config\Assets();

@@ -60,6 +60,10 @@ class Submissions
      */
     private function validate()
     {
+        if (!is_user_logged_in() && !Helpers::get_theme_option('allow_guest_submissions')) {
+            throw new \Exception(esc_html__('Please sign in to submit a resource.', 'curato'));
+        }
+
         if (isset($this->data['g-recaptcha-response']) && !Helpers::verify_recaptcha($this->data['g-recaptcha-response'])) {
             throw new \Exception(esc_html__('Please verify that you are not a robot.', 'curato'));
             return false;
@@ -206,6 +210,8 @@ class Submissions
     {
         $name               = wp_filter_nohtml_kses(isset($this->data['name']) ? $this->data['name'] : '');
         $website            = wp_filter_nohtml_kses(isset($this->data['website']) ? $this->data['website'] : '');
+        $tagline            = sanitize_text_field(isset($this->data['tagline']) ? wp_unslash($this->data['tagline']) : '');
+        $pricing            = sanitize_key(isset($this->data['pricing']) ? wp_unslash($this->data['pricing']) : '');
         $collection         = wp_filter_kses(isset($this->data['collection']) ? $this->data['collection'] : '');
         $content            = wp_kses_post(wpautop(isset($this->data['content']) ? $this->data['content'] : ''));
         $submitter_email    = wp_filter_nohtml_kses(isset($this->data['submitter_email']) ? $this->data['submitter_email'] : '');
@@ -224,6 +230,19 @@ class Submissions
             // Insert taxonomy information
             wp_set_object_terms($post_id, (int) $collection, Helpers::get_collection_taxonomy());
 
+            // Save launch metadata
+            if ($tagline !== '') {
+                update_post_meta($post_id, Launches::META_TAGLINE, $tagline);
+            }
+
+            $pricing_choices = Launches::get_pricing_choices();
+            if ($pricing !== '' && isset($pricing_choices[$pricing])) {
+                update_post_meta($post_id, Launches::META_PRICING, $pricing);
+            }
+
+            // Always keep native website fallback updated for external/ACF-less reads
+            update_post_meta($post_id, $this->meta_prefix . '_website', esc_url_raw($website));
+
             // Update website/links field
             if (function_exists('update_field')) {
                 update_field($this->meta_prefix . '_links', [
@@ -235,8 +254,6 @@ class Submissions
                         ],
                     ],
                 ], $post_id);
-            } else {
-                update_post_meta($post_id, $this->meta_prefix . '_website', esc_url($website));
             }
 
             // Update submitter field

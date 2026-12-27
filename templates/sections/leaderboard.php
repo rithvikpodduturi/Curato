@@ -1,0 +1,66 @@
+<?php
+/**
+ * Product Hunt-style tabbed upvote leaderboard (Today / This Week / This Month / All Time)
+ *
+ * Optional params:
+ * - $title (string)
+ * - $period (string) preferred active tab
+ * - $limit (int)
+ */
+$section_title  = $title ?? __('Top Launches', 'curato');
+$limit          = max(1, (int) ($limit ?? Curato\Helpers::get_theme_option('leaderboard_limit', 10)));
+$default_period = $period ?? Curato\Helpers::get_theme_option('leaderboard_default_period', 'today');
+$periods        = Curato\Extensions\Launches::get_leaderboard_periods();
+
+$results = [];
+foreach ($periods as $key => $label) {
+    $results[$key] = Curato\Extensions\Launches::get_leaderboard($key, $limit);
+}
+
+// Keep tabs that have posts; fall back to 'all' if everything else is empty
+$available_periods = array_filter(array_keys($periods), function ($key) use ($results) {
+    return $results[$key]->have_posts();
+});
+
+if (empty($available_periods)) {
+    return;
+}
+
+$active_period = in_array($default_period, $available_periods, true)
+    ? $default_period
+    : reset($available_periods);
+$instance_id = 'leaderboard-' . Curato\Helpers::get_salt(4);
+?>
+
+<div class="l-section">
+    <div class="l-container">
+        <div class="c-leaderboard" data-tabs role="tablist">
+            <div class="c-leaderboard__head">
+                <?php if (!empty($section_title)) : ?>
+                    <h2 class="c-heading c-heading--h4"><?php echo esc_html($section_title); ?></h2>
+                <?php endif; ?>
+
+                <div class="c-leaderboard__tabs c-tabs__title">
+                    <?php foreach ($available_periods as $key) : ?>
+                        <a href="#<?php echo esc_attr($instance_id . '-' . $key); ?>" class="c-leaderboard__tab c-heading__link<?php echo ($key === $active_period) ? ' is-active' : ''; ?>" data-tabs-toggle role="tab">
+                            <?php echo esc_html($periods[$key]); ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <?php foreach ($available_periods as $key) : ?>
+                <div class="c-tabs__item<?php echo ($key === $active_period) ? ' is-active' : ''; ?>" data-tabs-panel role="tabpanel" id="<?php echo esc_attr($instance_id . '-' . $key); ?>">
+                    <div class="c-launch__list">
+                        <?php $rank = 1; ?>
+                        <?php while ($results[$key]->have_posts()) : $results[$key]->the_post(); ?>
+                            <?php Curato\Helpers::get_template_part('sections/tile-launch', ['rank' => $rank]); ?>
+                            <?php $rank++; ?>
+                        <?php endwhile; ?>
+                        <?php wp_reset_postdata(); ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>

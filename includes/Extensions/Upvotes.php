@@ -34,12 +34,28 @@ class Upvotes
      */
     public static $db_key = '_' . THEME_SLUG . '_upvote';
     public static $db_key_count = '_' . THEME_SLUG . '_upvote_count';
+    public static $db_key_log = '_' . THEME_SLUG . '_upvote_log';
     public static $db_old_key = '_' . THEME_SLUG . '_post_upvote_count';
+
+    /**
+     * Whether logged-out guests are permitted to upvote.
+     * Disabled by default to prevent spam.
+     *
+     * @return bool
+     */
+    public static function guest_allowed()
+    {
+        if (Helpers::get_theme_option('restrict_guest_upvotes')) {
+            return false;
+        }
+
+        return (bool) Helpers::get_theme_option('allow_guest_upvotes', false);
+    }
 
     /**
      * Create a new upvotes object
      *
-     * @param  object $post_id
+     * @param  int $post_id
      *
      * @return void
      */
@@ -48,12 +64,13 @@ class Upvotes
         global $current_user;
 
         $this->post_id = intval(wp_filter_kses($post_id));
-        $this->user_id = !empty($current_user->ID) ? $current_user->ID : (Helpers::is_addon_enabled('members') && Helpers::get_theme_option('restrict_guest_upvotes') ? null : Helpers::get_ip());
+        $this->user_id = !empty($current_user->ID) ? $current_user->ID : (self::guest_allowed() ? Helpers::get_ip() : null);
     }
 
     /**
      * Output the upvote button
      *
+     * @param  string $action
      * @param  string $class
      *
      * @return string
@@ -61,9 +78,11 @@ class Upvotes
     public function get_button($action, $class = '')
     {
         $upvoted = $this->is_upvoted();
-        $content = $this->get_content($upvoted);
+        $content = $this->get_content();
 
-        if ($upvoted) {
+        if (!$this->user_id) {
+            $title = esc_html__('Sign in to upvote', 'curato');
+        } elseif ($upvoted) {
             $class = $class . ' is-active';
             $title = esc_html__('Remove upvote', 'curato');
         } else {
@@ -75,6 +94,45 @@ class Upvotes
     }
 
     /**
+     * Output a Product Hunt-style vertical upvote button (triangle + count)
+     *
+     * @param  string $action
+     * @param  string $class
+     *
+     * @return string
+     */
+    public function get_launch_button($action = 'toggle_upvote', $class = 'c-upvote')
+    {
+        $upvoted = $this->is_upvoted();
+        $label   = $this->get_formatted_count();
+
+        if (!$this->user_id) {
+            $title = esc_attr__('Sign in to upvote', 'curato');
+        } elseif ($upvoted) {
+            $class .= ' is-active';
+            $title = esc_attr__('Remove upvote', 'curato');
+        } else {
+            $title = esc_attr__('Upvote', 'curato');
+        }
+
+        $icon = Helpers::get_template_part('partials/icon', ['icon' => 'caret-up'], false);
+
+        return "<button type='button' class='" . esc_attr($class) . "' title='$title' aria-label='$title' aria-pressed='" . ($upvoted ? 'true' : 'false') . "' data-action='" . esc_attr($action) . "' data-action-event='click' data-action-post-id='$this->post_id' data-variant='launch'>{$icon}<span class='c-upvote__count' data-upvote-count>$label</span></button>";
+    }
+
+    /**
+     * Retrieves formatted upvote count label
+     *
+     * @return string|int
+     */
+    public function get_formatted_count()
+    {
+        $count = $this->get_upvote_count();
+
+        return (is_numeric($count) && $count > 0) ? Helpers::format_number($count) : 0;
+    }
+
+    /**
      * Retrieves proper content template
      *
      * @return string
@@ -82,27 +140,53 @@ class Upvotes
     public function get_content()
     {
         $icon = Helpers::get_template_part('partials/icon', ['icon' => 'thumbs-up'], false);
+        $label = $this->get_formatted_count();
 
-        $count = $this->get_upvote_count();
-        $label = (is_numeric($count) && $count > 0) ? Helpers::format_number($count) : 0;
-
-        return "<span>$icon$label</span>";
+        return "<span>$icon<span data-upvote-count>$label</span></span>";
     }
 
     /**
-     * Toggles post upvote status
+     * Check per-voter transient rate limit to reduce vote spam
      *
-     * @return object
+     * @return bool True if allowed, false if rate-limited
+     */
+    private function check_rate_limit()
+    {
+        if (!function_exists('get_transient') || !function_exists('set_transient')) {
+            return true;
+        }
+
+        $max_requests = (int) apply_filters('curato_upvote_rate_limit', 30);
+        $key = 'curato_uv_rl_' . md5((string) $this->user_id);
+        $hits = (int) get_transient($key);
+
+        if ($hits >= $max_requests) {
+            return false;
+        }
+
+        set_transient($key, $hits + 1, MINUTE_IN_SECONDS);
+
+        return true;
+    }
+
+    /**
+     * Toggles post upvote status and updates timestamped vote log
+     *
+     * @return array
      */
     private function toggle_upvote()
     {
         $upvoted = $this->is_upvoted();
         $current_counter = (int) get_post_meta($this->post_id, self::$db_key_count, true);
+        $log = get_post_meta($this->post_id, self::$db_key_log, true);
+        $log = is_array($log) ? $log : [];
+        $voter_key = (string) $this->user_id;
 
         // Remove upvote from the post
         if ($upvoted) {
             delete_post_meta($this->post_id, self::$db_key, $this->user_id);
             update_post_meta($this->post_id, self::$db_key_count, ($current_counter == 0 ? 0 : $current_counter - 1));
+            unset($log[$voter_key]);
 
             $response['status'] = 'remove';
         }
@@ -111,13 +195,18 @@ class Upvotes
         else {
             add_post_meta($this->post_id, self::$db_key, $this->user_id);
             update_post_meta($this->post_id, self::$db_key_count, ($current_counter + 1));
+            $log[$voter_key] = time();
 
             $response['status'] = 'add';
         }
 
-        // Set proper resounse params
+        update_post_meta($this->post_id, self::$db_key_log, $log);
+
+        // Set proper response params
         $response['post'] = $this->post_id;
-        $response['content'] = $this->get_content(!$upvoted);
+        $response['count'] = $this->get_upvote_count();
+        $response['count_label'] = $this->get_formatted_count();
+        $response['content'] = $this->get_content();
 
         return $response;
     }
@@ -127,9 +216,19 @@ class Upvotes
      *
      * @return boolean
      */
-    private function is_upvoted()
+    public function is_upvoted()
     {
-        return in_array($this->user_id, get_post_meta($this->post_id, self::$db_key));
+        if (!$this->user_id) {
+            return false;
+        }
+
+        $voters = get_post_meta($this->post_id, self::$db_key);
+
+        if (!is_array($voters) || empty($voters)) {
+            return false;
+        }
+
+        return in_array((string) $this->user_id, array_map('strval', $voters), true);
     }
 
     /**
@@ -138,7 +237,7 @@ class Upvotes
      *
      * @return integer
      */
-    private function get_upvote_count()
+    public function get_upvote_count()
     {
         $old_count = (int) get_post_meta($this->post_id, self::$db_old_key, true);
         $old_count = (isset($old_count) && is_numeric($old_count)) ? $old_count : 0;
@@ -159,6 +258,10 @@ class Upvotes
         // Check required attributes
         if (!$this->post_id || !$this->user_id) {
             wp_send_json_error(__('Not permitted.', 'curato'));
+        }
+
+        if (!$this->check_rate_limit()) {
+            wp_send_json_error(__('Too many requests. Please slow down.', 'curato'));
         }
 
         // Set proper Post meta values

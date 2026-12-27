@@ -69,6 +69,10 @@ class Actions
      */
     public static function submit_resource()
     {
+        if (!is_user_logged_in() && !Helpers::get_theme_option('allow_guest_submissions')) {
+            wp_send_json_error(__('Please sign in to submit a resource.', 'curato'), 403);
+        }
+
         // Validate nonce token.
         check_ajax_referer('submit_resource', 'nonce');
 
@@ -90,6 +94,10 @@ class Actions
      */
     public static function toggle_upvote()
     {
+        if (!is_user_logged_in() && !Extensions\Upvotes::guest_allowed()) {
+            wp_send_json_error(__('Please sign in to upvote.', 'curato'), 403);
+        }
+
         $upvotes = new Extensions\Upvotes($_REQUEST['actionPostId']);
         $upvotes->process();
     }

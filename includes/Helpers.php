@@ -555,8 +555,10 @@ class Helpers
         }
 
         $tag = ('div' === $args['style']) ? 'div' : 'li';
+        $is_maker = !self::get_theme_option('disable_maker_badge') && \Curato\Extensions\Launches::is_comment_by_maker($comment, (int) $comment->comment_post_ID);
+        $comment_class = $is_maker ? 'c-comment c-comment--maker' : 'c-comment';
 ?>
-        <<?php echo $tag; ?> <?php comment_class('c-comment'); ?> id="comment-<?php comment_ID(); ?>">
+        <<?php echo $tag; ?> <?php comment_class($comment_class); ?> id="comment-<?php comment_ID(); ?>">
             <article class="c-comment__body">
                 <?php if ($args['avatar_size'] != 0) : ?>
                     <figure class="c-comment__image">
@@ -566,6 +568,12 @@ class Helpers
 
                 <div class="c-comment__info">
                     <h4 class="c-comment__title c-heading c-heading--h5"><?php echo get_comment_author_link(); ?></h4>
+                    <?php if ($is_maker) : ?>
+                        <span class="c-badge c-badge--maker" title="<?php esc_attr_e('Product maker', 'curato'); ?>">
+                            <?php echo self::get_template_part('partials/icon', ['icon' => 'badge-check'], false); ?>
+                            <?php esc_html_e('Maker', 'curato'); ?>
+                        </span>
+                    <?php endif; ?>
                     <a href="<?php echo get_comment_link(); ?>">
                         <time class="c-comment__date" datetime="<?php comment_time('c'); ?>" title="<?php comment_time('Y-m-d H:i'); ?>">
                             <?php echo get_comment_time(get_option('date_format'), false, true); ?>

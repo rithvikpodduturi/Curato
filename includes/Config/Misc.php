@@ -22,6 +22,8 @@ class Misc
         add_action('wp_insert_post', [$this, 'add_default_meta']);
         add_action('wp_head', [$this, 'add_og_tags']);
         add_action('after_setup_theme', [$this, 'setup_comments']);
+        add_filter('pre_option_comment_registration', [$this, 'require_login_for_comments']);
+        add_filter('preprocess_comment', [$this, 'block_guest_comments']);
         add_filter('the_content', [$this, 'normalize_content_whitespace'], 10, 1);
         add_filter('deprecated_constructor_trigger_error', '__return_false');
         add_filter('deprecated_function_trigger_error', '__return_false');
@@ -127,6 +129,43 @@ class Misc
                 wp_enqueue_script('comment-reply');
             }
         }
+    }
+
+    /**
+     * Require registration/login for comments unless allow_guest_comments is enabled.
+     *
+     * @param mixed $value
+     * @return mixed
+     */
+    public static function require_login_for_comments($value)
+    {
+        if (!Helpers::get_theme_option('allow_guest_comments', false)) {
+            return '1';
+        }
+
+        return $value;
+    }
+
+    /**
+     * Reject direct comment POSTs from logged-out users unless allow_guest_comments is enabled.
+     *
+     * @param array $commentdata
+     * @return array
+     */
+    public static function block_guest_comments($commentdata)
+    {
+        $type = $commentdata['comment_type'] ?? '';
+        $is_regular_comment = ($type === '' || $type === 'comment');
+
+        if ($is_regular_comment && !is_user_logged_in() && !Helpers::get_theme_option('allow_guest_comments', false)) {
+            wp_die(
+                esc_html__('Please sign in to post a comment.', 'curato'),
+                esc_html__('Sign in required', 'curato'),
+                ['response' => 403, 'back_link' => true]
+            );
+        }
+
+        return $commentdata;
     }
 
     /**

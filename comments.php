@@ -94,7 +94,7 @@ endif;
                     'submit_button'        => '<div class="c-form__field c-form__field--wide c-form__field--cta"><button name="%1$s" type="submit" id="%2$s" class="%3$s">%4$s</button></div>',
                     'fields'               => apply_filters('comment_form_fields', $fields),
                     'comment_field'        => '<div class="c-form__field c-form__field--wide"><textarea id="comment" name="comment" cols="45" rows="1" placeholder="' . esc_attr__('Comment', 'curato') . (!empty($req) ? '*' : '') . '" class="c-form__input"' . $req . ' data-dynamic-rows></textarea></div>',
-                    'must_log_in'          => '<div class="l-component"><p class="l-header__copy">' . sprintf(__('You must be <a href="%s">logged in</a> to post a comment.'), wp_login_url(apply_filters('the_permalink', get_permalink()))) . '</p></div>',
+                    'must_log_in'          => '<div class="l-component"><p class="l-header__copy">' . sprintf(wp_kses(__('You must be <a href="%s">signed in</a> to post a comment.', 'curato'), ['a' => ['href' => []]]), esc_url(wp_login_url(apply_filters('the_permalink', get_permalink())))) . '</p></div>',
                 ]);
 
                 ?>

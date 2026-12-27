@@ -19,6 +19,7 @@ class Shortcodes
     {
         add_shortcode('curato-counter', [$this, 'render_counter']);
         add_shortcode('curato-submit', [$this, 'render_submit']);
+        add_shortcode('curato-leaderboard', [$this, 'render_leaderboard']);
     }
 
     /**
@@ -52,6 +53,22 @@ class Shortcodes
 
         // Render the login form using an external template
         return self::get_shortcode_template('submit', $attributes);
+    }
+
+    /**
+     * Render the Product Hunt-style upvote leaderboard
+     *
+     * @return string
+     */
+    public static function render_leaderboard($atts, $content = null)
+    {
+        $attributes = shortcode_atts([
+            'title'  => __('Top Launches', 'curato'),
+            'period' => Helpers::get_theme_option('leaderboard_default_period', 'today'),
+            'limit'  => (int) Helpers::get_theme_option('leaderboard_limit', 10),
+        ], $atts);
+
+        return self::get_shortcode_template('leaderboard', $attributes);
     }
 
     /**

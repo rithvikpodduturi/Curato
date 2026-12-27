@@ -10,6 +10,10 @@
 get_header(); ?>
     <?php Curato\Helpers::get_template_part('partials/intro-text'); ?>
 
+    <?php if (!Curato\Helpers::get_theme_option('disable_homepage_leaderboard')) : ?>
+       	<?php Curato\Helpers::get_template_part('sections/leaderboard'); ?>
+    <?php endif; ?>
+
     <?php if (!Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
        	<?php do_action('curato_before_resources_tabs'); ?>
 

@@ -96,7 +96,14 @@ const Actions = {
 
         targets.forEach((target) => {
           target.classList[data.status]('is-active');
-          target.innerHTML = data.content;
+          target.setAttribute('aria-pressed', data.status === 'add' ? 'true' : 'false');
+
+          const countEl = target.querySelector('[data-upvote-count]');
+          if (countEl && typeof data.count_label !== 'undefined') {
+            countEl.textContent = data.count_label;
+          } else if (data.content) {
+            target.innerHTML = data.content;
+          }
         });
       } else {
         const { loginUrl } = document.body.dataset;

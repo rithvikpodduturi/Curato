@@ -7,6 +7,11 @@ $excerpt = Curato\Helpers::truncate_string(get_the_excerpt(), 120);
 $ratings_enabled = false;
 $collection_taxonomy = Curato\Helpers::get_collection_taxonomy();
 $tag_taxonomy = Curato\Helpers::get_tag_taxonomy();
+$tagline = Curato\Extensions\Launches::get_tagline(get_the_ID(), 160);
+$pricing = Curato\Helpers::get_theme_option('disable_resource_pricing') ? '' : Curato\Extensions\Launches::get_pricing(get_the_ID());
+$pricing_label = $pricing ? Curato\Extensions\Launches::get_pricing_label($pricing) : '';
+$maker = Curato\Extensions\Launches::get_maker(get_the_ID());
+$launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
 ?>
 
 <?php if (Curato\Helpers::is_feature_enabled('ratings', get_post_type()) && Curato\Helpers::is_addon_enabled('ratings')) : ?>
@@ -32,17 +37,48 @@ $tag_taxonomy = Curato\Helpers::get_tag_taxonomy();
                 <?php do_action('curato_before_resource_info'); ?>
 
                 <div class="c-resource__info">
-                    <?php if (is_single()) : ?>
-                        <h1 class="c-resource__title c-heading c-heading--h2">
-                            <?php the_title(); ?>
-                        </h1>
-                    <?php else : ?>
-                        <h2 class="c-resource__title c-heading c-heading--h3">
-                            <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                        </h2>
+                    <div class="c-resource__headline">
+                        <?php if (is_single()) : ?>
+                            <h1 class="c-resource__title c-heading c-heading--h2">
+                                <?php the_title(); ?>
+                            </h1>
+                        <?php else : ?>
+                            <h2 class="c-resource__title c-heading c-heading--h3">
+                                <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                            </h2>
+                        <?php endif; ?>
+
+                        <?php if ($pricing_label !== '') : ?>
+                            <span class="c-badge c-badge--pricing c-badge--<?php echo esc_attr($pricing); ?>">
+                                <?php echo esc_html($pricing_label); ?>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+
+                    <?php if (is_single() && $tagline !== '') : ?>
+                        <p class="c-resource__tagline"><?php echo esc_html($tagline); ?></p>
                     <?php endif; ?>
 
-                    <?php if (!empty($description)) : ?>
+                    <?php if (!is_search() && $maker) : ?>
+                        <div class="c-resource__maker">
+                            <span class="c-resource__maker-label"><?php esc_html_e('Built by', 'curato'); ?></span>
+                            <?php if (!empty($maker['url'])) : ?>
+                                <a href="<?php echo esc_url($maker['url']); ?>" class="c-resource__maker-name" <?php echo $maker['user_id'] ? '' : 'target="_blank" rel="nofollow"'; ?>>
+                                    <?php echo esc_html($maker['name']); ?>
+                                </a>
+                            <?php else : ?>
+                                <span class="c-resource__maker-name"><?php echo esc_html($maker['name']); ?></span>
+                            <?php endif; ?>
+                            <?php if (!empty($maker['verified'])) : ?>
+                                <span class="c-badge c-badge--maker" title="<?php esc_attr_e('Verified maker', 'curato'); ?>">
+                                    <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'badge-check']); ?>
+                                    <?php esc_html_e('Maker', 'curato'); ?>
+                                </span>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($description) && (!is_single() || wp_strip_all_tags($description) !== $tagline)) : ?>
                         <div class="c-resource__description c-content c-content--type">
                             <?php echo apply_filters('the_content', $description); ?>
                         </div>
@@ -72,6 +108,10 @@ $tag_taxonomy = Curato\Helpers::get_tag_taxonomy();
 
                 <div class="c-resource__actions">
                     <?php if (!is_search()) : ?>
+                        <?php if (is_single() && Curato\Helpers::is_feature_enabled('upvotes', 'resource')) : ?>
+                            <?php echo $launch_upvotes->get_launch_button('toggle_upvote', 'c-upvote c-upvote--horizontal'); ?>
+                        <?php endif; ?>
+
                         <?php $has_acf_links = function_exists('have_rows') && have_rows('_' . THEME_SLUG . '_resource_links'); ?>
                         <?php if (!empty($website) || (!$has_acf_links && !empty($primary_website))) : ?>
                             <a href="<?php echo esc_url(Curato\Helpers::render_external_link(!empty($website) ? $website : $primary_website)); ?>" class="c-resource__button c-button c-button--primary-outline" target="_blank" <?php echo Curato\Helpers::get_theme_option('disable_nofollow') ? '' : ' rel="nofollow"'; ?>><?php esc_html_e('Visit website', 'curato'); ?></a>

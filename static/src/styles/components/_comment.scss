@@ -18,6 +18,13 @@ $comment-avatar-size: 3.2rem;
   }
 }
 
+.c-comment--maker > .c-comment__body {
+  padding: spacer-fixed(0.85) spacer-fixed(1);
+  border-left: 3px solid var(--curato--color--primary);
+  border-radius: 0 var(--curato--border-radius) var(--curato--border-radius) 0;
+  background-color: rgb(0 0 0 / 0.025);
+}
+
 .c-comment__image {
   width: $comment-avatar-size;
   margin-right: spacer-fixed(1);

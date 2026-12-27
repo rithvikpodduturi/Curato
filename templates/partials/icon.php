@@ -47,6 +47,22 @@
         <path d="M15 6l-6 6l6 6" />
     <?php endif; ?>
 
+    <?php if ('badge-check' === $icon) : ?>
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M12 3l2.2 1.8l2.8 -.2l1.2 2.6l2.6 1.2l-.2 2.8l1.8 2.2l-1.8 2.2l.2 2.8l-2.6 1.2l-1.2 2.6l-2.8 -.2l-2.2 1.8l-2.2 -1.8l-2.8 .2l-1.2 -2.6l-2.6 -1.2l.2 -2.8l-1.8 -2.2l1.8 -2.2l-.2 -2.8l2.6 -1.2l1.2 -2.6l2.8 .2z" />
+        <path d="M9 12l2 2l4 -4" />
+    <?php endif; ?>
+
+    <?php if ('caret-up' === $icon) : ?>
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M12 6l7 10h-14z" fill="currentColor" stroke="none" />
+    <?php endif; ?>
+
+    <?php if ('message' === $icon) : ?>
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M4 21v-13a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-9l-4 4" />
+    <?php endif; ?>
+
     <?php if ('bookmark' === $icon) : ?>
         <path stroke="none" d="M0 0h24v24H0z" fill="none" />
         <path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z" />

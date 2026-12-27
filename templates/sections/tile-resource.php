@@ -7,6 +7,13 @@ $options = [
     'disable_desc'           => !Curato\Helpers::is_feature_enabled('desc', 'resource', false),
 ];
 
+if ($options['display_as'] === 'launch') {
+    Curato\Helpers::get_template_part('sections/tile-launch', [
+        'display_status' => $display_status ?? false,
+    ]);
+    return;
+}
+
 // Resource website - custom post meta
 $website = Curato\Helpers::get_resource_website(get_the_ID());
 
@@ -82,6 +89,7 @@ $tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['displ
                         ],
                     ],
                     'date' => [],
+                    'comments' => [],
                     'views' => [],
                     'ratings' => [],
                 ],
