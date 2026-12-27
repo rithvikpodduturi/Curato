@@ -69,12 +69,12 @@
 
 %button-white {
   background-color: var(--curato--color--white);
-  color: var(--curato--color--white);
+  color: var(--curato--color--primary);
 
   &:not([disabled]):hover {
-    background-color: transparent;
-    border-color: currentColor;
-    color: var(--curato--color--white);
+    background-color: rgb(255 255 255 / 0.92);
+    border-color: transparent;
+    color: var(--curato--color--primary);
   }
 }
 

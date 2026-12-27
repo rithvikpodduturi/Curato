@@ -67,7 +67,7 @@
                     <?php endif; ?>
                 <?php else : ?>
                     <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
-                        <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-button c-button--primary-outline u-visible-lg-block']); ?>
+                        <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-home-btn c-home-btn--primary c-page-head__submit u-visible-lg-block']); ?>
                     <?php endif; ?>
                 <?php endif; ?>
 

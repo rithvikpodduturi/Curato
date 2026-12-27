@@ -40,7 +40,7 @@ $is_embedded = !empty($embedded);
         <div class="c-leaderboard" data-tabs role="tablist">
             <div class="c-leaderboard__head">
                 <?php if (!empty($section_title)) : ?>
-                    <h2 class="c-heading c-heading--h4"><?php echo esc_html($section_title); ?></h2>
+                    <h2 class="c-leaderboard__title"><?php echo esc_html($section_title); ?></h2>
                 <?php endif; ?>
 
                 <div class="c-leaderboard__tabs c-tabs__title">

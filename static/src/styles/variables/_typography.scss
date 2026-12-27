@@ -4,14 +4,15 @@
 
 body {
   // Fonts
-  --curato--font--system: -apple-system, BlinkMacSystemFont, 'Segoe UI', roboto, oxygen, ubuntu, cantarell,
-    'Open Sans', 'Helvetica Neue', sans-serif;
+  --curato--font--system: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', roboto, oxygen, ubuntu,
+    cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --curato--font--display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --curato--font--mono: menlo, consolas, monaco, monospace;
 
   // Typography
   --curato--typography--font-family: var(--curato--font--system);
-  --curato--typography--font-size: 1.6rem;
-  --curato--typography--line-height: 1.618;
+  --curato--typography--font-size: 1.55rem;
+  --curato--typography--line-height: 1.55;
 
   // Headings
   --curato--typography--scale: 1.25;
@@ -21,8 +22,8 @@ body {
   --curato--typography--large: var(--curato--typography--medium) * var(--curato--typography--scale);
   --curato--typography--xlarge: var(--curato--typography--large) * var(--curato--typography--scale);
   --curato--typography--huge: var(--curato--typography--xlarge) * var(--curato--typography--scale);
-  --curato--typography--heading-font-family: var(--curato--font--system);
+  --curato--typography--heading-font-family: var(--curato--font--display);
 
   // Content
-  --curato--typography--content-size: 1.25em;
+  --curato--typography--content-size: 1.15em;
 }

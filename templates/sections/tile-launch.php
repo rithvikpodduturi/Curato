@@ -22,7 +22,7 @@ $upvotes             = new Curato\Extensions\Upvotes($post_id);
 $is_published        = get_post_status($post_id) === 'publish';
 ?>
 
-<article class="c-launch">
+<article class="c-launch<?php echo !empty($rank) ? ' c-launch--rank-' . (int) $rank : ''; ?>">
     <a href="<?php echo esc_url($is_published ? get_permalink($post_id) : '#'); ?>" class="c-launch__main">
         <?php if (!empty($rank)) : ?>
             <span class="c-launch__rank" aria-label="<?php printf(esc_attr__('Rank %d', 'curato'), (int) $rank); ?>"><?php echo (int) $rank; ?></span>

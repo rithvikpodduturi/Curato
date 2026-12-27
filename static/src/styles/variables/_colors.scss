@@ -4,20 +4,20 @@
 
 body {
   // Default colors
-  --curato--color--accent: #5b5c89;
-  --curato--color--black: #1d1d1d;
-  --curato--color--gray-dark: #444;
-  --curato--color--gray: #777;
-  --curato--color--gray-light: #cdcdcd;
-  --curato--color--gray-lighter: #e6e6e6;
-  --curato--color--gray-lightest: #ededed;
-  --curato--color--white: #fafafa;
+  --curato--color--accent: #4f46e5;
+  --curato--color--black: #0f172a;
+  --curato--color--gray-dark: #475569;
+  --curato--color--gray: #64748b;
+  --curato--color--gray-light: #cbd5e1;
+  --curato--color--gray-lighter: #e2e8f0;
+  --curato--color--gray-lightest: #f6f7fb;
+  --curato--color--white: #ffffff;
 
   // Status colors
-  --curato--color--status-success: #4f8a10;
-  --curato--color--status-warning: #9f6000;
-  --curato--color--status-info: #369bf8;
-  --curato--color--status-error: #f74444;
+  --curato--color--status-success: #16a34a;
+  --curato--color--status-warning: #d97706;
+  --curato--color--status-info: #2563eb;
+  --curato--color--status-error: #dc2626;
 
   // Customizable colors
   --curato--color--primary: var(--curato--color--accent);

@@ -136,6 +136,13 @@ class Assets
 
         if (!empty($fonts)) {
             wp_enqueue_style('curato-fonts', Helpers::get_google_fonts_url($fonts));
+        } elseif ($primary_font !== 'System' && $heading_font !== 'System') {
+            wp_enqueue_style(
+                'curato-fonts',
+                'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap',
+                [],
+                null
+            );
         }
     }
 
