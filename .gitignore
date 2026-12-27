@@ -21,5 +21,6 @@ nbproject
 auth.json
 composer.lock
 node_modules/
+/dist/
 /vendor/**/.git
 /static/dist/js/dynamic/*

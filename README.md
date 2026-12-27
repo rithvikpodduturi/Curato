@@ -32,10 +32,17 @@ Curato combines a structured directory CMS with Product Hunt-style discovery mec
 
 ## Installation
 
-1. Clone or download this repository into `wp-content/themes/curato`.
+### Option 1: Direct ZIP Upload (Recommended)
+
+1. [**Download `curato.zip`**](https://github.com/rithvikpodduturi/Curato/releases/latest/download/curato.zip) *(latest production release — ready to upload directly to WordPress)*
+2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**.
+3. Choose `curato.zip`, click **Install Now**, and then **Activate**.
+4. Open **WP Admin → Curato → Quick Setup** to finish setup in a couple of clicks.
+
+### Option 2: Git Clone
+
+1. Clone this repository into `wp-content/themes/curato`.
 2. Activate **Curato** under **Appearance → Themes**.
-3. Configure your site identity, colors, fonts, layout, and spam protection under **Appearance → Customize**.
-4. *(Optional)* Enable **Members** and **Ratings** under **WP Admin → Curato → Addons**.
 
 > `vendor/` and compiled assets in `static/dist/` are already included, so no `composer install` or `npm run build` step is required just to activate the theme.
 
@@ -95,6 +102,7 @@ Install Node dependencies and rebuild assets from the theme root:
 npm install
 npm run build     # one-time production build to static/dist/
 npm run watch     # watch static/src/ and rebuild on change
+npm run zip       # build a clean WordPress-ready dist/curato.zip
 ```
 
 The build script ([`scripts/build.mjs`](scripts/build.mjs)) compiles:
