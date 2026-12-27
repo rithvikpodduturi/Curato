@@ -11,7 +11,7 @@ Chipmunk\Extensions\Views::set_views(get_the_ID());
 get_header(); ?>
 
 <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
-        <?php Chipmunk\Helpers::get_template_part(['sections/entry', get_post_type()]); ?>
+        <?php Chipmunk\Helpers::get_template_part(['sections/entry', Chipmunk\Helpers::get_template_slug(get_post_type())]); ?>
 <?php endwhile;
 endif; ?>
 
@@ -23,6 +23,6 @@ endif; ?>
     </div>
 <?php endif; ?>
 
-<?php Chipmunk\Helpers::get_template_part(['sections/loop', get_post_type()]); ?>
+<?php Chipmunk\Helpers::get_template_part(['sections/loop', Chipmunk\Helpers::get_template_slug(get_post_type())]); ?>
 
 <?php get_footer(); ?>

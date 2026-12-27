@@ -75,7 +75,7 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
                     'upvotes' => [],
                     'terms' => $options['display_as'] != 'card_wide' ? null : [
                         'term_args' => [
-                            'taxonomy'     => 'resource-collection',
+                            'taxonomy'     => Chipmunk\Helpers::get_collection_taxonomy(),
                             'type'         => 'text',
                             'quantity'     => 1,
                             'desktop_only' => true,

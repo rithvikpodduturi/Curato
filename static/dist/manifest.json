@@ -2,6 +2,6 @@
   "theme.css": "css/theme.css",
   "theme.js": "js/theme.js",
   "admin.css": "css/admin.css",
-  "assets/images/logo.svg": "assets/images/logo.svg",
-  "assets/images/logo.png": "assets/images/logo.png"
+  "assets/images/logo.png": "assets/images/logo.png",
+  "assets/images/logo.svg": "assets/images/logo.svg"
 }

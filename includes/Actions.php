@@ -52,7 +52,7 @@ class Actions
                 if (isset($query->query['s'])) {
                     $template .= Helpers::get_template_part(['sections/entry', 'resource'], [], false);
                 } else {
-                    $template .= Helpers::get_template_part('sections/tile-' . get_post_type(), [], false);
+                    $template .= Helpers::get_template_part('sections/tile-' . Helpers::get_template_slug(get_post_type()), [], false);
                 }
             endwhile;
         }

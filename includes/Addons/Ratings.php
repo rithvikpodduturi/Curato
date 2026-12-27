@@ -56,6 +56,7 @@ class Ratings
             'url'          => '',
         ]);
 
+        $this->allowed_types = ['post', Helpers::get_resource_post_type()];
         $this->option_name = THEME_SLUG . '_' . $this->config['slug'] . '_init';
 
         // Set hooks

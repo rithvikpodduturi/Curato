@@ -4,6 +4,7 @@ namespace Chipmunk;
 
 use Chipmunk\Settings\Faker;
 use Chipmunk\Settings\Addons;
+use Chipmunk\Settings\Directory;
 
 /**
  * Custom settings pages for the theme
@@ -24,6 +25,7 @@ class Settings
         add_action('chipmunk_settings_nav', [$this, 'add_menu_page'], 1);
 
         // Initialize other settings
+        Directory::get_instance()->init();
         Faker::get_instance()->init();
         Addons::get_instance()->init();
     }
@@ -80,14 +82,6 @@ class Settings
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
-
-            <script>
-                var HW_config = {
-                    selector: ".chipmunk__head h1",
-                    account: "yZMVmJ"
-                }
-            </script>
-            <script async src="https://cdn.headwayapp.co/widget.js"></script>
         </div>
 
 <?php

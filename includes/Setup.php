@@ -111,68 +111,78 @@ class Setup
             ]
         ]);
 
-        add_theme_support('posts', [
-            'resource' => [
-                'singular'              => esc_html__('Resource', 'chipmunk'),
-                'plural'                => esc_html__('Resources', 'chipmunk'),
-                'rewrite'               => ['slug' => (!empty(get_option('chipmunk_resource_cpt_base')) ? get_option('chipmunk_resource_cpt_base') : lcfirst(esc_html__('Resource', 'chipmunk')))],
-                'supports'              => ['title', 'editor', 'excerpt', 'author', 'thumbnail', 'comments', 'publicize'],
-                'menu_icon'             => 'dashicons-screenoptions',
-                'menu_position'         => 20,
-                'show_in_rest'          => true,
-                'rest_base'             => 'resources',
-                'rest_controller_class' => 'WP_REST_Posts_Controller',
-                'labels'                => [
-                    'add_new_item'        => esc_html__('Add New Resource', 'chipmunk'),
-                    'edit_item'           => esc_html__('Edit Resource', 'chipmunk'),
-                    'new_item'            => esc_html__('New Resource', 'chipmunk'),
-                    'view_item'           => esc_html__('View Resource', 'chipmunk'),
-                    'all_items'           => esc_html__('All Resources', 'chipmunk'),
-                    'search_items'        => esc_html__('Search Resources', 'chipmunk'),
-                    'not_found'           => esc_html__('No Resources found.', 'chipmunk'),
-                    'not_found_in_trash'  => esc_html__('No Resources found in trash.', 'chipmunk'),
-                ],
-            ],
-        ]);
+        if (Helpers::should_register_directory_types()) {
+            $resource_post_type  = Helpers::get_resource_post_type();
+            $collection_taxonomy = Helpers::get_collection_taxonomy();
+            $tag_taxonomy        = Helpers::get_tag_taxonomy();
 
-        add_theme_support('taxonomies', [
-            'resource-collection' => [
-                'singular'              => esc_html__('Collection', 'chipmunk'),
-                'plural'                => esc_html__('Collections', 'chipmunk'),
-                'posts'                 => ['resource'],
-                'rewrite'               => ['slug' => (!empty(get_option('chipmunk_collection_cpt_base')) ? get_option('chipmunk_collection_cpt_base') : sanitize_title(esc_html__('Collection', 'chipmunk'))), 'with_front' => false, 'hierarchical' => true],
-                'rest_base'             => 'collections',
-                'rest_controller_class' => 'WP_REST_Terms_Controller',
-                'labels'                => [
-                    'add_new_item'        => esc_html__('Add Collection', 'chipmunk'),
-                    'new_item_name'       => esc_html__('New Collection Name', 'chipmunk'),
-                    'edit_item'           => esc_html__('Edit Collection', 'chipmunk'),
-                    'update_item'         => esc_html__('Update Collection', 'chipmunk'),
-                    'parent_item'         => esc_html__('Parent Collection', 'chipmunk'),
-                    'parent_item_colon'   => esc_html__('Parent Collection:', 'chipmunk'),
-                    'all_items'           => esc_html__('All Collections', 'chipmunk'),
-                    'search_items'        => esc_html__('Search Collections', 'chipmunk'),
-                ],
-            ],
+            $resource_slug   = get_option('chipmunk_resource_cpt_base') ?: ($resource_post_type !== 'resource' ? $resource_post_type : lcfirst(esc_html__('Resource', 'chipmunk')));
+            $collection_slug = get_option('chipmunk_collection_cpt_base') ?: ($collection_taxonomy !== 'resource-collection' ? $collection_taxonomy : sanitize_title(esc_html__('Collection', 'chipmunk')));
+            $tag_slug        = get_option('chipmunk_tag_cpt_base') ?: ($tag_taxonomy !== 'resource-tag' ? $tag_taxonomy : sanitize_title(esc_html__('Resource Tag', 'chipmunk')));
 
-            'resource-tag' => [
-                'singular'              => esc_html__('Tag', 'chipmunk'),
-                'plural'                => esc_html__('Tags', 'chipmunk'),
-                'posts'                 => ['resource'],
-                'rewrite'               => ['slug' => (!empty(get_option('chipmunk_tag_cpt_base')) ? get_option('chipmunk_tag_cpt_base') : sanitize_title(esc_html__('Resource Tag', 'chipmunk'))), 'with_front' => false, 'hierarchical' => true],
-                'hierarchical'          => false,
-                'labels'                => [
-                    'add_new_item'        => esc_html__('Add Tag', 'chipmunk'),
-                    'new_item_name'       => esc_html__('New Tag Name', 'chipmunk'),
-                    'edit_item'           => esc_html__('Edit Tag', 'chipmunk'),
-                    'update_item'         => esc_html__('Update Tag', 'chipmunk'),
-                    'parent_item'         => esc_html__('Parent Tag', 'chipmunk'),
-                    'parent_item_colon'   => esc_html__('Parent Tag:', 'chipmunk'),
-                    'all_items'           => esc_html__('All Tags', 'chipmunk'),
-                    'search_items'        => esc_html__('Search Tags', 'chipmunk'),
+            add_theme_support('posts', [
+                $resource_post_type => [
+                    'singular'              => esc_html__('Resource', 'chipmunk'),
+                    'plural'                => esc_html__('Resources', 'chipmunk'),
+                    'rewrite'               => ['slug' => $resource_slug, 'with_front' => false],
+                    'supports'              => ['title', 'editor', 'excerpt', 'author', 'thumbnail', 'comments', 'publicize'],
+                    'menu_icon'             => 'dashicons-screenoptions',
+                    'menu_position'         => 20,
+                    'show_in_rest'          => true,
+                    'rest_base'             => $resource_post_type === 'resource' ? 'resources' : $resource_post_type,
+                    'rest_controller_class' => 'WP_REST_Posts_Controller',
+                    'labels'                => [
+                        'add_new_item'        => esc_html__('Add New Resource', 'chipmunk'),
+                        'edit_item'           => esc_html__('Edit Resource', 'chipmunk'),
+                        'new_item'            => esc_html__('New Resource', 'chipmunk'),
+                        'view_item'           => esc_html__('View Resource', 'chipmunk'),
+                        'all_items'           => esc_html__('All Resources', 'chipmunk'),
+                        'search_items'        => esc_html__('Search Resources', 'chipmunk'),
+                        'not_found'           => esc_html__('No Resources found.', 'chipmunk'),
+                        'not_found_in_trash'  => esc_html__('No Resources found in trash.', 'chipmunk'),
+                    ],
                 ],
-            ],
-        ]);
+            ]);
+
+            add_theme_support('taxonomies', [
+                $collection_taxonomy => [
+                    'singular'              => esc_html__('Collection', 'chipmunk'),
+                    'plural'                => esc_html__('Collections', 'chipmunk'),
+                    'posts'                 => [$resource_post_type],
+                    'rewrite'               => ['slug' => $collection_slug, 'with_front' => false, 'hierarchical' => true],
+                    'rest_base'             => $collection_taxonomy === 'resource-collection' ? 'collections' : $collection_taxonomy,
+                    'rest_controller_class' => 'WP_REST_Terms_Controller',
+                    'labels'                => [
+                        'add_new_item'        => esc_html__('Add Collection', 'chipmunk'),
+                        'new_item_name'       => esc_html__('New Collection Name', 'chipmunk'),
+                        'edit_item'           => esc_html__('Edit Collection', 'chipmunk'),
+                        'update_item'         => esc_html__('Update Collection', 'chipmunk'),
+                        'parent_item'         => esc_html__('Parent Collection', 'chipmunk'),
+                        'parent_item_colon'   => esc_html__('Parent Collection:', 'chipmunk'),
+                        'all_items'           => esc_html__('All Collections', 'chipmunk'),
+                        'search_items'        => esc_html__('Search Collections', 'chipmunk'),
+                    ],
+                ],
+
+                $tag_taxonomy => [
+                    'singular'              => esc_html__('Tag', 'chipmunk'),
+                    'plural'                => esc_html__('Tags', 'chipmunk'),
+                    'posts'                 => [$resource_post_type],
+                    'rewrite'               => ['slug' => $tag_slug, 'with_front' => false, 'hierarchical' => true],
+                    'hierarchical'          => false,
+                    'labels'                => [
+                        'add_new_item'        => esc_html__('Add Tag', 'chipmunk'),
+                        'new_item_name'       => esc_html__('New Tag Name', 'chipmunk'),
+                        'edit_item'           => esc_html__('Edit Tag', 'chipmunk'),
+                        'update_item'         => esc_html__('Update Tag', 'chipmunk'),
+                        'parent_item'         => esc_html__('Parent Tag', 'chipmunk'),
+                        'parent_item_colon'   => esc_html__('Parent Tag:', 'chipmunk'),
+                        'all_items'           => esc_html__('All Tags', 'chipmunk'),
+                        'search_items'        => esc_html__('Search Tags', 'chipmunk'),
+                    ],
+                ],
+            ]);
+        }
 
         add_theme_support('images', [
             '1920x1080' => [
@@ -226,7 +236,9 @@ class Setup
 
         new Vendors\ACF();
         new Vendors\Almond();
-        new Vendors\Updater();
+        if (apply_filters('curato_enable_remote_updater', false)) {
+            new Vendors\Updater();
+        }
 
         // Addons
         new Addons\Members([

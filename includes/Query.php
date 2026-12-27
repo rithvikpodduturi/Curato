@@ -84,7 +84,7 @@ class Query
     public static function get_resources($args = [], $term = null)
     {
         $defaults = [
-            'post_type'         => 'resource',
+            'post_type'         => Helpers::get_resource_post_type(),
             'post_status'       => 'publish',
             'posts_per_page'    => Helpers::get_theme_option('posts_per_page'),
             'paged'             => Helpers::get_current_page(),
@@ -188,9 +188,9 @@ class Query
         }
 
         // Apply tag filters
-        if (!empty($_GET['tag']) && Helpers::is_feature_enabled('filters', 'resources', false)) {
+        if (!empty($_GET['tag']) && Helpers::is_feature_enabled('filters', 'resource', false)) {
             $tax_query[] = [
-                'taxonomy'          => 'resource-tag',
+                'taxonomy'          => Helpers::get_tag_taxonomy(),
                 'field'             => 'slug',
                 'terms'             => $_GET['tag'],
             ];

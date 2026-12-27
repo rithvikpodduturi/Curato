@@ -132,7 +132,7 @@ class Submissions
         $post       = get_post($post_id);
         $name       = get_bloginfo('name');
         $admin      = get_bloginfo('admin_email');
-        $submitter  = get_field($this->meta_prefix . '_submitter', $post_id);
+        $submitter  = function_exists('get_field') ? get_field($this->meta_prefix . '_submitter', $post_id) : get_post_meta($post_id, $this->meta_prefix . '_submitter', true);
         $headers    = ['Content-Type: text/html; charset=UTF-8'];
 
         $subject    = sprintf(esc_html__('%s: New user submission', 'chipmunk'), $name);
@@ -213,7 +213,7 @@ class Submissions
         $author_id          = $this->get_submitter_id($submitter_email);
 
         $post_object = [
-            'post_type'     => 'resource',
+            'post_type'     => Helpers::get_resource_post_type(),
             'post_status'   => apply_filters('chipmunk_submission_post_status', 'pending'),
             'post_title'    => $name,
             'post_content'  => $content,
@@ -222,23 +222,30 @@ class Submissions
 
         if ($post_id = wp_insert_post($post_object)) {
             // Insert taxonomy information
-            wp_set_object_terms($post_id, (int) $collection, 'resource-collection');
+            wp_set_object_terms($post_id, (int) $collection, Helpers::get_collection_taxonomy());
 
-            // Update ACF Links
-            update_field($this->meta_prefix . '_links', [
-                [
-                    'link' => [
-                        'title'  => apply_filters('chipmunk_submission_link_title', __('Visit website', 'chipmunk')),
-                        'url'    => esc_url($website),
-                        'target' => '_blank',
+            // Update website/links field
+            if (function_exists('update_field')) {
+                update_field($this->meta_prefix . '_links', [
+                    [
+                        'link' => [
+                            'title'  => apply_filters('chipmunk_submission_link_title', __('Visit website', 'chipmunk')),
+                            'url'    => esc_url($website),
+                            'target' => '_blank',
+                        ],
                     ],
-                ],
-            ], $post_id);
+                ], $post_id);
+            } else {
+                update_post_meta($post_id, $this->meta_prefix . '_website', esc_url($website));
+            }
 
-
-            // Update ACF Submitter
+            // Update submitter field
             if (!empty($submitter_email) && !empty($submitter_name)) {
-                update_field($this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>", $post_id);
+                if (function_exists('update_field')) {
+                    update_field($this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>", $post_id);
+                } else {
+                    update_post_meta($post_id, $this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>");
+                }
             }
 
             // Attach post thumbnail

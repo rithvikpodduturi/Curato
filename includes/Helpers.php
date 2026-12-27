@@ -57,11 +57,94 @@ class Helpers
     }
 
     /**
+     * Get the configured directory item post type slug (default: 'resource')
+     *
+     * Can be set via CURATO_RESOURCE_POST_TYPE constant, the 'curato_resource_post_type'
+     * option, or the 'curato_resource_post_type' filter.
+     *
+     * @return string
+     */
+    public static function get_resource_post_type()
+    {
+        $post_type = defined('CURATO_RESOURCE_POST_TYPE')
+            ? CURATO_RESOURCE_POST_TYPE
+            : get_option('curato_resource_post_type', 'resource');
+
+        $post_type = sanitize_key($post_type ?: 'resource');
+
+        return apply_filters('curato_resource_post_type', $post_type ?: 'resource');
+    }
+
+    /**
+     * Get the configured hierarchical collection/category taxonomy slug (default: 'resource-collection')
+     *
+     * @return string
+     */
+    public static function get_collection_taxonomy()
+    {
+        $taxonomy = defined('CURATO_COLLECTION_TAXONOMY')
+            ? CURATO_COLLECTION_TAXONOMY
+            : get_option('curato_collection_taxonomy', 'resource-collection');
+
+        $taxonomy = sanitize_key($taxonomy ?: 'resource-collection');
+
+        return apply_filters('curato_collection_taxonomy', $taxonomy ?: 'resource-collection');
+    }
+
+    /**
+     * Get the configured flat tag taxonomy slug (default: 'resource-tag')
+     *
+     * @return string
+     */
+    public static function get_tag_taxonomy()
+    {
+        $taxonomy = defined('CURATO_TAG_TAXONOMY')
+            ? CURATO_TAG_TAXONOMY
+            : get_option('curato_tag_taxonomy', 'resource-tag');
+
+        $taxonomy = sanitize_key($taxonomy ?: 'resource-tag');
+
+        return apply_filters('curato_tag_taxonomy', $taxonomy ?: 'resource-tag');
+    }
+
+    /**
+     * Determine whether Curato should register the directory post type and taxonomies.
+     * Disable this when another plugin (e.g., JetEngine or CPT UI) already registers them.
+     *
+     * @return bool
+     */
+    public static function should_register_directory_types()
+    {
+        $register = defined('CURATO_REGISTER_DIRECTORY_TYPES')
+            ? (bool) CURATO_REGISTER_DIRECTORY_TYPES
+            : !get_option('curato_external_directory_types', false);
+
+        return (bool) apply_filters('curato_register_directory_types', $register);
+    }
+
+    /**
+     * Map the configured directory post type slug to the theme's 'resource' template slug
+     *
+     * @param string|null $post_type
+     * @return string
+     */
+    public static function get_template_slug($post_type = null)
+    {
+        $post_type = $post_type ?: get_post_type();
+
+        return ($post_type === self::get_resource_post_type()) ? 'resource' : $post_type;
+    }
+
+    /**
      * Check if feature is enabled in customizer
      */
     public static function is_feature_enabled($feature, $post_type, $check_type = true)
     {
-        return !self::get_theme_option("disable_{$post_type}_{$feature}") && ($check_type ? get_post_type() == $post_type : true);
+        $resource_type = self::get_resource_post_type();
+        $option_type   = ($post_type === $resource_type) ? 'resource' : $post_type;
+        $target_type   = ($post_type === 'resource') ? $resource_type : $post_type;
+
+        return !self::get_theme_option("disable_{$option_type}_{$feature}") && ($check_type ? get_post_type() == $target_type : true);
     }
 
     /**
@@ -403,17 +486,25 @@ class Helpers
         $key_prefix = '_' . THEME_SLUG . '_resource_';
 
         $website = get_post_meta($resource_id, $key_prefix . 'website', true);
-        $links = \get_field($key_prefix . 'links', $resource_id);
+        $links = function_exists('get_field') ? \get_field($key_prefix . 'links', $resource_id) : [];
 
-        if (!empty($website)) {
-            return esc_url($website);
+        if (empty($website)) {
+            $custom_meta_key = defined('CURATO_WEBSITE_META_KEY')
+                ? CURATO_WEBSITE_META_KEY
+                : get_option('curato_website_meta_key', '');
+
+            if (!empty($custom_meta_key)) {
+                $website = get_post_meta($resource_id, sanitize_key($custom_meta_key), true);
+            }
         }
 
-        if (!empty($links)) {
-            return esc_url($links[0]['link']['url']);
+        if (empty($website) && !empty($links[0]['link']['url'])) {
+            $website = $links[0]['link']['url'];
         }
 
-        return false;
+        $website = apply_filters('curato_resource_website_url', $website, $resource_id);
+
+        return !empty($website) ? esc_url($website) : false;
     }
 
     /**

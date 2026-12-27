@@ -49,7 +49,7 @@ class Admin
     public static function add_resource_permalink_setting()
     {
         if (isset($_POST['chipmunk_resource_cpt_base'])) {
-            update_option('chipmunk_resource_cpt_base', $_POST['chipmunk_resource_cpt_base']);
+            update_option('chipmunk_resource_cpt_base', sanitize_title(wp_unslash($_POST['chipmunk_resource_cpt_base'])));
         }
 
         add_settings_field(
@@ -75,7 +75,7 @@ class Admin
     public static function add_collection_permalink_setting()
     {
         if (isset($_POST['chipmunk_collection_cpt_base'])) {
-            update_option('chipmunk_collection_cpt_base', $_POST['chipmunk_collection_cpt_base']);
+            update_option('chipmunk_collection_cpt_base', sanitize_title(wp_unslash($_POST['chipmunk_collection_cpt_base'])));
         }
 
         add_settings_field(
@@ -101,7 +101,7 @@ class Admin
     public static function add_tag_permalink_setting()
     {
         if (isset($_POST['chipmunk_tag_cpt_base'])) {
-            update_option('chipmunk_tag_cpt_base', $_POST['chipmunk_tag_cpt_base']);
+            update_option('chipmunk_tag_cpt_base', sanitize_title(wp_unslash($_POST['chipmunk_tag_cpt_base'])));
         }
 
         add_settings_field(

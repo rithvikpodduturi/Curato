@@ -56,11 +56,11 @@ class Faker extends Settings
     public function action()
     {
         if (isset($_POST[THEME_SLUG . '_generator_upvote'])) {
-            self::generate('upvote', (int) $_POST[THEME_SLUG . '_generator_upvote_start'], (int) $_POST[THEME_SLUG . '_generator_upvote_end'], ['resource']);
+            self::generate('upvote', (int) $_POST[THEME_SLUG . '_generator_upvote_start'], (int) $_POST[THEME_SLUG . '_generator_upvote_end'], [\Chipmunk\Helpers::get_resource_post_type()]);
         }
 
         if (isset($_POST[THEME_SLUG . '_generator_view'])) {
-            self::generate('post_view', (int) $_POST[THEME_SLUG . '_generator_view_start'], (int) $_POST[THEME_SLUG . '_generator_view_end'], ['post', 'resource']);
+            self::generate('post_view', (int) $_POST[THEME_SLUG . '_generator_view_start'], (int) $_POST[THEME_SLUG . '_generator_view_end'], ['post', \Chipmunk\Helpers::get_resource_post_type()]);
         }
     }
 

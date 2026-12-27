@@ -11,7 +11,8 @@ get_header(); ?>
 
 <?php $term = get_queried_object(); ?>
 <?php $query = Chipmunk\Query::get_resources([], $term); ?>
-<?php $children_collections = get_terms('resource-collection', ['parent' => $term->term_id]); ?>
+<?php $collection_taxonomy = Chipmunk\Helpers::get_collection_taxonomy(); ?>
+<?php $children_collections = $term->taxonomy === $collection_taxonomy ? get_terms(['taxonomy' => $collection_taxonomy, 'parent' => $term->term_id]) : []; ?>
 
 <div class="l-section">
     <div class="l-container">

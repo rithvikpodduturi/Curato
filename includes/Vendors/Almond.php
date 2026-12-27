@@ -131,13 +131,7 @@ class Almond
      */
     public static function import_almond_files()
     {
-        return [
-            [
-                'import_file_name'             => __('Demo Import', 'chipmunk'),
-                'import_file_url'              => THEME_SHOP_URL . '/content/content.xml',
-                'import_customizer_file_url'   => THEME_SHOP_URL . '/content/customizer.dat',
-            ],
-        ];
+        return apply_filters('curato_demo_import_files', []);
     }
 
     /**
@@ -149,13 +143,18 @@ class Almond
     {
         $header_nav = get_term_by('name', 'Header nav', 'nav_menu');
         $footer_nav = get_term_by('name', 'Footer nav', 'nav_menu');
+        $locations = [];
 
-        set_theme_mod(
-            'nav_menu_locations',
-            [
-                'nav-primary' => $header_nav->term_id,
-                'nav-secondary' => $footer_nav->term_id,
-            ]
-        );
+        if ($header_nav && !is_wp_error($header_nav)) {
+            $locations['nav-primary'] = $header_nav->term_id;
+        }
+
+        if ($footer_nav && !is_wp_error($footer_nav)) {
+            $locations['nav-secondary'] = $footer_nav->term_id;
+        }
+
+        if (!empty($locations)) {
+            set_theme_mod('nav_menu_locations', $locations);
+        }
     }
 }

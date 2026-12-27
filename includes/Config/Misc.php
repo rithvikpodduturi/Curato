@@ -50,7 +50,7 @@ class Misc
             ]);
         }
 
-        return Helpers::add_post_meta($post_ID, $defaut_values, ['post', 'resource']);
+        return Helpers::add_post_meta($post_ID, $defaut_values, ['post', Helpers::get_resource_post_type()]);
     }
 
     /**

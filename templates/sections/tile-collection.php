@@ -20,7 +20,7 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
 
             <div class="c-tile__image <?php echo esc_attr($media_class); ?>">
                 <?php if (!Chipmunk\Helpers::get_theme_option('disable_collection_thumbs')) : ?>
-                    <?php $collection_image = get_field('_' . THEME_SLUG . '_collection_image', $collection); ?>
+                    <?php $collection_image = function_exists('get_field') ? get_field('_' . THEME_SLUG . '_collection_image', $collection) : null; ?>
 
                     <?php if (!empty($collection_image)) : ?>
                         <?php echo wp_get_attachment_image($collection_image, '640x480'); ?>
@@ -28,10 +28,10 @@ $tile_class = Chipmunk\Helpers::class_name('c-tile', $tile_classes[$options['dis
                         <?php
                         $resources = new WP_Query([
                             'posts_per_archive_page' => 3,
-                            'post_type'       => 'resource',
+                            'post_type'       => Chipmunk\Helpers::get_resource_post_type(),
                             'tax_query'       => [
                                 [
-                                    'taxonomy'    => 'resource-collection',
+                                    'taxonomy'    => Chipmunk\Helpers::get_collection_taxonomy(),
                                     'field'       => 'term_id',
                                     'terms'       => $collection->term_id,
                                 ],

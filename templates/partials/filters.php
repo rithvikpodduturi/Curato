@@ -2,13 +2,13 @@
     <?php if (Chipmunk\Helpers::is_feature_enabled('filters', 'resource', false) && !is_tax()) : ?>
         <?php
         $tags = get_terms([
-            'taxonomy'    => 'resource-tag',
+            'taxonomy'    => Chipmunk\Helpers::get_tag_taxonomy(),
             'orderby'     => 'name',
             'hide_empty'  => true,
         ]);
         ?>
 
-        <?php if (!empty($tags)) : ?>
+        <?php if (!empty($tags) && !is_wp_error($tags)) : ?>
             <?php Chipmunk\Helpers::get_template_part('partials/filter', [
                 'filter' => 'tag',
                 'title' => __('Filter by', 'chipmunk'),

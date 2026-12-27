@@ -7,12 +7,13 @@
 
 <p>
     <strong><?php esc_html_e('Collection', 'chipmunk'); ?>:</strong><br>
-    <?php echo implode(', ', array_column(get_the_terms($post->ID, 'resource-collection'), 'name')); ?>
+    <?php $terms = get_the_terms($post->ID, Chipmunk\Helpers::get_collection_taxonomy()); ?>
+    <?php echo !empty($terms) && !is_wp_error($terms) ? esc_html(implode(', ', array_column($terms, 'name'))) : '—'; ?>
 </p>
 
 <p>
     <strong><?php esc_html_e('Website URL', 'chipmunk'); ?>:</strong><br>
-    <a href="<?php echo esc_url(Chipmunk\Helpers::render_external_link(get_post_meta($post->ID, '_' . THEME_SLUG . '_resource_website', true))); ?>" target="_blank"><?php esc_html_e('Visit website', 'chipmunk'); ?></a>
+    <a href="<?php echo esc_url(Chipmunk\Helpers::render_external_link(Chipmunk\Helpers::get_resource_website($post->ID) ?: '')); ?>" target="_blank"><?php esc_html_e('Visit website', 'chipmunk'); ?></a>
 </p>
 
 <?php if (!empty($submitter)) : ?>

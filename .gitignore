@@ -20,5 +20,6 @@ nbproject
 .budfiles
 auth.json
 composer.lock
+node_modules/
 /vendor/**/.git
 /static/dist/js/dynamic/*

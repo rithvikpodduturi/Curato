@@ -30,7 +30,7 @@ class Shortcodes
     {
         // Parse shortcode attributes
         $attributes = shortcode_atts([
-            'type'      => 'resource',
+            'type'      => Helpers::get_resource_post_type(),
             'status'    => 'publish',
         ], $atts);
 

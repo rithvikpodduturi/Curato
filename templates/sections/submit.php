@@ -26,7 +26,7 @@
                 <select name="collection" class="c-form__input" <?php echo in_array('collection', $required_fields) ? 'required' : ''; ?>>
                     <option value=""><?php esc_html_e('Collection', 'chipmunk'); ?></option>
                     <?php
-                    $collections = Chipmunk\Helpers::get_taxonomy_hierarchy('resource-collection', [
+                    $collections = Chipmunk\Helpers::get_taxonomy_hierarchy(Chipmunk\Helpers::get_collection_taxonomy(), [
                         'hide_empty' => false,
                     ]);
                     ?>

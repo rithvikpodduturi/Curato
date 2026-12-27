@@ -50,7 +50,7 @@ class Query
             $query->set('posts_per_page', Helpers::get_theme_option('results_per_page'));
 
             // Include resources
-            $query->set('post_type', ['post', 'resource']);
+            $query->set('post_type', ['post', Helpers::get_resource_post_type()]);
 
             // Include only published posts
             $query->set('post_status', ['publish']);
@@ -66,11 +66,13 @@ class Query
      */
     public static function exclude_tax_children($query)
     {
-        if (!is_admin() && isset($query->query_vars['resource-collection'])) {
+        $collection_taxonomy = Helpers::get_collection_taxonomy();
+
+        if (!is_admin() && isset($query->query_vars[$collection_taxonomy])) {
             $query->set('tax_query', [[
-                'taxonomy'          => 'resource-collection',
+                'taxonomy'          => $collection_taxonomy,
                 'field'             => 'slug',
-                'terms'             => $query->query_vars['resource-collection'],
+                'terms'             => $query->query_vars[$collection_taxonomy],
                 'include_children'  => false,
             ]]);
         }

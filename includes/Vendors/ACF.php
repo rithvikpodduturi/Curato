@@ -25,8 +25,10 @@ class ACF
      */
     function __construct()
     {
-        // Include the ACF plugin.
-        include_once(self::ACF_PATH . 'acf.php');
+        // Include bundled ACF Pro only if ACF is not already loaded as a plugin.
+        if (!class_exists('ACF') && file_exists(self::ACF_PATH . 'acf.php')) {
+            include_once(self::ACF_PATH . 'acf.php');
+        }
 
         add_filter('acf/init', [$this, 'acf_register_fields']);
         add_filter('acf/settings/url', [$this, 'acf_settings_url']);
@@ -38,6 +40,13 @@ class ACF
      */
     public static function acf_register_fields()
     {
+        if (!function_exists('acf_add_local_field_group')) {
+            return;
+        }
+
+        $resource_post_type = \Chipmunk\Helpers::get_resource_post_type();
+        $collection_taxonomy = \Chipmunk\Helpers::get_collection_taxonomy();
+
         $groups = [
 
             // Resource
@@ -48,7 +57,7 @@ class ACF
                 'location' => [[[
                     'param'     => 'post_type',
                     'operator'  => '==',
-                    'value'     => 'resource',
+                    'value'     => $resource_post_type,
                 ]]],
 
                 'fields'   => apply_filters('chipmunk_acf_fields_resource', [
@@ -101,7 +110,7 @@ class ACF
                 'location' => [[[
                     'param'     => 'taxonomy',
                     'operator'  => '==',
-                    'value'     => 'resource-collection',
+                    'value'     => $collection_taxonomy,
                 ]]],
 
                 'fields'   => apply_filters('chipmunk_acf_fields_collection', [

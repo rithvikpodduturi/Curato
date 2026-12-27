@@ -4,6 +4,9 @@ $primary_website = Chipmunk\Helpers::get_resource_website(get_the_ID());
 $website = get_post_meta(get_the_ID(), '_' . THEME_SLUG . '_resource_website', true);
 $description = '';
 $excerpt = Chipmunk\Helpers::truncate_string(get_the_excerpt(), 120);
+$ratings_enabled = false;
+$collection_taxonomy = Chipmunk\Helpers::get_collection_taxonomy();
+$tag_taxonomy = Chipmunk\Helpers::get_tag_taxonomy();
 ?>
 
 <?php if (Chipmunk\Helpers::is_feature_enabled('ratings', get_post_type()) && Chipmunk\Helpers::is_addon_enabled('ratings')) : ?>
@@ -51,7 +54,7 @@ $excerpt = Chipmunk\Helpers::truncate_string(get_the_excerpt(), 120);
                             'stats' => [
                                 'terms' => [
                                     'term_args' => [
-                                        'taxonomy' => 'resource-tag',
+                                        'taxonomy' => $tag_taxonomy,
                                     ],
                                 ],
                             ],
@@ -69,11 +72,12 @@ $excerpt = Chipmunk\Helpers::truncate_string(get_the_excerpt(), 120);
 
                 <div class="c-resource__actions">
                     <?php if (!is_search()) : ?>
-                        <?php if (!empty($website)) : ?>
-                            <a href="<?php echo esc_url(Chipmunk\Helpers::render_external_link($website)); ?>" class="c-resource__button c-button c-button--primary-outline" target="_blank" <?php echo Chipmunk\Helpers::get_theme_option('disable_nofollow') ? '' : ' rel="nofollow"'; ?>><?php esc_html_e('Visit website', 'chipmunk'); ?></a>
+                        <?php $has_acf_links = function_exists('have_rows') && have_rows('_' . THEME_SLUG . '_resource_links'); ?>
+                        <?php if (!empty($website) || (!$has_acf_links && !empty($primary_website))) : ?>
+                            <a href="<?php echo esc_url(Chipmunk\Helpers::render_external_link(!empty($website) ? $website : $primary_website)); ?>" class="c-resource__button c-button c-button--primary-outline" target="_blank" <?php echo Chipmunk\Helpers::get_theme_option('disable_nofollow') ? '' : ' rel="nofollow"'; ?>><?php esc_html_e('Visit website', 'chipmunk'); ?></a>
                         <?php endif; ?>
 
-                        <?php if (have_rows('_' . THEME_SLUG . '_resource_links')) : ?>
+                        <?php if ($has_acf_links) : ?>
                             <?php while (have_rows('_' . THEME_SLUG . '_resource_links')) : the_row(); ?>
 
                                 <?php if (!empty(get_sub_field('link'))) : ?>
@@ -117,7 +121,7 @@ $excerpt = Chipmunk\Helpers::truncate_string(get_the_excerpt(), 120);
                             ],
                             'terms' => [
                                 'term_args' => [
-                                    'taxonomy' => 'resource-collection',
+                                    'taxonomy' => $collection_taxonomy,
                                     'quantity' => 1,
                                 ],
                             ],

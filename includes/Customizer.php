@@ -108,7 +108,7 @@ class Customizer
                         'default'     => '#FAFAFA',
                     ],
                     [
-                        'name'        => 'section_color',
+                        'name'        => 'section_border_color',
                         'type'        => 'color',
                         'label'       => esc_html__('Section Border Color', 'chipmunk'),
                         'default'     => '#E1E1E1',

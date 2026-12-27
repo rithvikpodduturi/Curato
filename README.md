@@ -90,69 +90,47 @@ The theme comes with pre-built assets in `static/dist/`, so you can use it immed
 ### Prerequisites
  
 - PHP >= 7.4 with Composer
-- Node.js >= 12.0 with npm
+- Node.js >= 18.0 with npm
 - Local WordPress development environment ([Local](https://localwp.com/), [XAMPP](https://www.apachefriends.org/), [MAMP](https://www.mamp.info/), etc.)
 - Git
  
 ### Setup
  
-1. **Clone the repository**
+1. **Install Node dependencies** (from the theme root)
    ```bash
-      cd wp-content/themes/
-      git clone https://github.com/chipmunktheme/chipmunk.git
-      cd chipmunk
-      ```
-    
-2. **Install PHP dependencies**
-   ```bash
-      composer install
-      ```
-    
-   Configure ACF Pro credentials if needed:
-      ```bash
-      composer config http-basic.connect.advancedcustomfields.com your-license-key your-license-key
-      ```
-    
-3. **Install Node dependencies**
-   ```bash
-      cd vendor/chipmunk-theme/almond
-      npm install
-      ```
-    
-4. **Activate the theme**
+   npm install
+   ```
+
+2. **PHP / Vendor dependencies**
+   This repository commits `vendor/` (including `chipmunk-theme/almond` and `advanced-custom-fields-pro`), so you do **not** need to run `composer install` unless you are intentionally updating PHP packages (which requires an ACF Pro license key).
+
+3. **Activate the theme**
    - Log in to WordPress Admin
-      - Go to Appearance → Themes
-      - Activate "Chipmunk Theme"
-    
+   - Go to Appearance → Themes
+   - Activate the theme
+ 
 ### Development Workflow
  
-The theme uses a Gulp-based build system (Almond) for compiling assets:
- 
-```bash
-cd vendor/chipmunk-theme/almond
+The theme uses a root-level Node build pipeline ([`scripts/build.mjs`](scripts/build.mjs)) powered by **Dart Sass** and **esbuild**:
+
+- `npm run build` - Compile SCSS, bundle/minify JS, copy static assets, and regenerate `static/dist/manifest.json` + `static/dist/entrypoints.json`
+- `npm run watch` - Watch `static/src/` and rebuild automatically on change
+
+> **Note:** `vendor/chipmunk-theme/almond/gulpfile.js` is an upstream legacy Gulp 3 build file for Almond itself and does **not** build this theme's `static/src/` assets.
+
+### Custom Post Type & Taxonomy Slugs (Zero-Migration Support)
+
+By default, Curato registers `resource`, `resource-collection`, and `resource-tag`. To match an existing directory site (e.g., `tools` / `tool-category` on a site migrating from JetEngine or CPT UI), configure them under **WordPress Admin → Chipmunk → Directory** or define constants in `wp-config.php`:
+
+```php
+define('CURATO_RESOURCE_POST_TYPE', 'tools');
+define('CURATO_COLLECTION_TAXONOMY', 'tool-category');
+define('CURATO_TAG_TAXONOMY', 'tool-tag');
+define('CURATO_WEBSITE_META_KEY', 'tool_url'); // optional fallback meta key
+define('CURATO_REGISTER_DIRECTORY_TYPES', true); // set false if JetEngine/CPT UI registers them
 ```
- 
-**Available commands:**
- 
-- `gulp` - Build all assets once
-- `gulp watch` - Watch for changes and rebuild automatically (with BrowserSync)
-- `gulp styles` - Compile SCSS to CSS
-- `gulp scripts` - Minify JavaScript
-- `gulp images` - Optimize images
-- `gulp clean` - Clean the dist folder
- 
-**Development process:**
- 
-1. Make changes to source files in `static/src/`:
-   - **Styles:** `static/src/styles/` (SCSS files)
-      - **Scripts:** `static/src/scripts/` (JavaScript modules)
-      - **Images:** `static/src/assets/`
-    
-2. Run `gulp watch` to compile automatically on save
- 
-3. Built assets are output to `static/dist/`
- 
-4. The theme automatically loads versioned assets using `static/dist/manifest.json`
+
+After changing slugs, go to **Settings → Permalinks** and click **Save Changes** to flush rewrite rules.
  
 ### File Structure
  

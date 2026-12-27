@@ -1,13 +1,13 @@
 <?php
 $collections = get_terms([
-    'taxonomy'    => 'resource-collection',
+    'taxonomy'    => Chipmunk\Helpers::get_collection_taxonomy(),
     'orderby'     => 'name',
     'pad_counts'  => true,
 ]);
 
 // Remove children from the listing
 // http://wordpress.stackexchange.com/a/48630/58550
-$collections = wp_list_filter($collections, ['parent' => 0]);
+$collections = !is_wp_error($collections) ? wp_list_filter($collections, ['parent' => 0]) : [];
 ?>
 
 <div class="l-section">

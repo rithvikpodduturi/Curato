@@ -1,0 +1,41 @@
+/*!
+ ** Project:      Chipmunk Theme
+ ** Author:       Piotr Kulpinski
+ ** Author URI:   https://kulpinski.dev
+ ** ------------------------------------
+ */
+
+Bundled license information:
+
+get-size/get-size.js:
+  /*!
+   * getSize v2.0.3
+   * measure size of elements
+   * MIT license
+   */
+
+unipointer/unipointer.js:
+  /*!
+   * Unipointer v2.4.0
+   * base class for doing one thing with pointer event
+   * MIT license
+   */
+
+unidragger/unidragger.js:
+  /*!
+   * Unidragger v2.4.0
+   * Draggable base class
+   * MIT license
+   */
+
+flickity/js/index.js:
+  /*!
+   * Flickity v2.3.0
+   * Touch, responsive, flickable carousels
+   *
+   * Licensed GPLv3 for open source use
+   * or Flickity Commercial License for commercial use
+   *
+   * https://flickity.metafizzy.co
+   * Copyright 2015-2021 Metafizzy
+   */
