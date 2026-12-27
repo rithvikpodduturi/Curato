@@ -911,12 +911,12 @@ msgstr ""
 "e un influencer."
 
 #. Author of the plugin/theme
-msgid "Piotr Kulpinski"
-msgstr "Piotr Kulpinski"
+msgid "Rithvik Podduturi"
+msgstr "Rithvik Podduturi"
 
 #. Author URI of the plugin/theme
-msgid "https://kulpinski.co"
-msgstr "https://kulpinski.co"
+msgid "https://rithvik.me"
+msgstr "https://rithvik.me"
 
 #~ msgid "Wide content"
 #~ msgstr "Contenuto Largo"

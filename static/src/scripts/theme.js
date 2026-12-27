@@ -1,7 +1,7 @@
 /*!
- ** Project:      Curato Theme
- ** Author:       Piotr Kulpinski
- ** Author URI:   https://kulpinski.dev
+ ** Project:      Curato
+ ** Author:       Rithvik Podduturi
+ ** Author URI:   https://rithvik.me
  ** ------------------------------------
  */
 

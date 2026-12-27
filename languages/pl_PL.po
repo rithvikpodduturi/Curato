@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Curato Theme\n"
 "POT-Creation-Date: 2022-04-20 12:10+0200\n"
 "PO-Revision-Date: 2022-04-20 12:18+0200\n"
-"Last-Translator: Piotr Kulpinski <piotr@kulpinski.pl>\n"
+"Last-Translator: Curato Contributors\n"
 "Language-Team: \n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -1026,7 +1026,7 @@ msgid "Adds fake values for your upvote or view counters."
 msgstr "Dodaje fałszywe wartości do liczników głosów poparcia lub widoku."
 
 #: includes/Settings/Faker.php:115 includes/Settings/Faker.php:131
-#: includes/Vendors/Merlin.php:44
+#: includes/Vendors/Almond.php:44
 msgid "Start"
 msgstr "Start"
 
@@ -1333,95 +1333,95 @@ msgstr "Tylko do odczytu, będzie zawierać adres e-mail przesyłającego zasoby
 msgid "Image"
 msgstr "Obrazek"
 
-#: includes/Vendors/Merlin.php:35
+#: includes/Vendors/Almond.php:35
 msgid "Theme Setup"
 msgstr "Konfiguracja motywu"
 
-#: includes/Vendors/Merlin.php:38
+#: includes/Vendors/Almond.php:38
 #, php-format
 msgid "%1$s%2$s Theme wizard &lsaquo; Theme Setup: %3$s%4$s"
 msgstr "%1$s %2$s Samouczek &lsaquo; Konfiguracja motywu: %3$s%4$s"
 
-#: includes/Vendors/Merlin.php:39
+#: includes/Vendors/Almond.php:39
 msgid "Return to the dashboard"
 msgstr "Wróć do kokpitu"
 
-#: includes/Vendors/Merlin.php:40
+#: includes/Vendors/Almond.php:40
 msgid "Disable this wizard"
 msgstr "Wyłącz samouczek"
 
-#: includes/Vendors/Merlin.php:42
+#: includes/Vendors/Almond.php:42
 msgid "Skip"
 msgstr "Pomiń"
 
-#: includes/Vendors/Merlin.php:43 templates/sections/pagination.php:22
+#: includes/Vendors/Almond.php:43 templates/sections/pagination.php:22
 msgid "Next"
 msgstr "Następne"
 
-#: includes/Vendors/Merlin.php:45
+#: includes/Vendors/Almond.php:45
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: includes/Vendors/Merlin.php:46 includes/Vendors/Merlin.php:47
-#: includes/Vendors/Merlin.php:48
+#: includes/Vendors/Almond.php:46 includes/Vendors/Almond.php:47
+#: includes/Vendors/Almond.php:48
 msgid "Install"
 msgstr "Instaluj"
 
-#: includes/Vendors/Merlin.php:49
+#: includes/Vendors/Almond.php:49
 msgid "Import"
 msgstr "Importuj"
 
-#: includes/Vendors/Merlin.php:50
+#: includes/Vendors/Almond.php:50
 msgid "Activate"
 msgstr "Aktywuj"
 
-#: includes/Vendors/Merlin.php:51
+#: includes/Vendors/Almond.php:51
 msgid "Later"
 msgstr "Później"
 
-#: includes/Vendors/Merlin.php:54
+#: includes/Vendors/Almond.php:54
 #, php-format
 msgid "Activate %s"
 msgstr "Aktywuj %s"
 
-#: includes/Vendors/Merlin.php:56
+#: includes/Vendors/Almond.php:56
 #, php-format
 msgid "%s is Activated"
 msgstr "%s jest aktywowany"
 
-#: includes/Vendors/Merlin.php:58
+#: includes/Vendors/Almond.php:58
 msgid "Enter your license key to enable remote updates and theme support."
 msgstr ""
 "Wprowadź klucz licencyjny, aby włączyć zdalne aktualizacje i obsługę motywu."
 
-#: includes/Vendors/Merlin.php:59
+#: includes/Vendors/Almond.php:59
 msgid "License key"
 msgstr "Klucz licencji"
 
-#: includes/Vendors/Merlin.php:60
+#: includes/Vendors/Almond.php:60
 msgid "The theme is already registered, so you can go to the next step!"
 msgstr ""
 "Motyw jest już zarejestrowany, więc możesz przejść do następnego kroku!"
 
-#: includes/Vendors/Merlin.php:61
+#: includes/Vendors/Almond.php:61
 msgid "Your theme is activated! Remote updates and theme support are enabled."
 msgstr ""
 "Twój motyw jest aktywowany! Aktualizacje zdalne i obsługa motywu są włączone."
 
-#: includes/Vendors/Merlin.php:62
+#: includes/Vendors/Almond.php:62
 msgid "Need help?"
 msgstr "Potrzebujesz pomocy?"
 
-#: includes/Vendors/Merlin.php:65
+#: includes/Vendors/Almond.php:65
 #, php-format
 msgid "Welcome to %s"
 msgstr "Witamy w %s"
 
-#: includes/Vendors/Merlin.php:66
+#: includes/Vendors/Almond.php:66
 msgid "Hi. Welcome back"
 msgstr "Cześć. Witamy ponownie"
 
-#: includes/Vendors/Merlin.php:67
+#: includes/Vendors/Almond.php:67
 msgid ""
 "This wizard will set up your theme, import the demo content and activate the "
 "license. It should only take a few minutes."
@@ -1429,7 +1429,7 @@ msgstr ""
 "Ten kreator skonfiguruje Twój motyw, zaimportuje zawartość demonstracyjną i "
 "aktywuje licencję. Powinno to zająć tylko kilka minut."
 
-#: includes/Vendors/Merlin.php:68
+#: includes/Vendors/Almond.php:68
 msgid ""
 "You may have already run this theme setup wizard. If you would like to "
 "proceed anyway, click on the \"Start\" button below."
@@ -1437,21 +1437,21 @@ msgstr ""
 "Być może ten kreator konfiguracji motywu został już uruchomiony. Jeśli mimo "
 "to chcesz kontynuować, kliknij przycisk \"Start\" poniżej."
 
-#: includes/Vendors/Merlin.php:70
+#: includes/Vendors/Almond.php:70
 msgid "Install Child Theme"
 msgstr "Zainstaluj Visual Composer"
 
-#: includes/Vendors/Merlin.php:71
+#: includes/Vendors/Almond.php:71
 msgid "You're good to go!"
 msgstr "Ok. Możesz zaczynać!"
 
-#: includes/Vendors/Merlin.php:72
+#: includes/Vendors/Almond.php:72
 msgid ""
 "Let's build & activate a child theme so you may easily make theme changes."
 msgstr ""
 "Zbudujmy i aktywujmy motyw potomny, abyś mógł łatwo wprowadzać zmiany motywu."
 
-#: includes/Vendors/Merlin.php:73
+#: includes/Vendors/Almond.php:73
 msgid ""
 "Your child theme has already been installed and is now activated, if it "
 "wasn't already."
@@ -1459,35 +1459,35 @@ msgstr ""
 "Twój child motyw  został już zainstalowany i jest teraz aktywowany, jeśli "
 "nie był już."
 
-#: includes/Vendors/Merlin.php:74
+#: includes/Vendors/Almond.php:74
 msgid "Learn about child themes"
 msgstr "Dowiedz się więcej o motywach podrzędnych"
 
-#: includes/Vendors/Merlin.php:75
+#: includes/Vendors/Almond.php:75
 msgid ""
 "Awesome. Your child theme has already been installed and is now activated."
 msgstr "Niesamowite. Motyw child został już zainstalowany i jest aktywowany."
 
-#: includes/Vendors/Merlin.php:76
+#: includes/Vendors/Almond.php:76
 msgid "Awesome. Your child theme has been created and is now activated."
 msgstr "Super. Motyw potomny został utworzony i jest teraz aktywowany."
 
-#: includes/Vendors/Merlin.php:78
+#: includes/Vendors/Almond.php:78
 msgid "Install Plugins"
 msgstr "Zainstaluj wtyczki"
 
-#: includes/Vendors/Merlin.php:79
+#: includes/Vendors/Almond.php:79
 msgid "You're up to speed!"
 msgstr "Jesteś na bieżąco!"
 
-#: includes/Vendors/Merlin.php:80
+#: includes/Vendors/Almond.php:80
 msgid ""
 "Let's install some essential WordPress plugins to get your site up to speed."
 msgstr ""
 "Zainstalujmy kilka niezbędnych wtyczek WordPress, aby przyspieszyć działanie "
 "witryny."
 
-#: includes/Vendors/Merlin.php:81
+#: includes/Vendors/Almond.php:81
 msgid ""
 "The required WordPress plugins are all installed and up to date. Press \"Next"
 "\" to continue the setup wizard."
@@ -1495,15 +1495,15 @@ msgstr ""
 "Wymagane wtyczki WordPress są zainstalowane i aktualne. Naciśnij \"Dalej\", "
 "aby kontynuować pracę kreatora konfiguracji."
 
-#: includes/Vendors/Merlin.php:82 includes/Vendors/Merlin.php:86
+#: includes/Vendors/Almond.php:82 includes/Vendors/Almond.php:86
 msgid "Advanced"
 msgstr "Zaawansowane"
 
-#: includes/Vendors/Merlin.php:84
+#: includes/Vendors/Almond.php:84
 msgid "Import Content"
 msgstr "Zawartość importu"
 
-#: includes/Vendors/Merlin.php:85
+#: includes/Vendors/Almond.php:85
 msgid ""
 "Let's import content to your website, to help you get familiar with the "
 "theme."
@@ -1511,23 +1511,23 @@ msgstr ""
 "Zaimportujmy zawartość do Twojej witryny, aby pomóc Ci zapoznać się z "
 "motywem."
 
-#: includes/Vendors/Merlin.php:88
+#: includes/Vendors/Almond.php:88
 msgid "All done. Have fun!"
 msgstr "Wszystko zrobione. Baw się dobrze!"
 
-#: includes/Vendors/Merlin.php:91
+#: includes/Vendors/Almond.php:91
 msgid "Your theme has been all set up. Enjoy your new theme."
 msgstr "Twój motyw został skonfigurowany. Ciesz się nowym motywem."
 
-#: includes/Vendors/Merlin.php:92
+#: includes/Vendors/Almond.php:92
 msgid "Extras"
 msgstr "Dodatki"
 
-#: includes/Vendors/Merlin.php:93
+#: includes/Vendors/Almond.php:93
 msgid "View your website"
 msgstr "Wyświetl swoją witrynę"
 
-#: includes/Vendors/Merlin.php:146
+#: includes/Vendors/Almond.php:146
 msgid "Demo Import"
 msgstr "Import demo"
 
@@ -2597,7 +2597,7 @@ msgstr "Zobacz kolekcję"
 
 #, fuzzy
 #~| msgid "https://github.com/rithvikpodduturi/Curato"
-#~ msgid "https://kulpinski.dev"
+#~ msgid "https://rithvik.me"
 #~ msgstr "https://github.com/rithvikpodduturi/Curato"
 
 #, fuzzy
@@ -2638,11 +2638,11 @@ msgstr "Zobacz kolekcję"
 #~ "curated content. Carefully crafted with the user in mind, to aid in great "
 #~ "content discovery. Have fun becoming a curator and influencer."
 
-#~ msgid "Piotr Kulpinski"
-#~ msgstr "Piotr Kulpinski"
+#~ msgid "Rithvik Podduturi"
+#~ msgstr "Rithvik Podduturi"
 
-#~ msgid "https://kulpinski.co"
-#~ msgstr "https://kulpinski.co"
+#~ msgid "https://rithvik.me"
+#~ msgstr "https://rithvik.me"
 
 #~ msgid ""
 #~ "Enable wide content for this page (it will make first heading of this "

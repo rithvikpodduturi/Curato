@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Curato: Theme specific functionalities
+ * Curato: Theme bootstrap and constants
  *
- * Author:       Piotr Kulpinski
- * Author URI:   https://kulpinski.dev
+ * Author:       Rithvik Podduturi
+ * Author URI:   https://rithvik.me
  *
  * @package WordPress
  * @subpackage Curato

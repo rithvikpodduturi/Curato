@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Curato Theme\n"
 "POT-Creation-Date: 2017-11-13 11:18+0100\n"
 "PO-Revision-Date: 2017-11-13 11:28+0100\n"
-"Last-Translator: Piotr Kulpinski <piotr@kulpinski.pl>\n"
+"Last-Translator: Curato Contributors\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -906,13 +906,13 @@ msgstr ""
 "curador e influenciador."
 
 #. Author of the plugin/theme
-msgid "Piotr Kulpinski"
-msgstr "Piotr Kulpinski"
+msgid "Rithvik Podduturi"
+msgstr "Rithvik Podduturi"
 
 #. Author URI of the plugin/theme
-#| msgid "http://kulpinski.pl"
-msgid "https://kulpinski.co"
-msgstr "https://kulpinski.co"
+#| msgid "https://rithvik.me"
+msgid "https://rithvik.me"
+msgstr "https://rithvik.me"
 
 #~ msgid "Wide content"
 #~ msgstr "Conteúdo amplo"

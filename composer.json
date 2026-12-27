@@ -1,11 +1,11 @@
 {
   "name": "curato-theme/curato-theme",
   "homepage": "https://github.com/rithvikpodduturi/Curato",
-  "description": "A WordPress Theme for Content Curation",
+  "description": "A white-label WordPress theme for software directories and product launch leaderboards",
   "authors": [
     {
-      "name": "Piotr Kulpinski",
-      "email": "piotr@kulpinski.pl"
+      "name": "Rithvik Podduturi",
+      "homepage": "https://rithvik.me"
     }
   ],
   "autoload": {

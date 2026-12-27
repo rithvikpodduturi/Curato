@@ -988,12 +988,12 @@ msgstr ""
 "code and is built for speed. All of our customers and their users love it!"
 
 #. Author of the plugin/theme
-msgid "Piotr Kulpinski"
-msgstr "Piotr Kulpinski"
+msgid "Rithvik Podduturi"
+msgstr "Rithvik Podduturi"
 
 #. Author URI of the plugin/theme
-msgid "https://kulpinski.dev"
-msgstr "https://kulpinski.dev"
+msgid "https://rithvik.me"
+msgstr "https://rithvik.me"
 
 #. Template Name of the plugin/theme
 msgid "Listing - Blog"
