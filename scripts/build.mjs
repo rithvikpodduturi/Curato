@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,27 @@ const distDir = path.join(rootDir, 'static', 'dist');
 const isWatch = process.argv.includes('--watch');
 
 const ensureDir = (dir) => fs.mkdirSync(dir, { recursive: true });
+
+const contentHash = (buf) =>
+  crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+
+const writeHashedAsset = (subdir, baseName, ext, content) => {
+  const dir = path.join(distDir, subdir);
+  ensureDir(dir);
+
+  // Remove previous hashed/unhashed outputs for this entrypoint so dist/ stays clean
+  const prefix = `${baseName}.`;
+  for (const entry of fs.readdirSync(dir)) {
+    if (entry === `${baseName}.${ext}` || (entry.startsWith(prefix) && entry.endsWith(`.${ext}`))) {
+      fs.rmSync(path.join(dir, entry), { force: true });
+    }
+  }
+
+  const hash = contentHash(content);
+  const filename = `${baseName}.${hash}.${ext}`;
+  fs.writeFileSync(path.join(dir, filename), content);
+  return `${subdir}/${filename}`;
+};
 
 const copyDirRecursive = (src, dest, manifest, baseRel = '') => {
   if (!fs.existsSync(src)) return;
@@ -32,35 +54,28 @@ const copyDirRecursive = (src, dest, manifest, baseRel = '') => {
 
 const buildStyles = (name) => {
   const input = path.join(srcDir, 'styles', `${name}.scss`);
-  const output = path.join(distDir, 'css', `${name}.css`);
-  ensureDir(path.dirname(output));
-
   const result = sass.compile(input, {
     style: 'compressed',
     loadPaths: [path.join(srcDir, 'styles'), path.join(rootDir, 'node_modules')],
     silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'slash-div', 'if-function'],
   });
 
-  fs.writeFileSync(output, result.css);
-  return `css/${name}.css`;
+  return writeHashedAsset('css', name, 'css', result.css);
 };
 
 const buildScript = async (name) => {
   const input = path.join(srcDir, 'scripts', `${name}.js`);
-  const output = path.join(distDir, 'js', `${name}.js`);
-  ensureDir(path.dirname(output));
-
-  await esbuild.build({
+  const result = await esbuild.build({
     entryPoints: [input],
-    outfile: output,
+    write: false,
     bundle: true,
     minify: true,
     format: 'iife',
     target: ['es2018'],
-    legalComments: 'linked',
+    legalComments: 'inline',
   });
 
-  return `js/${name}.js`;
+  return writeHashedAsset('js', name, 'js', result.outputFiles[0].contents);
 };
 
 const writeMetadata = (manifest) => {
@@ -71,12 +86,12 @@ const writeMetadata = (manifest) => {
 
   const entrypoints = {
     theme: {
-      css: ['css/theme.css'],
-      js: ['js/theme.js'],
+      css: [manifest['theme.css']],
+      js: [manifest['theme.js']],
       dependencies: [],
     },
     admin: {
-      css: ['css/admin.css'],
+      css: [manifest['admin.css']],
       dependencies: [],
     },
   };

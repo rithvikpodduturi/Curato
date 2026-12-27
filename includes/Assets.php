@@ -41,12 +41,12 @@ class Assets
     {
         // Load Curato main stylesheet
         if (self::has_file('theme.css')) {
-            wp_enqueue_style('curato-styles', self::revisioned_path('theme.css'));
+            wp_enqueue_style('curato-styles', self::revisioned_path('theme.css'), [], self::asset_version('theme.css'));
         }
 
         // Load Curato main script
         if (self::has_file('theme.js')) {
-            wp_enqueue_script('curato-scripts', self::revisioned_path('theme.js'));
+            wp_enqueue_script('curato-scripts', self::revisioned_path('theme.js'), [], self::asset_version('theme.js'));
         }
     }
 
@@ -191,7 +191,7 @@ class Assets
     public static function enqueue_admin_scripts()
     {
         if (self::has_file('admin.css')) {
-            wp_enqueue_style('curato-admin-styles', self::revisioned_path('admin.css'));
+            wp_enqueue_style('curato-admin-styles', self::revisioned_path('admin.css'), [], self::asset_version('admin.css'));
         }
     }
 
@@ -255,6 +255,28 @@ class Assets
             THEME_DIST_PATH,
             $manifest[$asset]
         );
+    }
+
+    /**
+     * Returns a cache-busting version string combining theme version and file mtime.
+     *
+     * @param string $asset
+     *
+     * @return string
+     */
+    public static function asset_version($asset)
+    {
+        $theme_version = wp_get_theme(get_template())->get('Version') ?: '1.0.0';
+        $manifest = self::get_manifest();
+
+        if (!array_key_exists($asset, $manifest)) {
+            return $theme_version;
+        }
+
+        $file = THEME_TEMPLATE_DIR . '/' . THEME_DIST_PATH . $manifest[$asset];
+        $mtime = file_exists($file) ? (string) filemtime($file) : '';
+
+        return $mtime ? $theme_version . '.' . $mtime : $theme_version;
     }
 
     /**
