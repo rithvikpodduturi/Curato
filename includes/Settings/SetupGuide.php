@@ -57,10 +57,11 @@ class SetupGuide extends Settings
     {
         return [
             'submit' => [
-                'title'       => __('Submit', 'curato'),
+                'title'       => __('Submit a Tool', 'curato'),
                 'slug'        => 'submit',
-                'description' => __('Frontend submission form (login-only by default to stop spam). Automatically assigned in Customizer.', 'curato'),
-                'content'     => '<!-- wp:curato/submit {"title":"Submit a Product"} /-->',
+                'description' => __('Dedicated 2-column product submission page (login-only by default). Automatically linked to all Submit buttons.', 'curato'),
+                'content'     => '',
+                'template'    => 'page-submit.php',
                 'match_text'  => 'curato-submit',
                 'match_block' => 'wp:curato/submit',
                 'setting_key' => 'submit_page',

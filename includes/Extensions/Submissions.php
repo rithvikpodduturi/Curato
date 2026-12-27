@@ -70,9 +70,25 @@ class Submissions
         }
 
         foreach (apply_filters('curato_submission_required_fields', $this->required) as $field) {
+            if ($field === 'collection') {
+                $has_multi = !empty($this->data['collections']) && is_array($this->data['collections']) && count(array_filter(array_map('intval', $this->data['collections']))) > 0;
+                $has_single = !empty($this->data['collection']);
+                if (!$has_multi && !$has_single) {
+                    throw new \Exception(esc_html__('Please select at least one category.', 'curato'));
+                }
+                continue;
+            }
+
             if (empty($this->data[$field])) {
                 throw new \Exception(esc_html__('Please fill out required fields.', 'curato'));
                 return false;
+            }
+        }
+
+        if (Helpers::get_theme_option('enable_submission_plans', true)) {
+            $plan = isset($this->data['plan']) ? sanitize_key(wp_unslash($this->data['plan'])) : '';
+            if (!in_array($plan, ['free', 'premium'], true)) {
+                throw new \Exception(esc_html__('Please select a submission plan (Free or Premium).', 'curato'));
             }
         }
 
@@ -208,27 +224,47 @@ class Submissions
      */
     private function submit_post()
     {
-        $name               = wp_filter_nohtml_kses(isset($this->data['name']) ? $this->data['name'] : '');
-        $website            = wp_filter_nohtml_kses(isset($this->data['website']) ? $this->data['website'] : '');
+        $name               = wp_filter_nohtml_kses(isset($this->data['name']) ? wp_unslash($this->data['name']) : '');
+        $website            = wp_filter_nohtml_kses(isset($this->data['website']) ? wp_unslash($this->data['website']) : '');
         $tagline            = sanitize_text_field(isset($this->data['tagline']) ? wp_unslash($this->data['tagline']) : '');
+        $excerpt            = sanitize_textarea_field(isset($this->data['excerpt']) ? wp_unslash($this->data['excerpt']) : '');
+        $raw_content        = isset($this->data['content']) ? wp_unslash($this->data['content']) : '';
+        $content            = (strpos($raw_content, '<') !== false) ? wp_kses_post($raw_content) : wp_kses_post(wpautop($raw_content));
         $pricing            = sanitize_key(isset($this->data['pricing']) ? wp_unslash($this->data['pricing']) : '');
-        $collection         = wp_filter_kses(isset($this->data['collection']) ? $this->data['collection'] : '');
-        $content            = wp_kses_post(wpautop(isset($this->data['content']) ? $this->data['content'] : ''));
-        $submitter_email    = wp_filter_nohtml_kses(isset($this->data['submitter_email']) ? $this->data['submitter_email'] : '');
-        $submitter_name     = wp_filter_nohtml_kses(isset($this->data['submitter_name']) ? $this->data['submitter_name'] : '');
+        $total_users        = sanitize_text_field(isset($this->data['total_users']) ? wp_unslash($this->data['total_users']) : '');
+        $maker_name         = sanitize_text_field(isset($this->data['maker_name']) ? wp_unslash($this->data['maker_name']) : '');
+        $launched_year_raw  = isset($this->data['launched_year']) ? absint($this->data['launched_year']) : 0;
+        $launched_year      = ($launched_year_raw >= 1990 && $launched_year_raw <= 2035) ? (string) $launched_year_raw : '';
+        $plan               = isset($this->data['plan']) ? sanitize_key(wp_unslash($this->data['plan'])) : '';
+        $plan               = in_array($plan, ['free', 'premium'], true) ? $plan : '';
+
+        // Support up to 3 categories (multi-select) with single-select fallback
+        $term_ids = [];
+        if (!empty($this->data['collections']) && is_array($this->data['collections'])) {
+            $term_ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $this->data['collections'])))), 0, 3);
+        } elseif (!empty($this->data['collection'])) {
+            $term_ids = [(int) $this->data['collection']];
+        }
+
+        $current_user       = is_user_logged_in() ? wp_get_current_user() : null;
+        $submitter_email    = wp_filter_nohtml_kses(isset($this->data['submitter_email']) ? $this->data['submitter_email'] : ($current_user ? $current_user->user_email : ''));
+        $submitter_name     = wp_filter_nohtml_kses(isset($this->data['submitter_name']) ? $this->data['submitter_name'] : ($current_user ? $current_user->display_name : ''));
         $author_id          = $this->get_submitter_id($submitter_email);
 
         $post_object = [
             'post_type'     => Helpers::get_resource_post_type(),
             'post_status'   => apply_filters('curato_submission_post_status', 'pending'),
             'post_title'    => $name,
+            'post_excerpt'  => $excerpt,
             'post_content'  => $content,
             'post_author'   => $author_id,
         ];
 
         if ($post_id = wp_insert_post($post_object)) {
-            // Insert taxonomy information
-            wp_set_object_terms($post_id, (int) $collection, Helpers::get_collection_taxonomy());
+            // Insert taxonomy information (up to 3 categories)
+            if (!empty($term_ids)) {
+                wp_set_object_terms($post_id, $term_ids, Helpers::get_collection_taxonomy());
+            }
 
             // Save launch metadata
             if ($tagline !== '') {
@@ -238,6 +274,22 @@ class Submissions
             $pricing_choices = Launches::get_pricing_choices();
             if ($pricing !== '' && isset($pricing_choices[$pricing])) {
                 update_post_meta($post_id, Launches::META_PRICING, $pricing);
+            }
+
+            if ($total_users !== '') {
+                update_post_meta($post_id, Launches::META_TOTAL_USERS, $total_users);
+            }
+
+            if ($maker_name !== '') {
+                update_post_meta($post_id, Launches::META_MAKER_NAME, $maker_name);
+            }
+
+            if ($launched_year !== '') {
+                update_post_meta($post_id, Launches::META_LAUNCHED_YEAR, $launched_year);
+            }
+
+            if ($plan !== '') {
+                update_post_meta($post_id, Launches::META_SUBMISSION_PLAN, $plan);
             }
 
             // Always keep native website fallback updated for external/ACF-less reads
@@ -274,6 +326,8 @@ class Submissions
             if (Helpers::get_theme_option('inform_about_submissions')) {
                 $this->inform_admin($post_id);
             }
+
+            return ['post_id' => $post_id, 'plan' => $plan];
         }
 
         // Failure during wp_insert_post
@@ -292,10 +346,18 @@ class Submissions
             $this->validate();
 
             // If validated, submit a post...
-            $this->submit_post();
+            $result = $this->submit_post();
+
+            $message = esc_html(Helpers::get_theme_option('submission_thanks'));
+            $premium_url = Helpers::get_theme_option('submit_plan_premium_url');
+
+            if (!empty($result['plan']) && $result['plan'] === 'premium' && !empty($premium_url)) {
+                $checkout_url = add_query_arg('submission_id', (int) $result['post_id'], $premium_url);
+                $message .= '<br><br><a href="' . esc_url($checkout_url) . '" class="c-button c-button--primary" target="_blank" rel="noopener">' . esc_html__('Complete Payment →', 'curato') . '</a>';
+            }
 
             // Return success message
-            wp_send_json_success(Helpers::get_theme_option('submission_thanks'));
+            wp_send_json_success($message);
         } catch (\Exception $e) {
 
             // Return exception message

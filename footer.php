@@ -20,10 +20,6 @@
 <?php Curato\Helpers::get_template_part('partials/page-bottom'); ?>
 <?php Curato\Helpers::get_template_part('partials/page-foot'); ?>
 
-<?php if (!Curato\Helpers::get_theme_option('disable_submissions') && empty(Curato\Helpers::get_theme_option('submit_page'))) : ?>
-    <?php Curato\Helpers::get_template_part('partials/popup'); ?>
-<?php endif; ?>
-
 <?php wp_footer(); ?>
 
 <!-- Curato Theme: Version <?php echo wp_get_theme()->get('Version'); ?> -->

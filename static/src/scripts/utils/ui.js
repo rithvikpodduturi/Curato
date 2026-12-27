@@ -11,6 +11,7 @@ import dynamicRows from '../modules/dynamic-rows';
 import viewTrigger from '../modules/view-trigger';
 import ratings from '../modules/ratings';
 import actions from '../modules/actions';
+import submitForm from '../modules/submit-form';
 
 const Ui = {
   init(element) {
@@ -19,6 +20,7 @@ const Ui = {
     expander.init(element);
     carousel.init(element);
     popup.init(element);
+    submitForm.init(element);
     validate.init(element);
     filter.init(element);
     tabs.init(element);

@@ -123,6 +123,48 @@ class Helpers
     }
 
     /**
+     * Resolve the dedicated submission page URL (never opens a popup).
+     *
+     * Checks Customizer submit_page option, then any published page using
+     * page-submit.php or containing [curato-submit] / wp:curato/submit,
+     * falling back to /submit/.
+     *
+     * @return string
+     */
+    public static function get_submit_page_url()
+    {
+        $assigned_id = (int) self::get_theme_option('submit_page', 0);
+        if ($assigned_id > 0 && get_post_status($assigned_id) === 'publish') {
+            $url = get_permalink($assigned_id);
+            if ($url) {
+                return $url;
+            }
+        }
+
+        // Check pages using the dedicated page-submit.php template
+        if (function_exists('get_pages')) {
+            $template_pages = get_pages([
+                'meta_key'   => '_wp_page_template',
+                'meta_value' => 'page-submit.php',
+                'number'     => 1,
+            ]);
+            if (!empty($template_pages[0]->ID)) {
+                return get_permalink($template_pages[0]->ID);
+            }
+        }
+
+        // Check common slug fallback
+        if (function_exists('get_page_by_path')) {
+            $by_slug = get_page_by_path('submit');
+            if ($by_slug && $by_slug->post_status === 'publish') {
+                return get_permalink($by_slug->ID);
+            }
+        }
+
+        return apply_filters('curato_submit_page_url', home_url('/submit/'));
+    }
+
+    /**
      * Map the configured directory post type slug to the theme's 'resource' template slug
      *
      * @param string|null $post_type

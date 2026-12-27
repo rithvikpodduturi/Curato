@@ -23,6 +23,9 @@ class Launches
     const META_MAKER_NAME     = '_' . THEME_SLUG . '_resource_maker_name';
     const META_MAKER_URL      = '_' . THEME_SLUG . '_resource_maker_url';
     const META_MAKER_VERIFIED = '_' . THEME_SLUG . '_resource_verified_maker';
+    const META_TOTAL_USERS    = '_' . THEME_SLUG . '_resource_total_users';
+    const META_LAUNCHED_YEAR  = '_' . THEME_SLUG . '_resource_launched_year';
+    const META_SUBMISSION_PLAN = '_' . THEME_SLUG . '_resource_submission_plan';
 
     /**
      * Nonce action/field names
@@ -360,6 +363,29 @@ class Launches
                     </label>
                 </td>
             </tr>
+            <tr>
+                <th scope="row"><label for="curato_total_users"><?php esc_html_e('Total users (optional)', 'curato'); ?></label></th>
+                <td>
+                    <input type="text" id="curato_total_users" name="curato_total_users" value="<?php echo esc_attr(get_post_meta($post->ID, self::META_TOTAL_USERS, true)); ?>" class="regular-text" placeholder="1000" />
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="curato_launched_year"><?php esc_html_e('Launched year (optional)', 'curato'); ?></label></th>
+                <td>
+                    <input type="number" id="curato_launched_year" name="curato_launched_year" min="1990" max="2035" value="<?php echo esc_attr(get_post_meta($post->ID, self::META_LAUNCHED_YEAR, true)); ?>" class="small-text" placeholder="2024" />
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><label for="curato_submission_plan"><?php esc_html_e('Submission plan', 'curato'); ?></label></th>
+                <td>
+                    <?php $sub_plan = get_post_meta($post->ID, self::META_SUBMISSION_PLAN, true); ?>
+                    <select id="curato_submission_plan" name="curato_submission_plan">
+                        <option value=""><?php esc_html_e('— Not set —', 'curato'); ?></option>
+                        <option value="free" <?php selected($sub_plan, 'free'); ?>><?php esc_html_e('Free', 'curato'); ?></option>
+                        <option value="premium" <?php selected($sub_plan, 'premium'); ?>><?php esc_html_e('Premium', 'curato'); ?></option>
+                    </select>
+                </td>
+            </tr>
         </table>
 <?php
     }
@@ -412,6 +438,20 @@ class Launches
 
         if (isset($_POST['curato_maker_url'])) {
             update_post_meta($post_id, self::META_MAKER_URL, esc_url_raw(wp_unslash($_POST['curato_maker_url'])));
+        }
+
+        if (isset($_POST['curato_total_users'])) {
+            update_post_meta($post_id, self::META_TOTAL_USERS, sanitize_text_field(wp_unslash($_POST['curato_total_users'])));
+        }
+
+        if (isset($_POST['curato_launched_year'])) {
+            $year = absint($_POST['curato_launched_year']);
+            update_post_meta($post_id, self::META_LAUNCHED_YEAR, ($year >= 1990 && $year <= 2035) ? (string) $year : '');
+        }
+
+        if (isset($_POST['curato_submission_plan'])) {
+            $plan = sanitize_key(wp_unslash($_POST['curato_submission_plan']));
+            update_post_meta($post_id, self::META_SUBMISSION_PLAN, in_array($plan, ['free', 'premium'], true) ? $plan : '');
         }
 
         update_post_meta($post_id, self::META_MAKER_VERIFIED, !empty($_POST['curato_maker_verified']) ? '1' : '');

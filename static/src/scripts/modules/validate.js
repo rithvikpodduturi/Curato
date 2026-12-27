@@ -34,7 +34,7 @@ const Validate = {
   validateElement(target) {
     const element = target instanceof Element ? target : target.target;
     const elementName = element.name.toLowerCase();
-    let message = element.closest('form').querySelector(`[data-validate-message="${elementName}"`);
+    let message = element.closest('form').querySelector(`[data-validate-message="${elementName}"]`);
 
     if (!element.checkValidity()) {
       if (!message) {
