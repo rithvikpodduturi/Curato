@@ -417,9 +417,11 @@
 .c-upvote--cta {
   width: 100%;
   min-height: 4.8rem;
+  height: auto;
   padding: 1.2rem 2rem;
   border-radius: 999px;
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
@@ -427,26 +429,46 @@
   font-weight: 700;
   border: 1px solid var(--curato--color--primary);
   background: var(--curato--color--primary);
-  color: #ffffff;
+  color: var(--curato--color--primary-ink);
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
 
   .u-icon {
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--curato--color--primary-ink);
   }
 
-  .c-upvote__count::before {
-    content: 'Upvote · ';
+  .c-upvote__count {
+    font-size: 1.55rem;
+    font-weight: 700;
+
+    &::before {
+      content: 'Upvote · ';
+    }
   }
 
-  &:hover {
-    opacity: 0.92;
+  &:hover:not(.is-active) {
+    border-color: var(--curato--color--primary);
+    background: var(--curato--color--primary);
+    color: var(--curato--color--primary-ink);
+    opacity: 0.9;
+    transform: translateY(-1px);
+
+    .u-icon {
+      color: var(--curato--color--primary-ink);
+      transform: none;
+    }
   }
 
   &.is-active {
     background: transparent;
     color: var(--curato--color--primary);
+    box-shadow: none;
+
+    .u-icon {
+      color: var(--curato--color--primary);
+    }
 
     .c-upvote__count::before {
       content: 'Upvoted · ';
