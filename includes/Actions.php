@@ -21,9 +21,11 @@ class Actions
         add_action('wp_ajax_curato_load_posts', [$this, 'load_posts']);
         add_action('wp_ajax_nopriv_curato_load_posts', [$this, 'load_posts']);
 
-        // Submissions
+        // Submissions & OG preview
         add_action('wp_ajax_curato_submit_resource', [$this, 'submit_resource']);
         add_action('wp_ajax_nopriv_curato_submit_resource', [$this, 'submit_resource']);
+        add_action('wp_ajax_curato_fetch_og_preview', [$this, 'fetch_og_preview']);
+        add_action('wp_ajax_nopriv_curato_fetch_og_preview', [$this, 'fetch_og_preview']);
 
         // Bookmarks
         add_action('wp_ajax_curato_toggle_bookmark', [$this, 'toggle_bookmark']);
@@ -78,6 +80,30 @@ class Actions
 
         $submissions = new Extensions\Submissions($_REQUEST);
         $submissions->process();
+    }
+
+    /**
+     * Fetch Open Graph preview image for a submitted website URL
+     */
+    public static function fetch_og_preview()
+    {
+        if (!is_user_logged_in() && !Helpers::get_theme_option('allow_guest_submissions')) {
+            wp_send_json_error(__('Please sign in first.', 'curato'), 403);
+        }
+
+        check_ajax_referer('submit_resource', 'nonce');
+
+        $url = isset($_REQUEST['url']) ? esc_url_raw(wp_unslash($_REQUEST['url'])) : '';
+        if ($url === '' || !wp_http_validate_url($url)) {
+            wp_send_json_error(__('Please enter a valid website URL first.', 'curato'));
+        }
+
+        $image_url = Helpers::fetch_og_image($url);
+        if (!$image_url) {
+            wp_send_json_error(__('No Open Graph preview image was found on that URL. You can upload your own image instead.', 'curato'));
+        }
+
+        wp_send_json_success(['image_url' => $image_url]);
     }
 
     /**

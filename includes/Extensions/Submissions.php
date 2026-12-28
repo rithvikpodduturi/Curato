@@ -4,7 +4,6 @@ namespace Curato\Extensions;
 
 use Curato\Helpers;
 use Curato\Customizer;
-use Curato\Vendors\OpenGraph;
 
 /**
  * Submission form class
@@ -85,13 +84,6 @@ class Submissions
             }
         }
 
-        if (Helpers::get_theme_option('enable_submission_plans', true)) {
-            $plan = isset($this->data['plan']) ? sanitize_key(wp_unslash($this->data['plan'])) : '';
-            if (!in_array($plan, ['free', 'premium'], true)) {
-                throw new \Exception(esc_html__('Please select a submission plan (Free or Premium).', 'curato'));
-            }
-        }
-
         foreach ($this->required_empty as $field) {
             if (!empty($this->data[$field])) {
                 throw new \Exception(esc_html__('Your request could not be processed.', 'curato'));
@@ -122,7 +114,7 @@ class Submissions
     }
 
     /**
-     * Attach post thumbnail
+     * Attach post thumbnail from uploaded file or fetched Open Graph image
      *
      * @param  integer $post_id
      * @param  string $website
@@ -130,13 +122,32 @@ class Submissions
     private function attach_post_thumbnail($post_id, $website)
     {
         try {
-            if (!empty($website)) {
-                $og_data = OpenGraph::fetch($website);
+            // 1. User-uploaded image takes priority
+            if (!empty($_FILES['thumbnail']['tmp_name']) && isset($_FILES['thumbnail']['error']) && (int) $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
+                $allowed_mimes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+                $max_bytes     = 5 * 1024 * 1024;
 
-                if (!empty($og_data) && !empty($og_data->image)) {
-                    if ($attachment_id = $this->upload_attachment($og_data->image)) {
-                        set_post_thumbnail($post_id, $attachment_id);
+                if ((int) $_FILES['thumbnail']['size'] <= $max_bytes) {
+                    require_once ABSPATH . 'wp-admin/includes/image.php';
+                    require_once ABSPATH . 'wp-admin/includes/file.php';
+                    require_once ABSPATH . 'wp-admin/includes/media.php';
+
+                    $checked = wp_check_filetype_and_ext($_FILES['thumbnail']['tmp_name'], $_FILES['thumbnail']['name']);
+                    if (!empty($checked['type']) && in_array($checked['type'], $allowed_mimes, true)) {
+                        $attachment_id = media_handle_upload('thumbnail', $post_id);
+                        if (!is_wp_error($attachment_id) && $attachment_id) {
+                            set_post_thumbnail($post_id, $attachment_id);
+                            return;
+                        }
                     }
+                }
+            }
+
+            // 2. Otherwise auto-fetch Open Graph preview image from submitted website
+            if (!empty($website) && !Helpers::get_theme_option('disable_submission_image_fetch')) {
+                $og_image = Helpers::fetch_og_image($website);
+                if ($og_image && ($attachment_id = $this->upload_attachment($og_image, $post_id))) {
+                    set_post_thumbnail($post_id, $attachment_id);
                 }
             }
         } catch (\Exception $e) {
@@ -164,7 +175,7 @@ class Submissions
     /**
      * Upload attachment image from URL
      */
-    private function upload_attachment($url)
+    private function upload_attachment($url, $post_id = 0)
     {
         require_once ABSPATH . 'wp-admin/includes/image.php';
 
@@ -175,17 +186,14 @@ class Submissions
         $http = new \WP_Http();
         $response = $http->request($url);
 
-        if (is_wp_error($response)) {
-            $error_message = $response->get_error_message();
-            error_log("Error: " . $error_message);
+        if (is_wp_error($response) || empty($response['body'])) {
             return false;
         }
 
-        $file_extension = Helpers::get_extension_by_mime($response['headers']['content-type']);
-
-        $wp_upload_dir = wp_upload_dir();
-
-        $upload = wp_upload_bits(basename($url) . $file_extension, null, $response['body']);
+        $content_type   = isset($response['headers']['content-type']) ? $response['headers']['content-type'] : '';
+        $file_extension = Helpers::get_extension_by_mime($content_type);
+        $base_name      = sanitize_file_name(pathinfo((string) wp_parse_url($url, PHP_URL_PATH), PATHINFO_BASENAME)) ?: 'curato-og';
+        $upload         = wp_upload_bits($base_name . $file_extension, null, $response['body']);
 
         if (!empty($upload['error'])) {
             return false;
@@ -198,7 +206,7 @@ class Submissions
 
         // Set up our images post data
         $attachment_info = [
-            'guid'           => $wp_upload_dir['url'] . '/' . $file_name,
+            'guid'           => $upload['url'],
             'post_mime_type' => $file_type['type'],
             'post_title'     => $attachment_title,
             'post_content'   => '',
@@ -206,7 +214,7 @@ class Submissions
         ];
 
         // Attach/upload image
-        $attachment_id = wp_insert_attachment($attachment_info, $file_path);
+        $attachment_id = wp_insert_attachment($attachment_info, $file_path, $post_id);
 
         // Generate the necessary attachment data, filesize, height, width etc.
         $attachment_data = wp_generate_attachment_metadata($attachment_id, $file_path);
@@ -300,10 +308,8 @@ class Submissions
                 update_post_meta($post_id, $this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>");
             }
 
-            // Attach post thumbnail
-            if (!Helpers::get_theme_option('disable_submission_image_fetch')) {
-                $this->attach_post_thumbnail($post_id, $website);
-            }
+            // Attach post thumbnail (user upload or OG auto-fetch)
+            $this->attach_post_thumbnail($post_id, $website);
 
             // Send email to website admin
             if (Helpers::get_theme_option('inform_about_submissions')) {

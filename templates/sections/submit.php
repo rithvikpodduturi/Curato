@@ -7,10 +7,7 @@ $action          = 'submit_resource';
 $required_fields = apply_filters('curato_submission_required_fields', ['name', 'collection', 'website']);
 $user            = wp_get_current_user();
 $heading         = !empty($title) ? $title : Curato\Helpers::get_theme_option('submit_heading', __('Submit your tool', 'curato'));
-$subtitle        = Curato\Helpers::get_theme_option('submit_tagline', __('Submit your product to get dofollow backlinks, website visitors, new customers, and boost visibility across search and AI tools.', 'curato'));
-$show_plans      = (bool) Curato\Helpers::get_theme_option('enable_submission_plans', true);
-$premium_price   = Curato\Helpers::get_theme_option('submit_plan_premium_price', '$29');
-$premium_period  = Curato\Helpers::get_theme_option('submit_plan_premium_period', __('Per Product', 'curato'));
+$subtitle        = Curato\Helpers::get_theme_option('submit_tagline', __('Submit your product to get discovered by builders, collect upvotes, and boost visibility across the directory.', 'curato'));
 $guest_allowed   = (bool) Curato\Helpers::get_theme_option('allow_guest_submissions', false);
 $collection_tax  = Curato\Helpers::get_collection_taxonomy();
 $categories      = get_terms([
@@ -37,34 +34,6 @@ if ($stat_1_value === '' && $stat_2_value === '') {
     $stat_2_value = number_format_i18n($tax_count);
     $stat_2_label = __('Categories', 'curato');
 }
-
-// Parse premium price into currency symbol + number for display
-$premium_currency = '';
-$premium_amount   = $premium_price;
-if (preg_match('/^([^0-9]+)(.+)$/', trim($premium_price), $m)) {
-    $premium_currency = trim($m[1]);
-    $premium_amount   = trim($m[2]);
-}
-
-$premium_features = [
-    __('Live within 12 hours', 'curato'),
-    __('Get referral traffic easily', 'curato'),
-    __('Permanent dofollow backlinks', 'curato'),
-    __('Boost domain rating / DR', 'curato'),
-    __('Rank higher on search engines', 'curato'),
-    __('Get featured in AI answers', 'curato'),
-    __('Verified listing badge', 'curato'),
-];
-
-$free_features = [
-    ['label' => __('Live within 30 days', 'curato'), 'included' => true],
-    ['label' => __('Get referral traffic easily', 'curato'), 'included' => false],
-    ['label' => __('Permanent dofollow backlinks', 'curato'), 'included' => false],
-    ['label' => __('Boost domain rating / DR', 'curato'), 'included' => false],
-    ['label' => __('Rank higher on search engines', 'curato'), 'included' => false],
-    ['label' => __('Get featured in AI answers', 'curato'), 'included' => false],
-    ['label' => __('Verified listing badge', 'curato'), 'included' => false],
-];
 ?>
 
 <div class="c-submit-page" data-submit-page>
@@ -250,63 +219,49 @@ $free_features = [
                         </div>
                     <?php endif; ?>
 
-                    <!-- Row 8: Choose a plan -->
-                    <?php if ($show_plans) : ?>
-                        <div class="c-submit-form__field">
-                            <span class="c-submit-form__label"><?php esc_html_e('Choose a plan', 'curato'); ?></span>
-                            <div class="c-plan-grid" data-plan-grid>
-                                <label class="c-plan-card c-plan-card--premium" data-plan-card="premium">
-                                    <input type="radio" name="plan" value="premium" class="c-plan-card__radio">
-                                    <div class="c-plan-card__head">
-                                        <div>
-                                            <span class="c-plan-card__name"><?php esc_html_e('Premium', 'curato'); ?></span>
-                                            <span class="c-plan-card__desc"><?php esc_html_e('Reach more people around the world.', 'curato'); ?></span>
-                                        </div>
-                                        <span class="c-plan-card__dot" aria-hidden="true"></span>
-                                    </div>
-                                    <div class="c-plan-card__price">
-                                        <?php if ($premium_currency !== '') : ?>
-                                            <span class="c-plan-card__currency"><?php echo esc_html($premium_currency); ?></span>
-                                        <?php endif; ?>
-                                        <span class="c-plan-card__amount"><?php echo esc_html($premium_amount); ?></span>
-                                        <span class="c-plan-card__period"><?php echo esc_html($premium_period); ?></span>
-                                    </div>
-                                    <ul class="c-plan-card__features">
-                                        <?php foreach ($premium_features as $feat) : ?>
-                                            <li class="is-included">
-                                                <span class="c-plan-card__icon" aria-hidden="true">&#10003;</span>
-                                                <?php echo esc_html($feat); ?>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </label>
+                    <!-- Row 8: Product Preview Image (Auto-fetch OG or Upload) -->
+                    <div class="c-submit-form__field" data-media-picker>
+                        <div class="c-submit-form__label-row">
+                            <span class="c-submit-form__label"><?php esc_html_e('Product Preview Image', 'curato'); ?></span>
+                            <span class="c-submit-form__hint"><?php esc_html_e('Optional — auto-fetched if left on OG mode', 'curato'); ?></span>
+                        </div>
 
-                                <label class="c-plan-card c-plan-card--free" data-plan-card="free">
-                                    <input type="radio" name="plan" value="free" class="c-plan-card__radio">
-                                    <div class="c-plan-card__head">
-                                        <div>
-                                            <span class="c-plan-card__name"><?php esc_html_e('Free', 'curato'); ?></span>
-                                            <span class="c-plan-card__desc"><?php esc_html_e('Get your product listed at no cost.', 'curato'); ?></span>
-                                        </div>
-                                        <span class="c-plan-card__dot" aria-hidden="true"></span>
-                                    </div>
-                                    <div class="c-plan-card__price">
-                                        <span class="c-plan-card__currency">$</span>
-                                        <span class="c-plan-card__amount">0</span>
-                                        <span class="c-plan-card__period"><?php esc_html_e('Forever', 'curato'); ?></span>
-                                    </div>
-                                    <ul class="c-plan-card__features">
-                                        <?php foreach ($free_features as $feat) : ?>
-                                            <li class="<?php echo $feat['included'] ? 'is-included' : 'is-excluded'; ?>">
-                                                <span class="c-plan-card__icon" aria-hidden="true"><?php echo $feat['included'] ? '&#10003;' : '&times;'; ?></span>
-                                                <?php echo esc_html($feat['label']); ?>
-                                            </li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </label>
+                        <div class="c-media-picker__tabs" role="tablist">
+                            <button type="button" class="c-media-picker__tab is-active" data-media-tab="og">
+                                <?php esc_html_e('Auto-fetch OG Image', 'curato'); ?>
+                            </button>
+                            <button type="button" class="c-media-picker__tab" data-media-tab="upload">
+                                <?php esc_html_e('Upload Image', 'curato'); ?>
+                            </button>
+                        </div>
+
+                        <div class="c-media-picker__panel" data-media-panel="og">
+                            <div class="c-media-picker__og-row">
+                                <p class="c-media-picker__desc">
+                                    <?php esc_html_e('We will automatically grab the Open Graph preview image from your Website URL on submit.', 'curato'); ?>
+                                </p>
+                                <button type="button" class="c-ds-btn c-ds-btn--outline c-ds-btn--always" data-og-fetch>
+                                    <?php esc_html_e('Fetch OG Preview', 'curato'); ?>
+                                </button>
+                            </div>
+                            <div class="c-media-picker__status" data-og-status hidden></div>
+                            <div class="c-media-picker__preview" data-og-preview hidden>
+                                <img src="" alt="<?php esc_attr_e('Open Graph preview', 'curato'); ?>" data-og-img />
                             </div>
                         </div>
-                    <?php endif; ?>
+
+                        <div class="c-media-picker__panel" data-media-panel="upload" hidden>
+                            <label class="c-media-picker__drop" for="submit-thumbnail">
+                                <input type="file" id="submit-thumbnail" name="thumbnail" accept="image/png,image/jpeg,image/webp,image/gif" class="c-media-picker__file" data-file-input />
+                                <span class="c-media-picker__drop-title"><?php esc_html_e('Choose an image file', 'curato'); ?></span>
+                                <span class="c-media-picker__drop-sub"><?php esc_html_e('PNG, JPG, WebP or GIF up to 5 MB (16:10 or 1200×630 recommended)', 'curato'); ?></span>
+                            </label>
+                            <div class="c-media-picker__preview" data-file-preview hidden>
+                                <img src="" alt="<?php esc_attr_e('Uploaded preview', 'curato'); ?>" data-file-img />
+                                <button type="button" class="c-media-picker__clear" data-file-clear><?php esc_html_e('Remove', 'curato'); ?></button>
+                            </div>
+                        </div>
+                    </div>
 
                     <?php if (!empty(Curato\Helpers::get_theme_option('submission_consent'))) : ?>
                         <label class="c-form__field c-form__field--wide c-form__checkbox" data-consent>
@@ -322,15 +277,8 @@ $free_features = [
                     <?php endif; ?>
 
                     <div class="c-submit-form__submit">
-                        <button type="submit"
-                            class="c-submit-form__btn c-button <?php echo $show_plans ? 'is-awaiting-plan' : 'c-button--primary'; ?>"
-                            data-submit-btn
-                            data-label-default="<?php esc_attr_e('Submit Tool', 'curato'); ?>"
-                            data-label-select="<?php esc_attr_e('Select a plan', 'curato'); ?>"
-                            data-label-free="<?php esc_attr_e('Submit Free Listing', 'curato'); ?>"
-                            data-label-premium="<?php echo esc_attr(sprintf(__('Submit & Continue (%s)', 'curato'), $premium_price)); ?>"
-                            <?php echo $show_plans ? 'disabled' : ''; ?>>
-                            <?php echo $show_plans ? esc_html__('Select a plan', 'curato') : esc_html__('Submit Tool', 'curato'); ?>
+                        <button type="submit" class="c-submit-form__btn c-ds-btn c-ds-btn--primary c-ds-btn--always" data-submit-btn>
+                            <?php esc_html_e('Submit Tool', 'curato'); ?>
                         </button>
                     </div>
                 </div>
@@ -363,22 +311,20 @@ $free_features = [
         <div class="c-submit-steps">
             <h2 class="c-submit-steps__heading"><?php esc_html_e('What happens next', 'curato'); ?></h2>
             <ol class="c-submit-steps__list">
-                <?php if ($show_plans) : ?>
-                    <li class="c-submit-steps__item">
-                        <span class="c-submit-steps__dot" aria-hidden="true"></span>
-                        <strong><?php esc_html_e('Pick a plan', 'curato'); ?></strong>
-                        <span><?php esc_html_e('Stay free or choose premium for more benefits.', 'curato'); ?></span>
-                    </li>
-                <?php endif; ?>
+                <li class="c-submit-steps__item">
+                    <span class="c-submit-steps__dot" aria-hidden="true"></span>
+                    <strong><?php esc_html_e('Submit your tool', 'curato'); ?></strong>
+                    <span><?php esc_html_e('Add your URL and details — we auto-fetch your preview image.', 'curato'); ?></span>
+                </li>
                 <li class="c-submit-steps__item">
                     <span class="c-submit-steps__dot" aria-hidden="true"></span>
                     <strong><?php esc_html_e('We review it', 'curato'); ?></strong>
-                    <span><?php esc_html_e('We manually verify each tool before it goes live.', 'curato'); ?></span>
+                    <span><?php esc_html_e('We verify each submission to keep the directory spam-free.', 'curato'); ?></span>
                 </li>
                 <li class="c-submit-steps__item">
                     <span class="c-submit-steps__dot" aria-hidden="true"></span>
                     <strong><?php esc_html_e('It goes live', 'curato'); ?></strong>
-                    <span><?php esc_html_e('An SEO-friendly page is created for your tool.', 'curato'); ?></span>
+                    <span><?php esc_html_e('An SEO-friendly launch page is created for your product.', 'curato'); ?></span>
                 </li>
             </ol>
         </div>

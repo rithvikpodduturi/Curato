@@ -5,7 +5,7 @@ const SubmitForm = {
       this.initCharCounters(form);
       this.initRichEditor(form);
       this.initCategoryPicker(form);
-      this.initPlanPicker(form);
+      this.initMediaPicker(form);
     });
   },
 
@@ -180,42 +180,124 @@ const SubmitForm = {
     renderChips();
   },
 
-  initPlanPicker(form) {
-    const grid = form.querySelector('[data-plan-grid]');
-    const submitBtn = form.querySelector('[data-submit-btn]');
-    if (!grid || !submitBtn) return;
+  initMediaPicker(form) {
+    const root = form.querySelector('[data-media-picker]');
+    if (!root) return;
 
-    const cards = Array.from(grid.querySelectorAll('[data-plan-card]'));
-    const radios = Array.from(grid.querySelectorAll('input[name="plan"]'));
+    const tabs = Array.from(root.querySelectorAll('[data-media-tab]'));
+    const panels = Array.from(root.querySelectorAll('[data-media-panel]'));
+    const ogBtn = root.querySelector('[data-og-fetch]');
+    const ogStatus = root.querySelector('[data-og-status]');
+    const ogPreview = root.querySelector('[data-og-preview]');
+    const ogImg = root.querySelector('[data-og-img]');
+    const fileInput = root.querySelector('[data-file-input]');
+    const filePreview = root.querySelector('[data-file-preview]');
+    const fileImg = root.querySelector('[data-file-img]');
+    const fileClear = root.querySelector('[data-file-clear]');
+    const websiteInput = form.querySelector('input[name="website"]');
+    const nonceInput = form.querySelector('input[name="nonce"]');
 
-    const sync = () => {
-      const active = radios.find((r) => r.checked);
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.mediaTab;
+        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        panels.forEach((p) => {
+          p.hidden = p.dataset.mediaPanel !== target;
+        });
 
-      cards.forEach((card) => {
-        const input = card.querySelector('input[type="radio"]');
-        card.classList.toggle('is-selected', Boolean(input && input.checked));
+        // Clear uploaded file if switching back to auto-fetch OG mode
+        if (target === 'og' && fileInput && fileInput.value) {
+          fileInput.value = '';
+          if (filePreview) filePreview.hidden = true;
+          if (fileImg) fileImg.src = '';
+        }
       });
+    });
 
-      if (!active) {
-        submitBtn.disabled = true;
-        submitBtn.classList.add('is-awaiting-plan');
-        submitBtn.classList.remove('c-button--primary');
-        submitBtn.textContent = submitBtn.dataset.labelSelect || 'Select a plan';
-      } else if (active.value === 'premium') {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('is-awaiting-plan');
-        submitBtn.classList.add('c-button--primary');
-        submitBtn.textContent = submitBtn.dataset.labelPremium || 'Submit & Continue';
-      } else {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('is-awaiting-plan');
-        submitBtn.classList.add('c-button--primary');
-        submitBtn.textContent = submitBtn.dataset.labelFree || 'Submit Free Listing';
-      }
-    };
+    if (ogBtn) {
+      ogBtn.addEventListener('click', async () => {
+        const url = websiteInput ? websiteInput.value.trim() : '';
+        if (!url) {
+          if (ogStatus) {
+            ogStatus.textContent = 'Enter your Website URL above first.';
+            ogStatus.hidden = false;
+            ogStatus.dataset.state = 'error';
+          }
+          if (websiteInput) websiteInput.focus();
+          return;
+        }
 
-    radios.forEach((radio) => radio.addEventListener('change', sync));
-    sync();
+        const origLabel = ogBtn.textContent;
+        ogBtn.disabled = true;
+        ogBtn.textContent = 'Fetching…';
+        if (ogStatus) ogStatus.hidden = true;
+        if (ogPreview) ogPreview.hidden = true;
+
+        try {
+          const body = new FormData();
+          body.append('action', 'curato_fetch_og_preview');
+          body.append('url', url);
+          if (nonceInput) body.append('nonce', nonceInput.value);
+
+          const res = await fetch(document.body.dataset.ajaxSource, {
+            method: 'POST',
+            body,
+            credentials: 'same-origin',
+          });
+          const json = await res.json();
+
+          if (json && json.success && json.data && json.data.image_url) {
+            if (ogImg) ogImg.src = json.data.image_url;
+            if (ogPreview) ogPreview.hidden = false;
+            if (ogStatus) {
+              ogStatus.textContent = 'Preview image found! It will be attached automatically when you submit.';
+              ogStatus.dataset.state = 'success';
+              ogStatus.hidden = false;
+            }
+          } else {
+            const msg = (json && json.data) || 'No OG image found. Try uploading an image instead.';
+            if (ogStatus) {
+              ogStatus.textContent = msg;
+              ogStatus.dataset.state = 'error';
+              ogStatus.hidden = false;
+            }
+          }
+        } catch (_err) {
+          if (ogStatus) {
+            ogStatus.textContent = 'Could not fetch preview right now. It will still be checked on submit.';
+            ogStatus.dataset.state = 'error';
+            ogStatus.hidden = false;
+          }
+        } finally {
+          ogBtn.disabled = false;
+          ogBtn.textContent = origLabel;
+        }
+      });
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          if (filePreview) filePreview.hidden = true;
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (fileImg) fileImg.src = ev.target.result;
+          if (filePreview) filePreview.hidden = false;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (fileClear && fileInput) {
+      fileClear.addEventListener('click', () => {
+        fileInput.value = '';
+        if (filePreview) filePreview.hidden = true;
+        if (fileImg) fileImg.src = '';
+      });
+    }
   },
 };
 
