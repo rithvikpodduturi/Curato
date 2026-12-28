@@ -61,7 +61,7 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
 
                     <?php if (!is_search() && $maker) : ?>
                         <div class="c-resource__maker">
-                            <span class="c-resource__maker-label"><?php esc_html_e('Built by', 'curato'); ?></span>
+                            <span class="c-resource__maker-label"><?php echo !empty($maker['is_author']) ? esc_html__('Posted by', 'curato') : esc_html__('Built by', 'curato'); ?></span>
                             <?php if (!empty($maker['url'])) : ?>
                                 <a href="<?php echo esc_url($maker['url']); ?>" class="c-resource__maker-name" <?php echo $maker['user_id'] ? '' : 'target="_blank" rel="nofollow"'; ?>>
                                     <?php echo esc_html($maker['name']); ?>

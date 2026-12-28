@@ -124,21 +124,39 @@ class Launches
         $url      = trim((string) get_post_meta($post_id, self::META_MAKER_URL, true));
         $verified = (bool) get_post_meta($post_id, self::META_MAKER_VERIFIED, true);
 
+        // Ignore legacy demo placeholder URLs so linked users route to their real profile
+        if ($url !== '' && preg_match('#^https?://(www\.)?example\.com(/|$)#i', $url)) {
+            $url = '';
+        }
+
         if ($user_id > 0 && $user = get_userdata($user_id)) {
             return [
-                'user_id'  => $user_id,
-                'name'     => $name !== '' ? $name : $user->display_name,
-                'url'      => $url !== '' ? $url : get_author_posts_url($user_id),
-                'verified' => $verified,
+                'user_id'   => $user_id,
+                'name'      => $name !== '' ? $name : $user->display_name,
+                'url'       => $url !== '' ? $url : get_author_posts_url($user_id),
+                'verified'  => $verified,
+                'is_author' => false,
             ];
         }
 
         if ($name !== '') {
             return [
-                'user_id'  => 0,
-                'name'     => $name,
-                'url'      => $url,
-                'verified' => $verified,
+                'user_id'   => 0,
+                'name'      => $name,
+                'url'       => $url,
+                'verified'  => $verified,
+                'is_author' => false,
+            ];
+        }
+
+        $post = get_post($post_id);
+        if ($post && !empty($post->post_author) && $author = get_userdata((int) $post->post_author)) {
+            return [
+                'user_id'   => (int) $author->ID,
+                'name'      => $author->display_name,
+                'url'       => get_author_posts_url((int) $author->ID),
+                'verified'  => $verified,
+                'is_author' => true,
             ];
         }
 
