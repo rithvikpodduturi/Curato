@@ -20,8 +20,11 @@ $categories = is_wp_error($categories) ? [] : $categories;
 $cat_total  = wp_count_terms(['taxonomy' => $collection_tax, 'hide_empty' => true]);
 $cat_total  = is_wp_error($cat_total) ? count($categories) : (int) $cat_total;
 
+$sponsored_ids = Curato\Extensions\Launches::get_sponsored_ids();
+
 $featured_query = Curato\Query::get_resources([
     'posts_per_page' => 3,
+    'post__not_in'   => $sponsored_ids,
     'meta_query'     => [
         [
             'key'     => '_' . THEME_SLUG . '_resource_is_featured',
@@ -33,7 +36,20 @@ $featured_query = Curato\Query::get_resources([
     'order'   => 'DESC',
 ]);
 
-$featured_ids = $featured_query->have_posts() ? wp_list_pluck($featured_query->posts, 'ID') : [];
+$featured_posts = $featured_query->have_posts() ? $featured_query->posts : [];
+if (!empty($sponsored_ids)) {
+    $sponsored_posts = get_posts([
+        'post_type'      => $resource_cpt,
+        'post_status'    => 'publish',
+        'post__in'       => $sponsored_ids,
+        'orderby'        => 'post__in',
+        'posts_per_page' => count($sponsored_ids),
+        'no_found_rows'  => true,
+    ]);
+    $featured_posts = array_merge($sponsored_posts, $featured_posts);
+}
+
+$featured_ids = wp_list_pluck($featured_posts, 'ID');
 
 $all_query = Curato\Query::get_resources([
     'posts_per_page' => 5,
@@ -54,16 +70,17 @@ $verified_svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentCo
 $now_ts = current_time('timestamp');
 ?>
 
-<?php if ($featured_query->have_posts() && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
+<?php if (!empty($featured_posts) && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
     <section class="c-ds-section c-ds-section--first">
         <div class="l-container">
             <div class="c-ds-grid">
-                <?php while ($featured_query->have_posts()) : $featured_query->the_post(); ?>
+                <?php foreach ($featured_posts as $post) : setup_postdata($post); ?>
                     <?php
-                    $pid       = get_the_ID();
-                    $tagline   = Curato\Extensions\Launches::get_tagline($pid, 110);
-                    $terms     = get_the_terms($pid, $collection_tax);
-                    $cat_names = (!empty($terms) && !is_wp_error($terms))
+                    $pid          = get_the_ID();
+                    $is_sponsored = in_array($pid, $sponsored_ids, true);
+                    $tagline      = Curato\Extensions\Launches::get_tagline($pid, 110);
+                    $terms        = get_the_terms($pid, $collection_tax);
+                    $cat_names    = (!empty($terms) && !is_wp_error($terms))
                         ? strtoupper(implode(' · ', array_map(function ($t) { return html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'); }, array_slice($terms, 0, 2))))
                         : __('FEATURED', 'curato');
                     $maker     = Curato\Extensions\Launches::get_maker($pid);
@@ -71,7 +88,7 @@ $now_ts = current_time('timestamp');
                     $initial   = strtoupper(mb_substr(get_the_title(), 0, 1));
                     $upvotes   = new Curato\Extensions\Upvotes($pid);
                     ?>
-                    <article class="c-ds-card c-ds-card--media">
+                    <article class="c-ds-card c-ds-card--media<?php echo $is_sponsored ? ' c-ds-card--sponsored' : ''; ?>">
                         <a href="<?php the_permalink(); ?>" class="c-ds-card__link">
                             <div class="c-ds-card__media">
                                 <?php if (has_post_thumbnail()) : ?>
@@ -88,7 +105,9 @@ $now_ts = current_time('timestamp');
                                         <?php endif; ?>
                                     </span>
                                     <h2 class="c-ds-card__title"><?php the_title(); ?></h2>
-                                    <?php if ($verified) : ?>
+                                    <?php if ($is_sponsored) : ?>
+                                        <span class="c-badge c-badge--sponsored"><?php esc_html_e('Sponsored', 'curato'); ?></span>
+                                    <?php elseif ($verified) : ?>
                                         <span class="c-ds-card__verified" title="<?php esc_attr_e('Verified', 'curato'); ?>"><?php echo $verified_svg; ?></span>
                                     <?php endif; ?>
                                 </div>
@@ -104,7 +123,7 @@ $now_ts = current_time('timestamp');
                             <?php endif; ?>
                         </div>
                     </article>
-                <?php endwhile; wp_reset_postdata(); ?>
+                <?php endforeach; wp_reset_postdata(); ?>
             </div>
         </div>
     </section>

@@ -7,9 +7,12 @@ $options = [
     'disable_desc'           => !Curato\Helpers::is_feature_enabled('desc', 'resource', false),
 ];
 
+$is_sponsored = !empty($is_sponsored) || Curato\Extensions\Launches::is_sponsored(get_the_ID());
+
 if ($options['display_as'] === 'launch') {
     Curato\Helpers::get_template_part('sections/tile-launch', [
         'display_status' => $display_status ?? false,
+        'is_sponsored'   => $is_sponsored,
     ]);
     return;
 }
@@ -27,6 +30,9 @@ $tile_classes = [
 ];
 
 $tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['display_as']]);
+if ($is_sponsored) {
+    $tile_class .= ' c-tile--sponsored';
+}
 ?>
 
 <div class="<?php echo esc_attr($tile_class); ?>">
@@ -37,6 +43,12 @@ $tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['displ
             <div class="c-tile__image <?php echo esc_attr($media_class); ?>">
                 <?php if (!$options['disable_thumbs'] && has_post_thumbnail()) : ?>
                     <?php the_post_thumbnail('640x480'); ?>
+                <?php endif; ?>
+
+                <?php if ($is_sponsored) : ?>
+                    <span class="c-badge c-badge--sponsored c-tile__sponsored-badge">
+                        <?php esc_html_e('Sponsored', 'curato'); ?>
+                    </span>
                 <?php endif; ?>
 
                 <?php if (!empty($display_status) && $options['display_as'] != 'tile') : ?>
@@ -51,6 +63,10 @@ $tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['displ
             <div class="c-tile__head">
                 <<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?> class="c-tile__title c-heading c-heading--h5">
                     <?php the_title(); ?>
+
+                    <?php if ($is_sponsored && ($options['disable_thumbs'] && $options['display_as'] !== 'tile')) : ?>
+                        <span class="c-badge c-badge--sponsored"><?php esc_html_e('Sponsored', 'curato'); ?></span>
+                    <?php endif; ?>
 
                     <?php if (!empty($display_status) && $options['display_as'] == 'tile') : ?>
                         (<?php echo esc_html(ucfirst(get_post_status())); ?>)

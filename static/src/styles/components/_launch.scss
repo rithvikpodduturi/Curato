@@ -443,3 +443,42 @@
     color: var(--curato--color--primary);
   }
 }
+
+/*
+** Sponsored Listings
+** ----------------------------------------------------------------------------- */
+
+.c-launch--sponsored {
+  border-color: color-mix(in srgb, var(--curato--color--primary) 26%, var(--curato--color--gray-lighter));
+  background: color-mix(in srgb, var(--curato--color--primary) 4%, var(--curato--color--section));
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--curato--color--primary) 45%, var(--curato--color--gray-lighter));
+  }
+}
+
+.c-launch__rank--sponsored {
+  color: var(--curato--color--primary);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.c-badge--sponsored {
+  background: color-mix(in srgb, var(--curato--color--primary) 10%, transparent);
+  color: var(--curato--color--primary);
+  border: 1px solid color-mix(in srgb, var(--curato--color--primary) 24%, transparent);
+}
+
+.c-tile--sponsored .c-tile__inner,
+.c-ds-card--sponsored {
+  border-color: color-mix(in srgb, var(--curato--color--primary) 28%, var(--curato--color--border));
+  background: color-mix(in srgb, var(--curato--color--primary) 3%, var(--curato--color--surface, var(--curato--color--background)));
+}
+
+.c-tile__sponsored-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}

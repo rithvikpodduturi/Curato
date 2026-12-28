@@ -27,6 +27,7 @@ class Launches
     const META_LAUNCHED_YEAR  = '_' . THEME_SLUG . '_resource_launched_year';
     const META_SUBMISSION_PLAN = '_' . THEME_SLUG . '_resource_submission_plan';
     const META_IS_FEATURED    = '_' . THEME_SLUG . '_resource_is_featured';
+    const META_IS_SPONSORED   = '_' . THEME_SLUG . '_resource_is_sponsored';
 
     /**
      * Nonce action/field names
@@ -291,6 +292,59 @@ class Launches
     }
 
     /**
+     * Get all active sponsored listing post IDs (from Directory setting + per-post Sponsored checkbox).
+     *
+     * @return int[]
+     */
+    public static function get_sponsored_ids()
+    {
+        $ids         = [];
+        $resource_pt = Helpers::get_resource_post_type();
+
+        $option_id = absint(get_option('curato_sponsored_listing_id', 0));
+        if ($option_id && get_post_type($option_id) === $resource_pt && get_post_status($option_id) === 'publish') {
+            $ids[] = $option_id;
+        }
+
+        $meta_ids = get_posts([
+            'post_type'      => $resource_pt,
+            'post_status'    => 'publish',
+            'posts_per_page' => 10,
+            'fields'         => 'ids',
+            'no_found_rows'  => true,
+            'meta_query'     => [
+                [
+                    'key'     => self::META_IS_SPONSORED,
+                    'value'   => ['1', 'on'],
+                    'compare' => 'IN',
+                ],
+            ],
+        ]);
+
+        if (is_array($meta_ids)) {
+            foreach ($meta_ids as $mid) {
+                $mid = absint($mid);
+                if ($mid && !in_array($mid, $ids, true)) {
+                    $ids[] = $mid;
+                }
+            }
+        }
+
+        return apply_filters('curato_sponsored_listing_ids', $ids);
+    }
+
+    /**
+     * Check whether a listing is currently marked as Sponsored.
+     *
+     * @param int $post_id
+     * @return bool
+     */
+    public static function is_sponsored($post_id)
+    {
+        return in_array(absint($post_id), self::get_sponsored_ids(), true);
+    }
+
+    /**
      * Register native Launch Details meta box (works with or without ACF)
      */
     public function register_meta_box()
@@ -415,6 +469,16 @@ class Launches
                     </label>
                 </td>
             </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e('Sponsored listing', 'curato'); ?></th>
+                <td>
+                    <?php $is_sponsored = in_array((string) get_post_meta($post->ID, self::META_IS_SPONSORED, true), ['1', 'on'], true); ?>
+                    <label for="curato_is_sponsored">
+                        <input type="checkbox" id="curato_is_sponsored" name="curato_is_sponsored" value="1" <?php checked(true, $is_sponsored); ?> />
+                        <?php esc_html_e('Pin this listing at the very top of all listings with a Sponsored badge', 'curato'); ?>
+                    </label>
+                </td>
+            </tr>
         </table>
 <?php
     }
@@ -485,5 +549,6 @@ class Launches
 
         update_post_meta($post_id, self::META_MAKER_VERIFIED, !empty($_POST['curato_maker_verified']) ? '1' : '');
         update_post_meta($post_id, self::META_IS_FEATURED, !empty($_POST['curato_is_featured']) ? '1' : '0');
+        update_post_meta($post_id, self::META_IS_SPONSORED, !empty($_POST['curato_is_sponsored']) ? '1' : '0');
     }
 }

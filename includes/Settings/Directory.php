@@ -99,6 +99,12 @@ class Directory extends Settings
             add_action("update_option_{$name}", [$this, 'schedule_rewrite_flush']);
             add_action("add_option_{$name}", [$this, 'schedule_rewrite_flush']);
         }
+
+        register_setting($this->option_group, 'curato_sponsored_listing_id', [
+            'type'              => 'integer',
+            'sanitize_callback' => 'absint',
+            'default'           => 0,
+        ]);
     }
 
     /**
@@ -472,6 +478,43 @@ class Directory extends Settings
                                     <input type="checkbox" id="curato_external_directory_types" name="curato_external_directory_types" value="1" <?php checked(true, $external_mode); ?> />
                                     <?php esc_html_e('Do not register post type/taxonomies in Curato (another plugin already registers them)', 'curato'); ?>
                                 </label>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <?php
+                $sponsored_id  = absint(get_option('curato_sponsored_listing_id', 0));
+                $all_listings  = get_posts([
+                    'post_type'      => $post_type,
+                    'post_status'    => 'publish',
+                    'posts_per_page' => 200,
+                    'orderby'        => 'title',
+                    'order'          => 'ASC',
+                    'no_found_rows'  => true,
+                ]);
+                ?>
+                <div class="curato__card" style="margin-top:20px;">
+                    <h3><?php esc_html_e('Sponsored Listing', 'curato'); ?></h3>
+                    <p class="description" style="margin-bottom:12px;">
+                        <?php esc_html_e('Select a listing to pin at the very top of all directory listings and leaderboards with a subtle Sponsored badge. You can also toggle "Sponsored listing" on individual items in their Launch Details box.', 'curato'); ?>
+                    </p>
+                    <table class="form-table" role="presentation" style="margin-top:0;">
+                        <tr>
+                            <th scope="row">
+                                <label for="curato_sponsored_listing_id"><?php esc_html_e('Pinned Sponsored Tool', 'curato'); ?></label>
+                            </th>
+                            <td>
+                                <select id="curato_sponsored_listing_id" name="curato_sponsored_listing_id" class="regular-text">
+                                    <option value="0"><?php esc_html_e('— None —', 'curato'); ?></option>
+                                    <?php if (!empty($all_listings)) : ?>
+                                        <?php foreach ($all_listings as $listing) : ?>
+                                            <option value="<?php echo (int) $listing->ID; ?>" <?php selected($sponsored_id, (int) $listing->ID); ?>>
+                                                <?php echo esc_html($listing->post_title); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    <?php endif; ?>
+                                </select>
                             </td>
                         </tr>
                     </table>

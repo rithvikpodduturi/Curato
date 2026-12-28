@@ -6,18 +6,28 @@ $collection_tax = Curato\Helpers::get_collection_taxonomy();
 $resource_cpt   = Curato\Helpers::get_resource_post_type();
 $archive_url    = get_post_type_archive_link($resource_cpt) ?: home_url('/');
 
-$spotlight_query = Curato\Query::get_resources([
-    'posts_per_page' => 1,
-    'meta_query'     => [
-        [
-            'key'     => '_' . THEME_SLUG . '_resource_is_featured',
-            'value'   => ['1', 'on'],
-            'compare' => 'IN',
+$sponsored_ids = Curato\Extensions\Launches::get_sponsored_ids();
+
+if (!empty($sponsored_ids)) {
+    $spotlight_query = Curato\Query::get_resources([
+        'posts_per_page' => 1,
+        'post__in'       => $sponsored_ids,
+        'orderby'        => 'post__in',
+    ]);
+} else {
+    $spotlight_query = Curato\Query::get_resources([
+        'posts_per_page' => 1,
+        'meta_query'     => [
+            [
+                'key'     => '_' . THEME_SLUG . '_resource_is_featured',
+                'value'   => ['1', 'on'],
+                'compare' => 'IN',
+            ],
         ],
-    ],
-    'orderby' => 'date',
-    'order'   => 'DESC',
-]);
+        'orderby' => 'date',
+        'order'   => 'DESC',
+    ]);
+}
 
 if (!$spotlight_query->have_posts()) {
     $spotlight_query = Curato\Extensions\Launches::get_leaderboard('all', 1);
@@ -74,7 +84,11 @@ $verified_svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentCo
                     <div class="c-ed-frame__body">
                         <div class="c-lr-kicker">
                             <span class="c-lr-dot" aria-hidden="true"></span>
-                            <?php esc_html_e('Editor’s Spotlight', 'curato'); ?>
+                            <?php if (in_array($sid, $sponsored_ids, true)) : ?>
+                                <span class="c-badge c-badge--sponsored"><?php esc_html_e('Sponsored', 'curato'); ?></span>
+                            <?php else : ?>
+                                <?php esc_html_e('Editor’s Spotlight', 'curato'); ?>
+                            <?php endif; ?>
                             <?php if ($pricing_label !== '') : ?>
                                 <span class="c-badge c-badge--pricing c-badge--<?php echo esc_attr($pricing); ?>">
                                     <?php echo esc_html($pricing_label); ?>

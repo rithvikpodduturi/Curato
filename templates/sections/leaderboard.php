@@ -52,11 +52,32 @@ $is_embedded = !empty($embedded);
                 </div>
             </div>
 
+            <?php $sponsored_ids = Curato\Extensions\Launches::get_sponsored_ids(); ?>
             <?php foreach ($available_periods as $key) : ?>
                 <div class="c-tabs__item<?php echo ($key === $active_period) ? ' is-active' : ''; ?>" data-tabs-panel role="tabpanel" id="<?php echo esc_attr($instance_id . '-' . $key); ?>">
                     <div class="c-launch__list">
+                        <?php if (!empty($sponsored_ids)) : ?>
+                            <?php
+                            $sponsored_query = new WP_Query([
+                                'post_type'      => Curato\Helpers::get_resource_post_type(),
+                                'post_status'    => 'publish',
+                                'post__in'       => $sponsored_ids,
+                                'orderby'        => 'post__in',
+                                'posts_per_page' => count($sponsored_ids),
+                                'no_found_rows'  => true,
+                            ]);
+                            ?>
+                            <?php while ($sponsored_query->have_posts()) : $sponsored_query->the_post(); ?>
+                                <?php Curato\Helpers::get_template_part('sections/tile-launch', ['is_sponsored' => true]); ?>
+                            <?php endwhile; ?>
+                            <?php wp_reset_postdata(); ?>
+                        <?php endif; ?>
+
                         <?php $rank = 1; ?>
                         <?php while ($results[$key]->have_posts()) : $results[$key]->the_post(); ?>
+                            <?php if (!empty($sponsored_ids) && in_array(get_the_ID(), $sponsored_ids, true)) {
+                                continue;
+                            } ?>
                             <?php Curato\Helpers::get_template_part('sections/tile-launch', ['rank' => $rank]); ?>
                             <?php $rank++; ?>
                         <?php endwhile; ?>

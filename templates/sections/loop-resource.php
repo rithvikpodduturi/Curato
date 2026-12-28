@@ -43,11 +43,36 @@
                 <?php endif; ?>
             </div>
 
-            <?php if ($query->have_posts()) : ?>
+            <?php
+            $sponsored_ids  = (!is_singular($resource_post_type) && !is_author() && max(1, (int) get_query_var('paged')) <= 1)
+                ? Curato\Extensions\Launches::get_sponsored_ids()
+                : [];
+            ?>
+
+            <?php if ($query->have_posts() || !empty($sponsored_ids)) : ?>
                 <div class="l-component">
                     <div class="c-tile__list" data-action-element="load_posts">
-                        <?php while ($query->have_posts()) : $query->the_post(); ?>
+                        <?php if (!empty($sponsored_ids)) : ?>
+                            <?php
+                            $sponsored_query = new WP_Query([
+                                'post_type'      => $resource_post_type,
+                                'post_status'    => 'publish',
+                                'post__in'       => $sponsored_ids,
+                                'orderby'        => 'post__in',
+                                'posts_per_page' => count($sponsored_ids),
+                                'no_found_rows'  => true,
+                            ]);
+                            ?>
+                            <?php while ($sponsored_query->have_posts()) : $sponsored_query->the_post(); ?>
+                                <?php Curato\Helpers::get_template_part('sections/tile-resource', ['is_sponsored' => true]); ?>
+                            <?php endwhile; ?>
+                            <?php wp_reset_postdata(); ?>
+                        <?php endif; ?>
 
+                        <?php while ($query->have_posts()) : $query->the_post(); ?>
+                            <?php if (!empty($sponsored_ids) && in_array(get_the_ID(), $sponsored_ids, true)) {
+                                continue;
+                            } ?>
                             <?php Curato\Helpers::get_template_part('sections/tile-resource'); ?>
 
                         <?php endwhile; ?>

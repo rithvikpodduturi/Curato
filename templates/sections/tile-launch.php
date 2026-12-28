@@ -20,11 +20,14 @@ $comment_count       = (int) get_comments_number($post_id);
 $rating              = Curato\Helpers::is_addon_enabled('ratings') ? Curato\Addons\Ratings\Helpers::get_post_rating($post_id) : null;
 $upvotes             = new Curato\Extensions\Upvotes($post_id);
 $is_published        = get_post_status($post_id) === 'publish';
+$is_sponsored        = !empty($is_sponsored) || (empty($rank) && Curato\Extensions\Launches::is_sponsored($post_id));
 ?>
 
-<article class="c-launch<?php echo !empty($rank) ? ' c-launch--rank-' . (int) $rank : ''; ?>">
+<article class="c-launch<?php echo !empty($rank) ? ' c-launch--rank-' . (int) $rank : ''; ?><?php echo $is_sponsored ? ' c-launch--sponsored' : ''; ?>">
     <a href="<?php echo esc_url($is_published ? get_permalink($post_id) : '#'); ?>" class="c-launch__main">
-        <?php if (!empty($rank)) : ?>
+        <?php if ($is_sponsored && empty($rank)) : ?>
+            <span class="c-launch__rank c-launch__rank--sponsored" title="<?php esc_attr_e('Sponsored', 'curato'); ?>" aria-label="<?php esc_attr_e('Sponsored', 'curato'); ?>">★</span>
+        <?php elseif (!empty($rank)) : ?>
             <span class="c-launch__rank" aria-label="<?php printf(esc_attr__('Rank %d', 'curato'), (int) $rank); ?>"><?php echo (int) $rank; ?></span>
         <?php endif; ?>
 
@@ -43,6 +46,12 @@ $is_published        = get_post_status($post_id) === 'publish';
                 <<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?> class="c-launch__title c-heading c-heading--h5">
                     <?php the_title(); ?>
                 </<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?>>
+
+                <?php if ($is_sponsored) : ?>
+                    <span class="c-badge c-badge--sponsored">
+                        <?php esc_html_e('Sponsored', 'curato'); ?>
+                    </span>
+                <?php endif; ?>
 
                 <?php if ($pricing_label !== '') : ?>
                     <span class="c-badge c-badge--pricing c-badge--<?php echo esc_attr($pricing); ?>">
