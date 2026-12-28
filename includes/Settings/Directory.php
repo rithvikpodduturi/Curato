@@ -92,6 +92,21 @@ class Directory extends Settings
                 'sanitize_callback' => 'rest_sanitize_boolean',
                 'default'           => false,
             ],
+            'curato_resource_cpt_base' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_title',
+                'default'           => '',
+            ],
+            'curato_collection_cpt_base' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_title',
+                'default'           => '',
+            ],
+            'curato_tag_cpt_base' => [
+                'type'              => 'string',
+                'sanitize_callback' => 'sanitize_title',
+                'default'           => '',
+            ],
         ];
 
         foreach ($options as $name => $args) {
@@ -200,6 +215,19 @@ class Directory extends Settings
             update_option('curato_tag_taxonomy', $tag);
             update_option('curato_website_meta_key', $meta_key);
             update_option('curato_external_directory_types', $external);
+        }
+
+        if (isset($_POST['curato_resource_cpt_base'])) {
+            update_option('curato_resource_cpt_base', sanitize_title(wp_unslash($_POST['curato_resource_cpt_base'])));
+        }
+        if (isset($_POST['curato_collection_cpt_base'])) {
+            update_option('curato_collection_cpt_base', sanitize_title(wp_unslash($_POST['curato_collection_cpt_base'])));
+        }
+        if (isset($_POST['curato_tag_cpt_base'])) {
+            update_option('curato_tag_cpt_base', sanitize_title(wp_unslash($_POST['curato_tag_cpt_base'])));
+        }
+        if (isset($_POST['curato_sponsored_listing_id'])) {
+            update_option('curato_sponsored_listing_id', absint($_POST['curato_sponsored_listing_id']));
         }
 
         // Flush rewrite rules immediately so URLs work right away without visiting Permalinks
@@ -478,6 +506,52 @@ class Directory extends Settings
                                     <input type="checkbox" id="curato_external_directory_types" name="curato_external_directory_types" value="1" <?php checked(true, $external_mode); ?> />
                                     <?php esc_html_e('Do not register post type/taxonomies in Curato (another plugin already registers them)', 'curato'); ?>
                                 </label>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <?php
+                $resource_base   = (string) get_option('curato_resource_cpt_base', '');
+                $collection_base = (string) get_option('curato_collection_cpt_base', '');
+                $tag_base        = (string) get_option('curato_tag_cpt_base', '');
+                $sample_res_slug = $resource_base !== '' ? $resource_base : ($post_type !== 'resource' ? $post_type : 'resource');
+                $sample_col_slug = $collection_base !== '' ? $collection_base : ($collection !== 'resource-collection' ? $collection : 'collection');
+                ?>
+                <div class="curato__card" style="margin-top:20px;">
+                    <h3><?php esc_html_e('URL Slugs (Permalinks)', 'curato'); ?></h3>
+                    <p class="description" style="margin-bottom:12px;">
+                        <?php esc_html_e('Customize the URL prefix for your listings, categories, and tags without losing any existing posts. Leave blank to use the default slug.', 'curato'); ?>
+                    </p>
+                    <table class="form-table" role="presentation" style="margin-top:0;">
+                        <tr>
+                            <th scope="row">
+                                <label for="curato_resource_cpt_base"><?php esc_html_e('Listing URL Slug', 'curato'); ?></label>
+                            </th>
+                            <td>
+                                <input type="text" id="curato_resource_cpt_base" name="curato_resource_cpt_base" value="<?php echo esc_attr($resource_base); ?>" class="regular-text code" placeholder="tool" />
+                                <p class="description">
+                                    <?php printf(esc_html__('Example: %s (use "tool" or "tools" instead of "resource").', 'curato'), '<code>' . esc_html(home_url('/' . $sample_res_slug . '/craft/')) . '</code>'); ?>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <label for="curato_collection_cpt_base"><?php esc_html_e('Category URL Slug', 'curato'); ?></label>
+                            </th>
+                            <td>
+                                <input type="text" id="curato_collection_cpt_base" name="curato_collection_cpt_base" value="<?php echo esc_attr($collection_base); ?>" class="regular-text code" placeholder="collection" />
+                                <p class="description">
+                                    <?php printf(esc_html__('Example: %s', 'curato'), '<code>' . esc_html(home_url('/' . $sample_col_slug . '/productivity/')) . '</code>'); ?>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <label for="curato_tag_cpt_base"><?php esc_html_e('Tag URL Slug', 'curato'); ?></label>
+                            </th>
+                            <td>
+                                <input type="text" id="curato_tag_cpt_base" name="curato_tag_cpt_base" value="<?php echo esc_attr($tag_base); ?>" class="regular-text code" placeholder="resource-tag" />
                             </td>
                         </tr>
                     </table>
