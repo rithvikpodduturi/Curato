@@ -84,6 +84,17 @@ class Customizer
                 'slug'          => 'visuals_section',
                 'fields'        => [
                     [
+                        'name'        => 'color_scheme',
+                        'type'        => 'select',
+                        'label'       => esc_html__('Default Color Scheme', 'curato'),
+                        'default'     => 'dark',
+                        'choices'     => [
+                            'dark'  => esc_html__('Obsidian Dark (Default)', 'curato'),
+                            'light' => esc_html__('Minimal Light', 'curato'),
+                        ],
+                        'description' => esc_html__('Visitors can also switch between dark and light mode using the header toggle.', 'curato'),
+                    ],
+                    [
                         'name'        => 'primary_color',
                         'type'        => 'color',
                         'label'       => esc_html__('Primary Color', 'curato'),

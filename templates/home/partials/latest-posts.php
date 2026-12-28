@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared modern blog cards row for all 3 homepage layouts
+ * Shared monochrome blog cards row for all 3 homepage layouts
  */
 $posts_query = Curato\Query::get_posts([
     'posts_per_page' => apply_filters('curato_latest_posts_count', 3),
@@ -16,16 +16,13 @@ if (!$blog_page) {
     $blog_page = !empty($pages[0]->ID) ? get_permalink($pages[0]->ID) : '';
 }
 ?>
-<section class="c-home-section c-home-section--tight">
+<section class="c-ds-section c-ds-section--tight">
     <div class="l-container">
-        <div class="c-home-section__head">
-            <div>
-                <h2 class="c-home-section__title"><?php esc_html_e('Latest Guides & Insights', 'curato'); ?></h2>
-                <p class="c-home-section__desc"><?php esc_html_e('Stories, launch playbooks, and tips from the community.', 'curato'); ?></p>
-            </div>
+        <div class="c-ds-head">
+            <h2 class="c-ds-head__title"><?php esc_html_e('Latest guides', 'curato'); ?></h2>
             <?php if ($blog_page) : ?>
-                <a href="<?php echo esc_url($blog_page); ?>" class="c-home-btn c-home-btn--outline">
-                    <?php esc_html_e('Read All Posts →', 'curato'); ?>
+                <a href="<?php echo esc_url($blog_page); ?>" class="c-ds-head__link">
+                    <?php esc_html_e('Read all posts', 'curato'); ?> →
                 </a>
             <?php endif; ?>
         </div>

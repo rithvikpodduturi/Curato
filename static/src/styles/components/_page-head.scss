@@ -1,12 +1,14 @@
 /*
-** Component - Page head
+** Component - Page head (Obsidian / Light minimalist top bar with Ctrl+K search)
+** Note: theme root font-size is 62.5% (1rem = 10px)
 ** ----------------------------------------------------------------------------- */
 
 .c-page-head {
-  @extend %bordered-box;
-
   z-index: var(--curato--layer--head);
-  background-color: var(--curato--color--section);
+  background-color: var(--curato--color--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--curato--color--border);
 
   &.is-sticky {
     position: sticky;
@@ -25,34 +27,58 @@
 .c-page-head__inner {
   position: relative;
   z-index: var(--curato--layer--head);
-  padding-top: spacer-clamped(1.5);
-  padding-bottom: spacer-clamped(1.5);
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: spacer-clamped(2);
-  min-height: var(--curato--logo-height);
+  gap: 2.8rem;
+  min-height: 6.4rem;
+  padding: 1rem 0;
 }
 
 .c-page-head__logo {
   flex-shrink: 0;
-  color: var(--curato--color--primary);
-  font-weight: bold;
+  margin: 0;
+  font-family: var(--curato--typography--heading-font-family);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--curato--color--black);
+}
+
+.c-page-head__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--curato--color--black);
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: auto;
+    height: var(--curato--logo-height);
+  }
+}
+
+.c-page-head__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--curato--color--black);
+}
+
+.c-page-head__menu {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--curato--color--gray-dark);
 
   a {
-    display: block;
+    color: var(--curato--color--gray-dark);
+    transition: color 0.15s ease;
 
     &:hover {
       color: var(--curato--color--black);
+      opacity: 1 !important;
     }
-  }
-
-  img {
-    display: inline-block;
-    width: auto;
-    height: var(--curato--logo-height);
-    vertical-align: middle;
   }
 }
 
@@ -60,8 +86,143 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: spacer-fixed(0.75);
+  gap: 1rem;
   margin-left: auto;
+}
+
+.c-head-search {
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+  height: 3.6rem;
+  width: 22rem;
+  padding: 0 0.8rem 0 1.2rem;
+  background: var(--curato--color--section);
+  border: 1px solid var(--curato--color--border);
+  border-radius: 0.8rem;
+  transition: border-color 0.15s ease, width 0.2s ease;
+
+  @include bp(lg) {
+    display: inline-flex;
+  }
+
+  &:focus-within {
+    border-color: var(--curato--color--border-hover);
+    width: 26rem;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: var(--curato--color--gray);
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--curato--color--black);
+    font-size: 1.35rem;
+    outline: none;
+
+    &::placeholder {
+      color: var(--curato--color--gray);
+    }
+  }
+
+  &__kbd {
+    flex-shrink: 0;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--curato--color--surface-2);
+    border: 1px solid var(--curato--color--border);
+    color: var(--curato--color--gray);
+    font-family: var(--curato--font--mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+.c-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--curato--color--border);
+  background: var(--curato--color--section);
+  color: var(--curato--color--gray-dark);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    color: var(--curato--color--black);
+    border-color: var(--curato--color--border-hover);
+  }
+
+  html[data-theme='dark'] & .c-theme-toggle__moon {
+    display: none;
+  }
+
+  html[data-theme='light'] & .c-theme-toggle__sun {
+    display: none;
+  }
+}
+
+.c-ds-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 3.6rem;
+  padding: 0 1.4rem;
+  border-radius: 0.8rem;
+  font-family: var(--curato--typography--heading-font-family);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+
+  @include bp(lg) {
+    display: inline-flex;
+  }
+
+  &--primary {
+    background-color: var(--curato--color--primary);
+    color: var(--curato--color--primary-ink);
+
+    &:hover {
+      opacity: 0.9;
+      color: var(--curato--color--primary-ink);
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border-color: var(--curato--color--border);
+    color: var(--curato--color--black);
+
+    &:hover {
+      background-color: var(--curato--color--surface-hover);
+      border-color: var(--curato--color--border-hover);
+      color: var(--curato--color--black);
+    }
+  }
+
+  &--always {
+    display: inline-flex;
+  }
+}
+
+.c-page-head__icon {
+  color: var(--curato--color--black);
 }
 
 .c-page-head__search {
@@ -71,7 +232,7 @@
   display: flex;
   align-items: center;
   gap: spacer-fixed();
-  background-color: var(--curato--color--section);
+  background-color: var(--curato--color--background);
   opacity: 0;
   pointer-events: none;
   transition-property: bottom, top, opacity;
@@ -82,25 +243,6 @@
     bottom: 0;
     opacity: 1;
     pointer-events: all;
-  }
-
-  .c-form__error {
-    display: none;
-    position: absolute;
-    top: 50%;
-    right: 3em;
-    max-width: 50%;
-    font-size: 1.2rem;
-    line-height: 1.25;
-    text-align: right;
-    pointer-events: none;
-    transform: translateY(-50%);
-
-    @include bp(md) {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
   }
 }
 

@@ -1,15 +1,22 @@
-<header class="c-page-head<?php echo Curato\Helpers::get_theme_option('sticky_header') ? ' is-sticky' : ''; ?>">
+<header class="c-page-head<?php echo Curato\Helpers::get_theme_option('sticky_header', true) ? ' is-sticky' : ''; ?>">
     <div class="l-container">
         <div class="c-page-head__inner">
             <?php $logo = Curato\Helpers::get_theme_option('logo'); ?>
 
             <<?php echo is_front_page() ? 'h1' : 'div'; ?> class="c-page-head__logo">
-                <a href="<?php echo esc_url(home_url('/', 'relative')); ?>" rel="index">
+                <a href="<?php echo esc_url(home_url('/', 'relative')); ?>" rel="index" class="c-page-head__brand">
                     <?php if ($logo) : ?>
                         <span class="u-hidden-visually"><?php bloginfo('name'); ?></span>
                         <img src="<?php echo esc_url($logo); ?>" alt="" width="24" height="24" />
                     <?php else : ?>
-                        <?php bloginfo('name'); ?>
+                        <span class="c-page-head__mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                                <rect x="3" y="9" width="3.5" height="9" rx="1.5" fill="currentColor" opacity="0.55"/>
+                                <rect x="10" y="5" width="3.5" height="13" rx="1.5" fill="currentColor" opacity="0.8"/>
+                                <rect x="17" y="7" width="3.5" height="11" rx="1.5" fill="currentColor"/>
+                            </svg>
+                        </span>
+                        <span class="c-page-head__wordmark"><?php bloginfo('name'); ?></span>
                     <?php endif; ?>
                 </a>
             </<?php echo is_front_page() ? 'h1' : 'div'; ?>>
@@ -25,11 +32,27 @@
 
             <div class="c-page-head__cta">
                 <?php if (!Curato\Helpers::get_theme_option('disable_search')) : ?>
-                    <button class="c-page-head__icon" data-panel="search">
+                    <form action="<?php echo esc_url(home_url('/', 'relative')); ?>" method="get" class="c-head-search u-visible-lg-flex" role="search">
+                        <svg class="c-head-search__icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="text" name="s" class="c-head-search__input" placeholder="<?php esc_attr_e('Search...', 'curato'); ?>" value="<?php echo esc_attr(get_search_query()); ?>" data-curato-search-input />
+                        <kbd class="c-head-search__kbd" aria-hidden="true">Ctrl K</kbd>
+                    </form>
+
+                    <button class="c-page-head__icon u-hidden-lg" data-panel="search" aria-label="<?php esc_attr_e('Search', 'curato'); ?>">
                         <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'search', 'size' => 'lg']); ?>
-                        <span class="u-hidden-visually"><?php esc_html_e('Search', 'curato'); ?></span>
                     </button>
                 <?php endif; ?>
+
+                <button type="button" class="c-theme-toggle" data-theme-toggle aria-label="<?php esc_attr_e('Toggle light/dark mode', 'curato'); ?>" title="<?php esc_attr_e('Toggle theme', 'curato'); ?>">
+                    <svg class="c-theme-toggle__sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.66 1.41-1.41m11.32-11.32 1.41-1.41"/>
+                    </svg>
+                    <svg class="c-theme-toggle__moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
 
                 <?php if (Curato\Helpers::is_addon_enabled('members')) : ?>
                     <?php if (is_user_logged_in()) : ?>
@@ -54,20 +77,22 @@
                                 <li class="u-dropdown__item"><a href="<?php echo esc_url(wp_logout_url()); ?>" class="u-dropdown__link"><?php esc_html_e('Logout', 'curato'); ?></a></li>
                             </ul>
                         </div>
+
+                        <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
+                            <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-ds-btn c-ds-btn--primary u-visible-lg-inline-flex']); ?>
+                        <?php endif; ?>
                     <?php else : ?>
-                        <a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('login')); ?>" class="c-button c-button--primary-outline u-visible-lg-block">
-                            <?php esc_html_e('Login', 'curato'); ?>
+                        <a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('login')); ?>" class="c-ds-btn c-ds-btn--outline u-visible-lg-inline-flex">
+                            <?php esc_html_e('Sign in', 'curato'); ?>
                         </a>
 
-                        <?php if (get_option('users_can_register')) : ?>
-                            <a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('register')); ?>" class="c-button c-button--primary-outline u-visible-lg-block">
-                                <?php esc_html_e('Register', 'curato'); ?>
-                            </a>
+                        <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
+                            <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-ds-btn c-ds-btn--primary u-visible-lg-inline-flex']); ?>
                         <?php endif; ?>
                     <?php endif; ?>
                 <?php else : ?>
                     <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
-                        <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-home-btn c-home-btn--primary c-page-head__submit u-visible-lg-block']); ?>
+                        <?php Curato\Helpers::get_template_part('partials/submit-button', ['class' => 'c-ds-btn c-ds-btn--primary u-visible-lg-inline-flex']); ?>
                     <?php endif; ?>
                 <?php endif; ?>
 

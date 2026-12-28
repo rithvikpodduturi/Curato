@@ -96,17 +96,35 @@ class Assets
             $content_width = Helpers::get_theme_option('content_width');
         }
 
+        $legacy_defaults = [
+            'primary'    => ['#5b5c89', '#4f46e5'],
+            'link'       => ['#5b5c89', '#4f46e5'],
+            'background' => ['#f3f3f3', '#ededed', '#f6f7fb'],
+            'section'    => ['#fafafa', '#ffffff'],
+        ];
+
+        $color_vars = '';
+        if (!empty($primary_color) && !in_array(strtolower($primary_color), $legacy_defaults['primary'], true)) {
+            $color_vars .= "--curato--color--primary: $primary_color;\n";
+        }
+        if (!empty($link_color) && !in_array(strtolower($link_color), $legacy_defaults['link'], true)) {
+            $color_vars .= "--curato--color--link: $link_color;\n";
+        }
+        if (!empty($background_color) && !in_array(strtolower($background_color), $legacy_defaults['background'], true)) {
+            $color_vars .= "--curato--color--background: $background_color;\n";
+        }
+        if (!empty($section_color) && !in_array(strtolower($section_color), $legacy_defaults['section'], true)) {
+            $color_vars .= "--curato--color--section: $section_color;\n";
+        }
+
         $custom_style .= "
 			body {
 				" . (!empty($primary_font) ? "--curato--typography--font-family: '$primary_font';" : "") . "
 				" . (!empty($heading_font) ? "--curato--typography--heading-font-family: '$heading_font';" : "") . "
-				--curato--color--primary: $primary_color;
-				--curato--color--link: $link_color;
-				--curato--color--background: $background_color;
-				--curato--color--section: $section_color;
+				$color_vars
 				--curato--typography--content-size: $content_size;
 				--curato--layout--content-width: $content_width;
-				--curato--border-opacity: " . (empty($disable_borders) ? "0.075" : "0") . ";
+				--curato--border-opacity: " . (empty($disable_borders) ? "0.1" : "0") . ";
 				--curato--logo-height: " . $logo_height / 10 . "rem;
 			}
 		";

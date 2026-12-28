@@ -7,13 +7,15 @@
  * @subpackage Curato
  */
 ?>
+<?php $curato_scheme = Curato\Helpers::get_theme_option('color_scheme', 'dark') === 'light' ? 'light' : 'dark'; ?>
 <!doctype html>
-<html <?php language_attributes(); ?>>
+<html <?php language_attributes(); ?> data-theme="<?php echo esc_attr($curato_scheme); ?>">
 
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="robots" content="noodp">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try{var t=localStorage.getItem('curato-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 
     <?php wp_head(); ?>
 </head>
