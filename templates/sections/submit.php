@@ -1,6 +1,6 @@
 <?php
 /**
- * Dedicated 2-column product submission page template
+ * Dedicated 2-column product submission & edit page template
  * (inspired by modern SaaS directory submission flows; no popup modal)
  */
 $action          = 'submit_resource';
@@ -16,6 +16,46 @@ $categories      = get_terms([
     'orderby'    => 'name',
 ]);
 $categories = is_wp_error($categories) ? [] : $categories;
+
+$edit_post_id       = isset($_GET['edit']) ? absint($_GET['edit']) : 0;
+$is_edit            = ($edit_post_id > 0);
+$edit_denied        = false;
+$edit_post          = null;
+$val_name           = '';
+$val_website        = '';
+$val_tagline        = '';
+$val_excerpt        = '';
+$val_content        = '';
+$val_collections    = [];
+$val_total_users    = '';
+$val_maker_name     = '';
+$val_pricing        = '';
+$val_launched_year  = '';
+$existing_thumb_url = '';
+
+if ($is_edit) {
+    if (is_user_logged_in() && Curato\Helpers::can_user_edit_listing($edit_post_id)) {
+        $edit_post         = get_post($edit_post_id);
+        $val_name          = $edit_post->post_title;
+        $val_website       = Curato\Helpers::get_resource_website($edit_post_id);
+        $val_tagline       = (string) get_post_meta($edit_post_id, Curato\Extensions\Launches::META_TAGLINE, true);
+        $val_excerpt       = (string) $edit_post->post_excerpt;
+        $val_content       = (string) $edit_post->post_content;
+        $terms             = wp_get_post_terms($edit_post_id, $collection_tax, ['fields' => 'ids']);
+        $val_collections   = (!is_wp_error($terms) && is_array($terms)) ? array_map('intval', $terms) : [];
+        $val_total_users   = (string) get_post_meta($edit_post_id, Curato\Extensions\Launches::META_TOTAL_USERS, true);
+        $val_maker_name    = (string) get_post_meta($edit_post_id, Curato\Extensions\Launches::META_MAKER_NAME, true);
+        $val_pricing       = (string) get_post_meta($edit_post_id, Curato\Extensions\Launches::META_PRICING, true);
+        $val_launched_year = (string) get_post_meta($edit_post_id, Curato\Extensions\Launches::META_LAUNCHED_YEAR, true);
+        $existing_thumb_url = has_post_thumbnail($edit_post_id) ? (string) get_the_post_thumbnail_url($edit_post_id, 'medium_large') : '';
+        $heading           = sprintf(__('Edit "%s"', 'curato'), $edit_post->post_title);
+        $subtitle          = __('Update your listing details, links, categories, or preview image below.', 'curato');
+    } elseif (is_user_logged_in()) {
+        $edit_denied = true;
+        $heading     = __('Edit listing', 'curato');
+        $subtitle    = '';
+    }
+}
 
 // Sidebar stats: use Customizer overrides if set, otherwise show real live directory counts
 $stat_1_value = Curato\Helpers::get_theme_option('submit_stat_1_value', '');
@@ -45,9 +85,9 @@ if ($stat_1_value === '' && $stat_2_value === '') {
             <?php endif; ?>
         </header>
 
-        <?php if (!is_user_logged_in() && !$guest_allowed) : ?>
+        <?php if (!is_user_logged_in() && (!$guest_allowed || $is_edit)) : ?>
             <?php
-            $redirect_url = get_permalink() ?: home_url('/');
+            $redirect_url = $is_edit ? add_query_arg('edit', $edit_post_id, get_permalink() ?: home_url('/')) : (get_permalink() ?: home_url('/'));
             $login_url = Curato\Helpers::is_addon_enabled('members')
                 ? Curato\Addons\Members\Helpers::get_page_permalink('login', wp_login_url($redirect_url))
                 : wp_login_url($redirect_url);
@@ -59,7 +99,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
             }
             ?>
             <div class="c-submit-page__auth">
-                <h2 class="c-heading c-heading--h4"><?php esc_html_e('Sign in to submit your product', 'curato'); ?></h2>
+                <h2 class="c-heading c-heading--h4"><?php echo $is_edit ? esc_html__('Sign in to edit your listing', 'curato') : esc_html__('Sign in to submit your product', 'curato'); ?></h2>
                 <p><?php esc_html_e('Creating a free account takes seconds and helps keep the directory free of spam.', 'curato'); ?></p>
                 <div class="c-submit-page__auth-actions">
                     <a href="<?php echo esc_url($login_url); ?>" class="c-button c-button--primary"><?php esc_html_e('Sign in', 'curato'); ?></a>
@@ -68,11 +108,22 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                     <?php endif; ?>
                 </div>
             </div>
+        <?php elseif ($edit_denied) : ?>
+            <div class="c-submit-page__auth">
+                <h2 class="c-heading c-heading--h4"><?php esc_html_e('Permission required', 'curato'); ?></h2>
+                <p><?php esc_html_e('You can only edit listings that you submitted.', 'curato'); ?></p>
+                <div class="c-submit-page__auth-actions">
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="c-button c-button--primary"><?php esc_html_e('Back to directory', 'curato'); ?></a>
+                </div>
+            </div>
         <?php else : ?>
             <form action="#" class="c-submit-form u-loader" novalidate data-validate data-action="<?php echo esc_attr($action); ?>" data-action-event="submit" data-submit-form>
                 <div class="c-form__message c-submit-form__message c-content c-content--type" data-action-message="<?php echo esc_attr($action); ?>" style="display:none;"></div>
 
                 <input type="hidden" name="filter" value="">
+                <?php if ($is_edit) : ?>
+                    <input type="hidden" name="edit_post_id" value="<?php echo (int) $edit_post_id; ?>">
+                <?php endif; ?>
                 <?php wp_nonce_field($action, 'nonce', false); ?>
                 <?php if (is_user_logged_in()) : ?>
                     <input type="hidden" name="submitter_name" value="<?php echo esc_attr($user->display_name); ?>">
@@ -84,12 +135,12 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                     <div class="c-submit-form__row">
                         <div class="c-submit-form__field">
                             <label class="c-submit-form__label" for="submit-name"><?php esc_html_e('Tool name', 'curato'); ?></label>
-                            <input type="text" id="submit-name" name="name" placeholder="<?php esc_attr_e('PostHog', 'curato'); ?>" class="c-submit-form__input" required>
+                            <input type="text" id="submit-name" name="name" value="<?php echo esc_attr($val_name); ?>" placeholder="<?php esc_attr_e('PostHog', 'curato'); ?>" class="c-submit-form__input" required>
                         </div>
 
                         <div class="c-submit-form__field">
                             <label class="c-submit-form__label" for="submit-website"><?php esc_html_e('Website URL', 'curato'); ?></label>
-                            <input type="url" id="submit-website" name="website" placeholder="<?php esc_attr_e('https://example.com', 'curato'); ?>" class="c-submit-form__input" required>
+                            <input type="url" id="submit-website" name="website" value="<?php echo esc_attr($val_website); ?>" placeholder="<?php esc_attr_e('https://example.com', 'curato'); ?>" class="c-submit-form__input" required>
                         </div>
                     </div>
 
@@ -99,7 +150,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                             <label class="c-submit-form__label" for="submit-tagline"><?php esc_html_e('Tagline', 'curato'); ?></label>
                             <span class="c-submit-form__hint" data-char-count="submit-tagline" data-hint="<?php esc_attr_e('70-80 chars', 'curato'); ?>"><?php esc_html_e('70-80 chars', 'curato'); ?></span>
                         </div>
-                        <input type="text" id="submit-tagline" name="tagline" maxlength="100" placeholder="<?php esc_attr_e('The product OS for developers', 'curato'); ?>" class="c-submit-form__input">
+                        <input type="text" id="submit-tagline" name="tagline" value="<?php echo esc_attr($val_tagline); ?>" maxlength="100" placeholder="<?php esc_attr_e('The product OS for developers', 'curato'); ?>" class="c-submit-form__input">
                     </div>
 
                     <!-- Row 3: Short description (excerpt) -->
@@ -108,7 +159,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                             <label class="c-submit-form__label" for="submit-excerpt"><?php esc_html_e('Description', 'curato'); ?></label>
                             <span class="c-submit-form__hint" data-char-count="submit-excerpt" data-hint="<?php esc_attr_e('140-160 chars', 'curato'); ?>"><?php esc_html_e('140-160 chars', 'curato'); ?></span>
                         </div>
-                        <textarea id="submit-excerpt" name="excerpt" rows="2" maxlength="240" placeholder="<?php esc_attr_e('A short summary of what your tool does and who it’s for.', 'curato'); ?>" class="c-submit-form__input c-submit-form__textarea"></textarea>
+                        <textarea id="submit-excerpt" name="excerpt" rows="2" maxlength="240" placeholder="<?php esc_attr_e('A short summary of what your tool does and who it’s for.', 'curato'); ?>" class="c-submit-form__input c-submit-form__textarea"><?php echo esc_textarea($val_excerpt); ?></textarea>
                     </div>
 
                     <!-- Row 4: Full Content with lightweight rich-text toolbar -->
@@ -136,8 +187,8 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                                 <button type="button" class="c-rte__btn" data-cmd="undo" title="<?php esc_attr_e('Undo', 'curato'); ?>">&#8630;</button>
                                 <button type="button" class="c-rte__btn" data-cmd="redo" title="<?php esc_attr_e('Redo', 'curato'); ?>">&#8631;</button>
                             </div>
-                            <div id="submit-content-editor" class="c-rte__editor" contenteditable="true" data-placeholder="<?php esc_attr_e('Describe key features, use cases, integrations, and what makes your tool stand out...', 'curato'); ?>" data-rte-editor></div>
-                            <textarea name="content" class="u-hidden-visually" data-rte-input aria-hidden="true"></textarea>
+                            <div id="submit-content-editor" class="c-rte__editor" contenteditable="true" data-placeholder="<?php esc_attr_e('Describe key features, use cases, integrations, and what makes your tool stand out...', 'curato'); ?>" data-rte-editor><?php echo wp_kses_post($val_content); ?></div>
+                            <textarea name="content" class="u-hidden-visually" data-rte-input aria-hidden="true"><?php echo esc_textarea($val_content); ?></textarea>
                         </div>
                     </div>
 
@@ -158,7 +209,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                                 <?php if (!empty($categories)) : ?>
                                     <?php foreach ($categories as $cat) : ?>
                                         <label class="c-cat-picker__option">
-                                            <input type="checkbox" name="collections[]" value="<?php echo (int) $cat->term_id; ?>" data-cat-label="<?php echo esc_attr($cat->name); ?>">
+                                            <input type="checkbox" name="collections[]" value="<?php echo (int) $cat->term_id; ?>" data-cat-label="<?php echo esc_attr($cat->name); ?>" <?php checked(in_array((int) $cat->term_id, $val_collections, true)); ?>>
                                             <span><?php echo esc_html($cat->name); ?></span>
                                         </label>
                                     <?php endforeach; ?>
@@ -174,12 +225,12 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                     <div class="c-submit-form__row">
                         <div class="c-submit-form__field">
                             <label class="c-submit-form__label" for="submit-total-users"><?php esc_html_e('Total users', 'curato'); ?></label>
-                            <input type="text" id="submit-total-users" name="total_users" placeholder="<?php esc_attr_e('1000', 'curato'); ?>" class="c-submit-form__input">
+                            <input type="text" id="submit-total-users" name="total_users" value="<?php echo esc_attr($val_total_users); ?>" placeholder="<?php esc_attr_e('1000', 'curato'); ?>" class="c-submit-form__input">
                         </div>
 
                         <div class="c-submit-form__field">
                             <label class="c-submit-form__label" for="submit-founder"><?php esc_html_e('Founder', 'curato'); ?></label>
-                            <input type="text" id="submit-founder" name="maker_name" placeholder="<?php esc_attr_e('James Hawkins', 'curato'); ?>" class="c-submit-form__input">
+                            <input type="text" id="submit-founder" name="maker_name" value="<?php echo esc_attr($val_maker_name); ?>" placeholder="<?php esc_attr_e('James Hawkins', 'curato'); ?>" class="c-submit-form__input">
                         </div>
                     </div>
 
@@ -192,7 +243,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                                     <option value=""><?php esc_html_e('Select pricing', 'curato'); ?></option>
                                     <?php foreach (Curato\Extensions\Launches::get_pricing_choices() as $pricing_value => $pricing_label) : ?>
                                         <?php if ($pricing_value === '') continue; ?>
-                                        <option value="<?php echo esc_attr($pricing_value); ?>"><?php echo esc_html($pricing_label); ?></option>
+                                        <option value="<?php echo esc_attr($pricing_value); ?>" <?php selected($val_pricing, $pricing_value); ?>><?php echo esc_html($pricing_label); ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
@@ -200,7 +251,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
 
                         <div class="c-submit-form__field">
                             <label class="c-submit-form__label" for="submit-launched"><?php esc_html_e('Launched', 'curato'); ?></label>
-                            <input type="number" id="submit-launched" name="launched_year" min="1990" max="2035" placeholder="<?php esc_attr_e('2024', 'curato'); ?>" class="c-submit-form__input">
+                            <input type="number" id="submit-launched" name="launched_year" value="<?php echo esc_attr($val_launched_year); ?>" min="1990" max="2035" placeholder="<?php esc_attr_e('2024', 'curato'); ?>" class="c-submit-form__input">
                         </div>
                     </div>
 
@@ -223,8 +274,22 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                     <div class="c-submit-form__field" data-media-picker>
                         <div class="c-submit-form__label-row">
                             <span class="c-submit-form__label"><?php esc_html_e('Product Preview Image', 'curato'); ?></span>
-                            <span class="c-submit-form__hint"><?php esc_html_e('Optional — auto-fetched if left on OG mode', 'curato'); ?></span>
+                            <span class="c-submit-form__hint">
+                                <?php echo $is_edit ? esc_html__('Leave unchanged to keep your current image', 'curato') : esc_html__('Optional — auto-fetched if left on OG mode', 'curato'); ?>
+                            </span>
                         </div>
+
+                        <?php if ($is_edit && !empty($existing_thumb_url)) : ?>
+                            <div class="c-media-picker__current">
+                                <div class="c-media-picker__preview">
+                                    <img src="<?php echo esc_url($existing_thumb_url); ?>" alt="<?php echo esc_attr($val_name); ?>" />
+                                </div>
+                                <label class="c-media-picker__refresh">
+                                    <input type="checkbox" name="refresh_og" value="1">
+                                    <span><?php esc_html_e('Re-fetch Open Graph image from Website URL on save', 'curato'); ?></span>
+                                </label>
+                            </div>
+                        <?php endif; ?>
 
                         <div class="c-media-picker__tabs" role="tablist">
                             <button type="button" class="c-media-picker__tab is-active" data-media-tab="og">
@@ -263,7 +328,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                         </div>
                     </div>
 
-                    <?php if (!empty(Curato\Helpers::get_theme_option('submission_consent'))) : ?>
+                    <?php if (!$is_edit && !empty(Curato\Helpers::get_theme_option('submission_consent'))) : ?>
                         <label class="c-form__field c-form__field--wide c-form__checkbox" data-consent>
                             <input type="checkbox" name="consent" required>
                             <p><?php echo esc_html(Curato\Helpers::get_theme_option('submission_consent')); ?></p>
@@ -278,8 +343,13 @@ if ($stat_1_value === '' && $stat_2_value === '') {
 
                     <div class="c-submit-form__submit">
                         <button type="submit" class="c-submit-form__btn c-ds-btn c-ds-btn--primary c-ds-btn--always" data-submit-btn>
-                            <?php esc_html_e('Submit Tool', 'curato'); ?>
+                            <?php echo $is_edit ? esc_html__('Save Changes', 'curato') : esc_html__('Submit Tool', 'curato'); ?>
                         </button>
+                        <?php if ($is_edit && $edit_post) : ?>
+                            <a href="<?php echo esc_url(get_permalink($edit_post_id)); ?>" class="c-ds-btn c-ds-btn--outline c-ds-btn--always">
+                                <?php esc_html_e('View Listing →', 'curato'); ?>
+                            </a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </form>

@@ -165,6 +165,46 @@ class Helpers
     }
 
     /**
+     * Check whether the current user can edit a given directory listing from the frontend.
+     *
+     * @param int $post_id Listing post ID.
+     * @return bool
+     */
+    public static function can_user_edit_listing($post_id)
+    {
+        $post_id = absint($post_id);
+        if (!$post_id || !is_user_logged_in()) {
+            return false;
+        }
+
+        $post = get_post($post_id);
+        if (!$post || $post->post_type !== self::get_resource_post_type() || $post->post_status === 'trash') {
+            return false;
+        }
+
+        $is_owner = ((int) $post->post_author === (int) get_current_user_id());
+        $can_edit = $is_owner || current_user_can('edit_post', $post->ID);
+
+        return (bool) apply_filters('curato_can_user_edit_listing', $can_edit, $post->ID, get_current_user_id());
+    }
+
+    /**
+     * Get the frontend edit URL for a directory listing if the current user can edit it.
+     *
+     * @param int $post_id Listing post ID.
+     * @return string
+     */
+    public static function get_edit_listing_url($post_id)
+    {
+        $post_id = absint($post_id);
+        if (!self::can_user_edit_listing($post_id)) {
+            return '';
+        }
+
+        return apply_filters('curato_edit_listing_url', add_query_arg('edit', $post_id, self::get_submit_page_url()), $post_id);
+    }
+
+    /**
      * Available built-in homepage layouts
      *
      * @return array

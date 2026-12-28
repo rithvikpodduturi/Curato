@@ -259,68 +259,78 @@ class Submissions
         $submitter_name     = wp_filter_nohtml_kses(isset($this->data['submitter_name']) ? $this->data['submitter_name'] : ($current_user ? $current_user->display_name : ''));
         $author_id          = $this->get_submitter_id($submitter_email);
 
-        $post_object = [
-            'post_type'     => Helpers::get_resource_post_type(),
-            'post_status'   => apply_filters('curato_submission_post_status', 'pending'),
-            'post_title'    => $name,
-            'post_excerpt'  => $excerpt,
-            'post_content'  => $content,
-            'post_author'   => $author_id,
-        ];
+        $edit_post_id = isset($this->data['edit_post_id']) ? absint($this->data['edit_post_id']) : 0;
+        $is_editing   = $edit_post_id > 0;
 
-        if ($post_id = wp_insert_post($post_object)) {
-            // Insert taxonomy information (up to 3 categories)
-            if (!empty($term_ids)) {
-                wp_set_object_terms($post_id, $term_ids, Helpers::get_collection_taxonomy());
+        if ($is_editing) {
+            if (!Helpers::can_user_edit_listing($edit_post_id)) {
+                throw new \Exception(esc_html__('You do not have permission to edit this listing.', 'curato'));
             }
 
-            // Save launch metadata
-            if ($tagline !== '') {
-                update_post_meta($post_id, Launches::META_TAGLINE, $tagline);
+            $post_id = wp_update_post([
+                'ID'           => $edit_post_id,
+                'post_title'   => $name,
+                'post_excerpt' => $excerpt,
+                'post_content' => $content,
+            ], true);
+
+            if (is_wp_error($post_id) || !$post_id) {
+                throw new \Exception(esc_html__('Unable to update listing. Please try again.', 'curato'));
             }
+        } else {
+            $post_object = [
+                'post_type'     => Helpers::get_resource_post_type(),
+                'post_status'   => apply_filters('curato_submission_post_status', 'pending'),
+                'post_title'    => $name,
+                'post_excerpt'  => $excerpt,
+                'post_content'  => $content,
+                'post_author'   => $author_id,
+            ];
 
-            $pricing_choices = Launches::get_pricing_choices();
-            if ($pricing !== '' && isset($pricing_choices[$pricing])) {
-                update_post_meta($post_id, Launches::META_PRICING, $pricing);
+            $post_id = wp_insert_post($post_object);
+            if (is_wp_error($post_id) || !$post_id) {
+                throw new \Exception(Helpers::get_theme_option('submission_failure'));
             }
-
-            if ($total_users !== '') {
-                update_post_meta($post_id, Launches::META_TOTAL_USERS, $total_users);
-            }
-
-            if ($maker_name !== '') {
-                update_post_meta($post_id, Launches::META_MAKER_NAME, $maker_name);
-            }
-
-            if ($launched_year !== '') {
-                update_post_meta($post_id, Launches::META_LAUNCHED_YEAR, $launched_year);
-            }
-
-            if ($plan !== '') {
-                update_post_meta($post_id, Launches::META_SUBMISSION_PLAN, $plan);
-            }
-
-            // Always keep native website fallback updated for external/ACF-less reads
-            update_post_meta($post_id, $this->meta_prefix . '_website', esc_url_raw($website));
-
-            // Update submitter meta
-            if (!empty($submitter_email) && !empty($submitter_name)) {
-                update_post_meta($post_id, $this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>");
-            }
-
-            // Attach post thumbnail (user upload or OG auto-fetch)
-            $this->attach_post_thumbnail($post_id, $website);
-
-            // Send email to website admin
-            if (Helpers::get_theme_option('inform_about_submissions')) {
-                $this->inform_admin($post_id);
-            }
-
-            return ['post_id' => $post_id, 'plan' => $plan];
         }
 
-        // Failure during wp_insert_post
-        else throw new \Exception(Helpers::get_theme_option('submission_failure'));
+        // Insert / update taxonomy information (up to 3 categories)
+        wp_set_object_terms($post_id, $term_ids, Helpers::get_collection_taxonomy());
+
+        // Save launch metadata
+        update_post_meta($post_id, Launches::META_TAGLINE, $tagline);
+
+        $pricing_choices = Launches::get_pricing_choices();
+        update_post_meta($post_id, Launches::META_PRICING, ($pricing !== '' && isset($pricing_choices[$pricing])) ? $pricing : '');
+        update_post_meta($post_id, Launches::META_TOTAL_USERS, $total_users);
+        update_post_meta($post_id, Launches::META_MAKER_NAME, $maker_name);
+        update_post_meta($post_id, Launches::META_LAUNCHED_YEAR, $launched_year);
+
+        if ($plan !== '') {
+            update_post_meta($post_id, Launches::META_SUBMISSION_PLAN, $plan);
+        }
+
+        // Always keep native website fallback updated for external/ACF-less reads
+        update_post_meta($post_id, $this->meta_prefix . '_website', esc_url_raw($website));
+
+        // Update submitter meta on new submissions
+        if (!$is_editing && !empty($submitter_email) && !empty($submitter_name)) {
+            update_post_meta($post_id, $this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>");
+        }
+
+        // Attach or replace post thumbnail:
+        // On edit, only replace if a new file was uploaded, refresh_og is requested, or the listing has no thumbnail yet.
+        $has_upload = !empty($_FILES['thumbnail']['tmp_name']) && isset($_FILES['thumbnail']['error']) && (int) $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK;
+        $refresh_og = !empty($this->data['refresh_og']);
+        if (!$is_editing || $has_upload || $refresh_og || !has_post_thumbnail($post_id)) {
+            $this->attach_post_thumbnail($post_id, $website);
+        }
+
+        // Send email to website admin for new submissions
+        if (!$is_editing && Helpers::get_theme_option('inform_about_submissions')) {
+            $this->inform_admin($post_id);
+        }
+
+        return ['post_id' => $post_id, 'plan' => $plan, 'edited' => $is_editing];
     }
 
     /**
@@ -334,15 +344,16 @@ class Submissions
             // Validate the form first
             $this->validate();
 
-            // If validated, submit a post...
+            // If validated, submit or update post...
             $result = $this->submit_post();
 
-            $message = esc_html(Helpers::get_theme_option('submission_thanks'));
-            $premium_url = Helpers::get_theme_option('submit_plan_premium_url');
-
-            if (!empty($result['plan']) && $result['plan'] === 'premium' && !empty($premium_url)) {
-                $checkout_url = add_query_arg('submission_id', (int) $result['post_id'], $premium_url);
-                $message .= '<br><br><a href="' . esc_url($checkout_url) . '" class="c-button c-button--primary" target="_blank" rel="noopener">' . esc_html__('Complete Payment →', 'curato') . '</a>';
+            if (!empty($result['edited'])) {
+                $message = esc_html__('Listing updated successfully!', 'curato');
+                if (get_post_status($result['post_id']) === 'publish') {
+                    $message .= ' <a href="' . esc_url(get_permalink($result['post_id'])) . '">' . esc_html__('View Listing →', 'curato') . '</a>';
+                }
+            } else {
+                $message = esc_html(Helpers::get_theme_option('submission_thanks'));
             }
 
             // Return success message

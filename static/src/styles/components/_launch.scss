@@ -421,3 +421,25 @@
     color: #92400e;
   }
 }
+
+.c-launch__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.2rem;
+  padding: 0 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--curato--color--border);
+  background-color: var(--curato--color--surface, var(--curato--color--background));
+  color: var(--curato--color--black);
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--curato--color--primary);
+    color: var(--curato--color--primary);
+  }
+}

@@ -126,6 +126,11 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
 
                             <?php endwhile; ?>
                         <?php endif; ?>
+
+                        <?php $edit_url = is_single() ? Curato\Helpers::get_edit_listing_url(get_the_ID()) : ''; ?>
+                        <?php if (!empty($edit_url)) : ?>
+                            <a href="<?php echo esc_url($edit_url); ?>" class="c-resource__button c-button c-button--primary-outline"><?php esc_html_e('Edit Listing', 'curato'); ?></a>
+                        <?php endif; ?>
                     <?php else : ?>
                         <a href="<?php the_permalink(); ?>" class="c-button c-button--primary-outline"><?php esc_html_e('Read more', 'curato'); ?></a>
                     <?php endif; ?>

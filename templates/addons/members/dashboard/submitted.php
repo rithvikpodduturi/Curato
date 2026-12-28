@@ -6,10 +6,13 @@
 ]); ?>
 
 <?php if ($resources->have_posts()) : ?>
-    <div class="c-tile__list" data-action-element="load_posts">
+    <div class="c-launch__list" data-action-element="load_posts">
         <?php while ($resources->have_posts()) : $resources->the_post(); ?>
 
-            <?php Curato\Helpers::get_template_part('sections/tile-resource', ['display_status' => (get_post_status() != 'publish')]); ?>
+            <?php Curato\Helpers::get_template_part('sections/tile-launch', [
+                'display_status' => (get_post_status() != 'publish'),
+                'show_edit'      => true,
+            ]); ?>
 
         <?php endwhile;
         wp_reset_postdata(); ?>

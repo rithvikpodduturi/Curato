@@ -84,6 +84,13 @@ $is_published        = get_post_status($post_id) === 'publish';
     </a>
 
     <div class="c-launch__aside">
+        <?php $edit_url = (is_author() || !empty($show_edit)) ? Curato\Helpers::get_edit_listing_url($post_id) : ''; ?>
+        <?php if (!empty($edit_url)) : ?>
+            <a href="<?php echo esc_url($edit_url); ?>" class="c-launch__edit" title="<?php esc_attr_e('Edit listing', 'curato'); ?>">
+                <?php esc_html_e('Edit', 'curato'); ?>
+            </a>
+        <?php endif; ?>
+
         <?php if (!$disable_website_btn && !empty($website)) : ?>
             <a href="<?php echo esc_url(Curato\Helpers::render_external_link($website)); ?>" class="c-launch__visit" target="_blank" <?php echo Curato\Helpers::get_theme_option('disable_nofollow') ? '' : 'rel="nofollow"'; ?> title="<?php esc_attr_e('Visit website', 'curato'); ?>" aria-label="<?php esc_attr_e('Visit website', 'curato'); ?>">
                 <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'external-link']); ?>

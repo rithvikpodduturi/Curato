@@ -625,3 +625,32 @@
   background: var(--curato--color--primary);
   border: 2px solid var(--curato--color--background);
 }
+
+.c-media-picker__current {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.c-media-picker__refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.35rem;
+  color: var(--curato--color--gray-dark);
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    width: 1.6rem;
+    height: 1.6rem;
+    accent-color: var(--curato--color--primary);
+  }
+}
+
+.c-submit-form__submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+}
