@@ -1,43 +1,105 @@
 /*
-** Component - Profile
+** Component - Profile (Obsidian / Light monochrome card)
+** Note: theme root font-size is 62.5% (1rem = 10px)
 ** ----------------------------------------------------------------------------- */
+
+.c-profile-card {
+  padding: 2.8rem;
+  background-color: var(--curato--color--section);
+  border: 1px solid var(--curato--color--border);
+  border-radius: 1.4rem;
+
+  @include bp(md) {
+    padding: 3.6rem;
+  }
+}
 
 .c-profile {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: spacer-clamped(1.5);
+  gap: 2rem;
+
+  @include bp(md) {
+    flex-direction: row;
+    gap: 2.8rem;
+  }
 }
 
 .c-profile__avatar {
-  max-width: 10rem;
+  flex-shrink: 0;
+  width: 8.8rem;
+  height: 8.8rem;
 
   @include bp(md) {
-    max-width: 12.8rem;
+    width: 10.4rem;
+    height: 10.4rem;
   }
 
   img {
-    height: auto;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 1.4rem;
+    border: 1px solid var(--curato--color--border);
   }
 }
 
 .c-profile__content {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: spacer-clamped(1.5);
+  gap: 1.4rem;
+}
+
+.c-profile__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.c-profile__name {
+  margin: 0;
+  font-family: var(--curato--typography--heading-font-family);
+  font-size: clamp(2.4rem, 3vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--curato--color--black);
 }
 
 .c-profile__description {
-  @extend %copy;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--curato--color--gray-dark);
+  max-width: 64rem;
+}
+
+.c-profile__website a {
+  color: var(--curato--color--black);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
 }
 
 .c-profile__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: spacer-clamped(2.5);
+  gap: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--curato--color--border);
 }
 
 .c-profile__stats {
   color: var(--curato--color--gray);
+  font-size: 1.35rem;
 }

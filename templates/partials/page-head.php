@@ -69,7 +69,7 @@
 
                             <ul class="u-dropdown u-dropdown--<?php echo esc_attr(Curato\Helpers::get_theme_option('dropdown_theme')); ?>">
                                 <li class="u-dropdown__item"><a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('dashboard')); ?>" class="u-dropdown__link"><?php esc_html_e('Dashboard', 'curato'); ?></a></li>
-                                <?php if (apply_filters('curato_enable_user_profiles', false)) : ?>
+                                <?php if (apply_filters('curato_enable_user_profiles', true)) : ?>
                                     <li class="u-dropdown__item"><a href="<?php echo esc_url(get_author_posts_url($current_user->ID)); ?>" class="u-dropdown__link"><?php esc_html_e('Profile', 'curato'); ?></a></li>
                                 <?php endif; ?>
                                 <li class="u-dropdown__item"><a href="<?php echo esc_url(Curato\Addons\Members\Helpers::get_page_permalink('profile')); ?>" class="u-dropdown__link"><?php esc_html_e('Edit Profile', 'curato'); ?></a></li>

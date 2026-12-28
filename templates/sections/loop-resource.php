@@ -1,8 +1,13 @@
 <?php $resource_post_type = Curato\Helpers::get_resource_post_type(); ?>
 <?php if (is_singular($resource_post_type)) : ?>
     <?php $query = Curato\Query::get_related(get_the_ID(), ['posts_per_page' => apply_filters('curato_related_resources_count', 3)]); ?>
-<?php elseif (is_author() && get_query_var('author_name')) : ?>
-    <?php $query = Curato\Query::get_resources(['author_name' => get_query_var('author_name')]); ?>
+<?php elseif (is_author()) : ?>
+    <?php
+    $author_args = get_query_var('author_name')
+        ? ['author_name' => get_query_var('author_name')]
+        : ['author' => (int) get_query_var('author')];
+    $query = Curato\Query::get_resources($author_args);
+    ?>
 <?php else : ?>
     <?php $query = Curato\Query::get_resources(); ?>
 <?php endif; ?>
@@ -11,6 +16,8 @@
     <?php $resources_title = get_the_title(); ?>
 <?php elseif (is_post_type_archive($resource_post_type)) : ?>
     <?php $resources_title = post_type_archive_title('', false) ?: __('Resources', 'curato'); ?>
+<?php elseif (is_author()) : ?>
+    <?php $resources_title = __('Submitted Products', 'curato'); ?>
 <?php else : ?>
     <?php $resources_title = __('Resources', 'curato'); ?>
 <?php endif; ?>
@@ -22,7 +29,7 @@
                 <?php if (is_singular($resource_post_type)) : ?>
                     <h2 class="l-section__title c-heading c-heading--h4"><?php esc_html_e('Related', 'curato'); ?></h2>
                 <?php else : ?>
-                    <h1 class="l-section__title c-heading c-heading--h4"><?php echo esc_html($resources_title); ?></h1>
+                    <<?php echo is_author() ? 'h2' : 'h1'; ?> class="l-section__title c-heading c-heading--h4"><?php echo esc_html($resources_title); ?></<?php echo is_author() ? 'h2' : 'h1'; ?>>
 
                     <?php if ($query->have_posts()) : ?>
                         <?php Curato\Helpers::get_template_part('partials/filters'); ?>

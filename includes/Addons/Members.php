@@ -72,6 +72,7 @@ class Members
     private function register_pages()
     {
         $options = Members\Helpers::get_options('pages');
+        $options = is_array($options) ? $options : [];
 
         // Information needed for creating the addon's pages
         $page_definitions = [
@@ -115,7 +116,7 @@ class Members
         foreach ($page_definitions as $slug => $page) {
             $normalized_slug = str_replace('-', '_', $slug);
             $option_slug = "curato_{$normalized_slug}_page_id";
-            $current_page = $options[$option_slug];
+            $current_page = $options[$option_slug] ?? 0;
 
             if (empty($current_page) || !get_post($current_page) || get_post_status($current_page) != 'publish') {
                 // Add the page using the data from the array above
@@ -162,11 +163,12 @@ class Members
             return;
         }
 
-        if (!get_option($this->option_name)) {
-            // Register post meta
-            $this->register_pages();
+        $pages_opts = Members\Helpers::get_options('pages');
+        $profile_id = isset($pages_opts['curato_profile_page_id']) ? (int) $pages_opts['curato_profile_page_id'] : 0;
+        $dash_id    = isset($pages_opts['curato_dashboard_page_id']) ? (int) $pages_opts['curato_dashboard_page_id'] : 0;
 
-            // Update option
+        if (!get_option($this->option_name) || !$profile_id || get_post_status($profile_id) !== 'publish' || !$dash_id || get_post_status($dash_id) !== 'publish') {
+            $this->register_pages();
             update_option($this->option_name, true);
         }
 

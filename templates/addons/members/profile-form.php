@@ -12,19 +12,19 @@
         <?php Curato\Helpers::get_template_part('addons/members/partials/alerts', ['alerts' => $alerts], true); ?>
 
         <div class="c-form__field c-form__field--wide">
-            <input type="email" name="email" placeholder="<?php esc_attr_e('Email address', 'chimpunk'); ?>*" value="<?php echo esc_attr($userdata->user_email); ?>" required class="c-form__input">
+            <input type="email" name="email" placeholder="<?php esc_attr_e('Email address', 'curato'); ?>*" value="<?php echo esc_attr($userdata->user_email); ?>" required class="c-form__input">
         </div>
 
         <div class="c-form__field">
-            <input type="text" name="first_name" placeholder="<?php esc_attr_e('First name', 'chimpunk'); ?>" value="<?php echo esc_attr($usermeta['first_name']); ?>" class="c-form__input">
+            <input type="text" name="first_name" placeholder="<?php esc_attr_e('First name', 'curato'); ?>" value="<?php echo esc_attr($usermeta['first_name']); ?>" class="c-form__input">
         </div>
 
         <div class="c-form__field">
-            <input type="text" name="last_name" placeholder="<?php esc_attr_e('Last name', 'chimpunk'); ?>" value="<?php echo esc_attr($usermeta['last_name']); ?>" class="c-form__input">
+            <input type="text" name="last_name" placeholder="<?php esc_attr_e('Last name', 'curato'); ?>" value="<?php echo esc_attr($usermeta['last_name']); ?>" class="c-form__input">
         </div>
 
         <div class="c-form__field c-form__field--wide">
-            <input type="url" name="url" placeholder="<?php esc_attr_e('Website', 'chimpunk'); ?>" value="<?php echo esc_attr($userdata->user_url); ?>" class="c-form__input">
+            <input type="url" name="url" placeholder="<?php esc_attr_e('Website', 'curato'); ?>" value="<?php echo esc_attr($userdata->user_url); ?>" class="c-form__input">
         </div>
 
         <div class="c-form__field c-form__field--wide">
