@@ -152,7 +152,7 @@ class Submissions
         $post       = get_post($post_id);
         $name       = get_bloginfo('name');
         $admin      = get_bloginfo('admin_email');
-        $submitter  = function_exists('get_field') ? get_field($this->meta_prefix . '_submitter', $post_id) : get_post_meta($post_id, $this->meta_prefix . '_submitter', true);
+        $submitter = get_post_meta($post_id, $this->meta_prefix . '_submitter', true);
         $headers    = ['Content-Type: text/html; charset=UTF-8'];
 
         $subject    = sprintf(esc_html__('%s: New user submission', 'curato'), $name);
@@ -295,26 +295,9 @@ class Submissions
             // Always keep native website fallback updated for external/ACF-less reads
             update_post_meta($post_id, $this->meta_prefix . '_website', esc_url_raw($website));
 
-            // Update website/links field
-            if (function_exists('update_field')) {
-                update_field($this->meta_prefix . '_links', [
-                    [
-                        'link' => [
-                            'title'  => apply_filters('curato_submission_link_title', __('Visit website', 'curato')),
-                            'url'    => esc_url($website),
-                            'target' => '_blank',
-                        ],
-                    ],
-                ], $post_id);
-            }
-
-            // Update submitter field
+            // Update submitter meta
             if (!empty($submitter_email) && !empty($submitter_name)) {
-                if (function_exists('update_field')) {
-                    update_field($this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>", $post_id);
-                } else {
-                    update_post_meta($post_id, $this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>");
-                }
+                update_post_meta($post_id, $this->meta_prefix . '_submitter', "{$submitter_name} <{$submitter_email}>");
             }
 
             // Attach post thumbnail

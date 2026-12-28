@@ -14,27 +14,6 @@
   line-height: var(--curato--typography--line-height);
   overflow: clip;
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: calc(var(--curato--layer--popup) - 1);
-    background-color: rgba(0 0 0 / 0.85);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-300%);
-    transition: opacity var(--curato--transition-duration), transform 0s var(--curato--transition-duration);
-  }
-
-  &.has-popup-open {
-    &::after {
-      opacity: 1;
-      transform: translateX(0);
-      pointer-events: all;
-      transition: opacity var(--curato--transition-duration) 0s, transform 0s 0s;
-    }
-  }
-
   >#wpadminbar {
     position: fixed;
   }

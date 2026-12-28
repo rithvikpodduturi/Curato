@@ -2,7 +2,6 @@ import panel from '../modules/panel';
 import dropdown from '../modules/dropdown';
 import expander from '../modules/expander';
 import carousel from '../modules/carousel';
-import popup from '../modules/popup';
 import validate from '../modules/validate';
 import filter from '../modules/filter';
 import tabs from '../modules/tabs';
@@ -19,7 +18,6 @@ const Ui = {
     dropdown.init(element);
     expander.init(element);
     carousel.init(element);
-    popup.init(element);
     submitForm.init(element);
     validate.init(element);
     filter.init(element);

@@ -236,12 +236,6 @@ class Setup
         new Config\Query();
         new Config\Misc();
 
-        new Vendors\ACF();
-        new Vendors\Almond();
-        if (apply_filters('curato_enable_remote_updater', false)) {
-            new Vendors\Updater();
-        }
-
         // Addons
         new Addons\Members([
             'name'      => 'Members',

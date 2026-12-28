@@ -26,6 +26,7 @@ class Launches
     const META_TOTAL_USERS    = '_' . THEME_SLUG . '_resource_total_users';
     const META_LAUNCHED_YEAR  = '_' . THEME_SLUG . '_resource_launched_year';
     const META_SUBMISSION_PLAN = '_' . THEME_SLUG . '_resource_submission_plan';
+    const META_IS_FEATURED    = '_' . THEME_SLUG . '_resource_is_featured';
 
     /**
      * Nonce action/field names
@@ -386,6 +387,16 @@ class Launches
                     </select>
                 </td>
             </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e('Featured on homepage', 'curato'); ?></th>
+                <td>
+                    <?php $is_featured = in_array((string) get_post_meta($post->ID, self::META_IS_FEATURED, true), ['1', 'on'], true); ?>
+                    <label for="curato_is_featured">
+                        <input type="checkbox" id="curato_is_featured" name="curato_is_featured" value="1" <?php checked(true, $is_featured); ?> />
+                        <?php esc_html_e('Highlight this listing in Featured & Spotlight sections', 'curato'); ?>
+                    </label>
+                </td>
+            </tr>
         </table>
 <?php
     }
@@ -455,5 +466,6 @@ class Launches
         }
 
         update_post_meta($post_id, self::META_MAKER_VERIFIED, !empty($_POST['curato_maker_verified']) ? '1' : '');
+        update_post_meta($post_id, self::META_IS_FEATURED, !empty($_POST['curato_is_featured']) ? '1' : '0');
     }
 }

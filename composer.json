@@ -11,29 +11,7 @@
   "autoload": {
     "psr-4": {
       "Curato\\": "includes"
-    },
-    "files": [
-      "vendor/curato-theme/almond/class-almond.php"
-    ]
-  },
-  "repositories": [
-    {
-        "type":"composer",
-        "url": "https://connect.advancedcustomfields.com"
-    }
-  ],
-  "require": {
-    "curato-theme/almond": "dev-master",
-    "wpengine/advanced-custom-fields-pro": "^6.0"
-  },
-  "config": {
-    "allow-plugins": {
-      "composer/installers": true
     }
   },
-  "extra": {
-    "installer-paths": {
-      "vendor/{$name}/": ["type:wordpress-plugin"]
-    }
-  }
+  "require": {}
 }
