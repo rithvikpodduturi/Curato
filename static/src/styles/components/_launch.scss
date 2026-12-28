@@ -482,3 +482,10 @@
   z-index: 2;
   backdrop-filter: blur(8px);
 }
+
+.c-sponsored-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.4rem;
+}
