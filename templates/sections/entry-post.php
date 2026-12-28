@@ -1,69 +1,90 @@
-<article>
-    <?php if (has_post_thumbnail() && Curato\Helpers::get_theme_option('blog_post_layout') == 'hero') : ?>
-        <section class="c-entry__hero">
-            <?php the_post_thumbnail('1920x1080'); ?>
+<?php
+$categories   = get_the_category();
+$primary_cat  = (!empty($categories) && !is_wp_error($categories)) ? $categories[0] : null;
+$author_id    = get_the_author_meta('ID');
+$author_url   = get_author_posts_url($author_id);
+$permalink    = get_permalink();
+$encoded_url  = rawurlencode($permalink);
+$encoded_title = rawurlencode(wp_strip_all_tags(get_the_title()));
+$sharing_on   = Curato\Helpers::is_feature_enabled('sharing', 'post');
+?>
+<article class="l-section l-section--story">
+    <div class="l-container">
+        <div class="c-story">
+            <header class="c-story__header">
+                <?php if ($primary_cat) : ?>
+                    <a href="<?php echo esc_url(get_category_link($primary_cat->term_id)); ?>" class="c-story__eyebrow">
+                        <?php echo esc_html($primary_cat->name); ?>
+                    </a>
+                <?php endif; ?>
 
-            <div class="c-entry__details l-section">
-                <div class="l-container">
-                    <div class="l-wrapper">
-                        <?php Curato\Helpers::get_template_part('partials/post-head'); ?>
+                <h1 class="c-story__title"><?php the_title(); ?></h1>
+
+                <div class="c-story__meta">
+                    <div class="c-story__byline">
+                        <a href="<?php echo esc_url($author_url); ?>" class="c-story__avatar">
+                            <?php echo get_avatar($author_id, 80); ?>
+                        </a>
+                        <div class="c-story__author-info">
+                            <a href="<?php echo esc_url($author_url); ?>" class="c-story__author-name">
+                                <?php echo esc_html(get_the_author()); ?>
+                            </a>
+                            <time class="c-story__date" datetime="<?php echo esc_attr(get_the_date('c')); ?>">
+                                <?php echo esc_html(get_the_date('F jS, Y')); ?>
+                            </time>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
 
-    <section class="l-section">
-        <div class="l-container">
-            <div class="l-wrapper">
-                <div class="c-entry">
-                    <?php if (!has_post_thumbnail() || Curato\Helpers::get_theme_option('blog_post_layout') == 'no_hero') : ?>
-                        <?php if (has_post_thumbnail()) : ?>
-                            <div class="c-entry__image c-media c-media--16-9">
-                                <?php the_post_thumbnail('1280x720'); ?>
-                            </div>
-                        <?php endif; ?>
-
-                        <div class="c-entry__head">
-                            <?php Curato\Helpers::get_template_part('partials/post-head'); ?>
+                    <?php if ($sharing_on) : ?>
+                        <div class="c-story__share" aria-label="<?php esc_attr_e('Share this article', 'curato'); ?>">
+                            <a href="https://twitter.com/intent/tweet?url=<?php echo $encoded_url; ?>&text=<?php echo $encoded_title; ?>" target="_blank" rel="noopener noreferrer" class="c-story__share-btn" title="<?php esc_attr_e('Share on X', 'curato'); ?>" aria-label="<?php esc_attr_e('Share on X', 'curato'); ?>">
+                                <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'social-twitter']); ?>
+                            </a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=<?php echo $encoded_url; ?>" target="_blank" rel="noopener noreferrer" class="c-story__share-btn" title="<?php esc_attr_e('Share on LinkedIn', 'curato'); ?>" aria-label="<?php esc_attr_e('Share on LinkedIn', 'curato'); ?>">
+                                <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'social-linkedin']); ?>
+                            </a>
+                            <button type="button" class="c-story__share-btn" data-copy-link="<?php echo esc_url($permalink); ?>" title="<?php esc_attr_e('Copy link', 'curato'); ?>" aria-label="<?php esc_attr_e('Copy link', 'curato'); ?>" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.copyLink).then(()=>{this.classList.add('is-copied');setTimeout(()=>this.classList.remove('is-copied'),1600);});">
+                                <?php Curato\Helpers::get_template_part('partials/icon', ['icon' => 'link']); ?>
+                            </button>
                         </div>
                     <?php endif; ?>
-
-                    <?php do_action('curato_before_post_content'); ?>
-
-                    <div class="c-entry__content c-content c-content--type">
-                        <?php the_content(); ?>
-                    </div>
-
-                    <?php do_action('curato_after_post_content'); ?>
-
-                    <div class="c-entry__extras"><?php do_action('curato_post_extras'); ?></div>
-
-                    <?php do_action('curato_before_post_footer'); ?>
-
-                    <?php if (Curato\Helpers::is_feature_enabled('sharing', 'post') || Curato\Helpers::is_feature_enabled('tags', 'post')) : ?>
-                        <div class="c-entry__footer">
-                            <?php if (Curato\Helpers::is_feature_enabled('sharing', 'post')) : ?>
-                                <?php Curato\Helpers::get_template_part('partials/share-box'); ?>
-                            <?php endif; ?>
-
-                            <?php Curato\Helpers::get_template_part('partials/stats', [
-                                'stats' => [
-                                    'terms' => [
-                                        'term_args' => [
-                                            'taxonomy' => 'post_tag',
-                                        ],
-                                    ],
-                                ],
-                            ]); ?>
-                        </div>
-                    <?php endif; ?>
-
-                    <?php do_action('curato_after_post_footer'); ?>
                 </div>
+            </header>
+
+            <?php if (has_post_thumbnail()) : ?>
+                <div class="c-story__media">
+                    <?php the_post_thumbnail('1280x720'); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php do_action('curato_before_post_content'); ?>
+
+            <div class="c-story__content c-content c-content--type">
+                <?php the_content(); ?>
             </div>
+
+            <?php do_action('curato_after_post_content'); ?>
+
+            <div class="c-entry__extras"><?php do_action('curato_post_extras'); ?></div>
+
+            <?php do_action('curato_before_post_footer'); ?>
+
+            <?php if (Curato\Helpers::is_feature_enabled('tags', 'post')) : ?>
+                <?php $post_tags = get_the_tags(); ?>
+                <?php if (!empty($post_tags) && !is_wp_error($post_tags)) : ?>
+                    <footer class="c-story__footer">
+                        <div class="c-story__tags">
+                            <?php foreach ($post_tags as $tag) : ?>
+                                <a href="<?php echo esc_url(get_tag_link($tag->term_id)); ?>" class="c-story__tag">#<?php echo esc_html($tag->name); ?></a>
+                            <?php endforeach; ?>
+                        </div>
+                    </footer>
+                <?php endif; ?>
+            <?php endif; ?>
+
+            <?php do_action('curato_after_post_footer'); ?>
         </div>
-    </section>
+    </div>
 </article>
 
 <script type="application/ld+json">
