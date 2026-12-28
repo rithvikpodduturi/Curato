@@ -166,7 +166,7 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                     <div class="c-submit-form__field">
                         <div class="c-submit-form__label-row">
                             <label class="c-submit-form__label" for="submit-content-editor"><?php esc_html_e('Content', 'curato'); ?></label>
-                            <span class="c-submit-form__hint" data-word-count="submit-content-editor" data-hint="<?php esc_attr_e('Min. 200 words', 'curato'); ?>"><?php esc_html_e('Min. 200 words', 'curato'); ?></span>
+                            <span class="c-submit-form__hint" data-word-count="submit-content-editor" data-hint="<?php esc_attr_e('Optional', 'curato'); ?>"><?php esc_html_e('Optional', 'curato'); ?></span>
                         </div>
                         <div class="c-rte" data-rte>
                             <div class="c-rte__toolbar" role="toolbar" aria-label="<?php esc_attr_e('Formatting toolbar', 'curato'); ?>">

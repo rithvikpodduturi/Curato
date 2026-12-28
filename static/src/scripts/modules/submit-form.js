@@ -43,8 +43,8 @@ const SubmitForm = {
       if (wordHint) {
         const words = plain ? plain.split(/\s+/).filter(Boolean).length : 0;
         const hint = wordHint.dataset.hint || '';
-        wordHint.textContent = words > 0 ? `${words} words · ${hint}` : hint;
-        wordHint.classList.toggle('is-complete', words >= 200);
+        wordHint.textContent = words > 0 ? `${words} ${words === 1 ? 'word' : 'words'}` : hint;
+        wordHint.classList.remove('is-complete');
       }
     };
 
