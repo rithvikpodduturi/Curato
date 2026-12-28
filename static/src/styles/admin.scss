@@ -39,6 +39,19 @@
 @import 'admin/_setup.scss';
 @import 'admin/_status.scss';
 
+.curato {
+  --curato--color--primary: #4f46e5;
+  --curato--color--black: #1d2327;
+  --curato--color--gray-dark: #50575e;
+  --curato--color--gray: #646970;
+  --curato--color--gray-light: #c3c4c7;
+  --curato--color--gray-lighter: #dcdcde;
+  --curato--color--gray-lightest: #f6f7f7;
+  --curato--color--white: #ffffff;
+  --curato--color--background: #f0f0f1;
+  --curato--color--section: #ffffff;
+}
+
 .toplevel_page_curato #wpcontent {
   padding-left: 0;
 }

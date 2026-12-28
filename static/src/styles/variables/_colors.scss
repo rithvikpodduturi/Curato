@@ -2,7 +2,6 @@
 ** Variables - Colors
 ** ----------------------------------------------------------------------------- */
 
-:root,
 html[data-theme='dark'] {
   color-scheme: dark;
 
@@ -71,9 +70,4 @@ html[data-theme='light'] {
   --curato--color--status-warning: #d97706;
   --curato--color--status-info: #2563eb;
   --curato--color--status-error: #dc2626;
-}
-
-body {
-  background-color: var(--curato--color--background);
-  color: var(--curato--color--black);
 }
