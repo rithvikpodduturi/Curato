@@ -61,43 +61,49 @@ $now_ts = current_time('timestamp');
                 <?php while ($featured_query->have_posts()) : $featured_query->the_post(); ?>
                     <?php
                     $pid       = get_the_ID();
-                    $tagline   = Curato\Extensions\Launches::get_tagline($pid, 95);
+                    $tagline   = Curato\Extensions\Launches::get_tagline($pid, 110);
                     $terms     = get_the_terms($pid, $collection_tax);
                     $cat_names = (!empty($terms) && !is_wp_error($terms))
-                        ? strtoupper(implode(' · ', array_slice(wp_list_pluck($terms, 'name'), 0, 2)))
+                        ? strtoupper(implode(' · ', array_map(function ($t) { return html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'); }, array_slice($terms, 0, 2))))
                         : __('FEATURED', 'curato');
                     $maker     = Curato\Extensions\Launches::get_maker($pid);
                     $verified  = !empty($maker['verified']);
                     $initial   = strtoupper(mb_substr(get_the_title(), 0, 1));
+                    $upvotes   = new Curato\Extensions\Upvotes($pid);
                     ?>
-                    <a href="<?php the_permalink(); ?>" class="c-ds-card c-ds-card--media">
-                        <div class="c-ds-card__media">
-                            <?php if (has_post_thumbnail()) : ?>
-                                <?php the_post_thumbnail('640x480'); ?>
-                            <?php endif; ?>
-                        </div>
-                        <div class="c-ds-card__body">
-                            <div class="c-ds-card__row">
-                                <span class="c-ds-card__icon<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
-                                    <?php if (has_post_thumbnail()) : ?>
-                                        <?php the_post_thumbnail('thumbnail'); ?>
-                                    <?php else : ?>
-                                        <?php echo esc_html($initial); ?>
-                                    <?php endif; ?>
-                                </span>
-                                <h2 class="c-ds-card__title"><?php the_title(); ?></h2>
-                                <?php if ($verified) : ?>
-                                    <span class="c-ds-card__verified" title="<?php esc_attr_e('Verified', 'curato'); ?>"><?php echo $verified_svg; ?></span>
+                    <article class="c-ds-card c-ds-card--media">
+                        <a href="<?php the_permalink(); ?>" class="c-ds-card__link">
+                            <div class="c-ds-card__media">
+                                <?php if (has_post_thumbnail()) : ?>
+                                    <?php the_post_thumbnail('640x480'); ?>
                                 <?php endif; ?>
                             </div>
-                            <?php if ($tagline !== '') : ?>
-                                <p class="c-ds-card__tagline"><?php echo esc_html($tagline); ?></p>
-                            <?php endif; ?>
-                        </div>
+                            <div class="c-ds-card__body">
+                                <div class="c-ds-card__row">
+                                    <span class="c-ds-card__icon<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
+                                        <?php if (has_post_thumbnail()) : ?>
+                                            <?php the_post_thumbnail('thumbnail'); ?>
+                                        <?php else : ?>
+                                            <?php echo esc_html($initial); ?>
+                                        <?php endif; ?>
+                                    </span>
+                                    <h2 class="c-ds-card__title"><?php the_title(); ?></h2>
+                                    <?php if ($verified) : ?>
+                                        <span class="c-ds-card__verified" title="<?php esc_attr_e('Verified', 'curato'); ?>"><?php echo $verified_svg; ?></span>
+                                    <?php endif; ?>
+                                </div>
+                                <?php if ($tagline !== '') : ?>
+                                    <p class="c-ds-card__tagline"><?php echo esc_html($tagline); ?></p>
+                                <?php endif; ?>
+                            </div>
+                        </a>
                         <div class="c-ds-card__foot">
                             <span class="c-ds-card__cats"><?php echo esc_html($cat_names); ?></span>
+                            <?php if (Curato\Helpers::is_feature_enabled('upvotes', 'resource')) : ?>
+                                <?php echo $upvotes->get_launch_button('toggle_upvote', 'c-upvote c-upvote--compact'); ?>
+                            <?php endif; ?>
                         </div>
-                    </a>
+                    </article>
                 <?php endwhile; wp_reset_postdata(); ?>
             </div>
         </div>
@@ -136,42 +142,45 @@ $now_ts = current_time('timestamp');
                     $tagline   = Curato\Extensions\Launches::get_tagline($pid, 110);
                     $terms     = get_the_terms($pid, $collection_tax);
                     $cat_names = (!empty($terms) && !is_wp_error($terms))
-                        ? strtoupper(implode(' · ', array_slice(wp_list_pluck($terms, 'name'), 0, 2)))
+                        ? strtoupper(implode(' · ', array_map(function ($t) { return html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'); }, array_slice($terms, 0, 2))))
                         : __('TOOL', 'curato');
                     $maker     = Curato\Extensions\Launches::get_maker($pid);
                     $verified  = !empty($maker['verified']);
                     $initial   = strtoupper(mb_substr(get_the_title(), 0, 1));
                     $is_new    = ($now_ts - get_the_time('U', $pid)) <= (14 * DAY_IN_SECONDS);
-                    $votes     = (new Curato\Extensions\Upvotes($pid))->get_formatted_count();
+                    $upvotes   = new Curato\Extensions\Upvotes($pid);
                     ?>
-                    <a href="<?php the_permalink(); ?>" class="c-ds-card">
-                        <div class="c-ds-card__body">
-                            <div class="c-ds-card__row">
-                                <span class="c-ds-card__icon c-ds-card__icon--lg<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
-                                    <?php if (has_post_thumbnail()) : ?>
-                                        <?php the_post_thumbnail('thumbnail'); ?>
-                                    <?php else : ?>
-                                        <?php echo esc_html($initial); ?>
+                    <article class="c-ds-card">
+                        <a href="<?php the_permalink(); ?>" class="c-ds-card__link">
+                            <div class="c-ds-card__body">
+                                <div class="c-ds-card__row">
+                                    <span class="c-ds-card__icon c-ds-card__icon--lg<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
+                                        <?php if (has_post_thumbnail()) : ?>
+                                            <?php the_post_thumbnail('thumbnail'); ?>
+                                        <?php else : ?>
+                                            <?php echo esc_html($initial); ?>
+                                        <?php endif; ?>
+                                    </span>
+                                    <h3 class="c-ds-card__title"><?php the_title(); ?></h3>
+                                    <?php if ($verified) : ?>
+                                        <span class="c-ds-card__verified" title="<?php esc_attr_e('Verified', 'curato'); ?>"><?php echo $verified_svg; ?></span>
                                     <?php endif; ?>
-                                </span>
-                                <h3 class="c-ds-card__title"><?php the_title(); ?></h3>
-                                <?php if ($verified) : ?>
-                                    <span class="c-ds-card__verified" title="<?php esc_attr_e('Verified', 'curato'); ?>"><?php echo $verified_svg; ?></span>
+                                    <?php if ($is_new) : ?>
+                                        <span class="c-ds-card__new" style="margin-left:auto;"><?php esc_html_e('New', 'curato'); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                                <?php if ($tagline !== '') : ?>
+                                    <p class="c-ds-card__tagline"><?php echo esc_html($tagline); ?></p>
                                 <?php endif; ?>
                             </div>
-                            <?php if ($tagline !== '') : ?>
-                                <p class="c-ds-card__tagline"><?php echo esc_html($tagline); ?></p>
-                            <?php endif; ?>
-                        </div>
+                        </a>
                         <div class="c-ds-card__foot">
                             <span class="c-ds-card__cats"><?php echo esc_html($cat_names); ?></span>
-                            <?php if ($is_new) : ?>
-                                <span class="c-ds-card__new"><?php esc_html_e('New', 'curato'); ?></span>
-                            <?php else : ?>
-                                <span class="c-ds-card__votes">▲ <?php echo esc_html($votes); ?></span>
+                            <?php if (Curato\Helpers::is_feature_enabled('upvotes', 'resource')) : ?>
+                                <?php echo $upvotes->get_launch_button('toggle_upvote', 'c-upvote c-upvote--compact'); ?>
                             <?php endif; ?>
                         </div>
-                    </a>
+                    </article>
                 <?php endwhile; wp_reset_postdata(); ?>
 
                 <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
