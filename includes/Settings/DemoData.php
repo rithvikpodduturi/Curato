@@ -6917,21 +6917,29 @@ https://www.youtube.com/live/g0kUJk-rJGc?si=3OfshPfPglv_zewe
                     <?php endif; ?>
                 </div>
 
+                <?php
+                $total_listings = count(self::get_demo_listings());
+                $total_cats     = count(self::get_demo_categories());
+                $total_tags     = count(self::get_demo_tags());
+                $total_posts    = count(self::get_demo_posts());
+                $total_images   = $total_listings + $total_posts;
+                ?>
+
                 <div class="curato__demo-stats">
                     <div class="curato__demo-stat">
-                        <strong><?php echo (int) $counts['listings']; ?> / 12</strong>
+                        <strong><?php echo (int) $counts['listings']; ?> / <?php echo (int) $total_listings; ?></strong>
                         <span><?php printf(esc_html__('Demo Listings (%s)', 'curato'), esc_html($resource_cpt)); ?></span>
                     </div>
                     <div class="curato__demo-stat">
-                        <strong><?php echo (int) $counts['categories']; ?> / 6</strong>
+                        <strong><?php echo (int) $counts['categories']; ?> / <?php echo (int) $total_cats; ?></strong>
                         <span><?php printf(esc_html__('Categories (%s)', 'curato'), esc_html($collection_tax)); ?></span>
                     </div>
                     <div class="curato__demo-stat">
-                        <strong><?php echo (int) $counts['tags']; ?> / 6</strong>
+                        <strong><?php echo (int) $counts['tags']; ?> / <?php echo (int) $total_tags; ?></strong>
                         <span><?php printf(esc_html__('Tags (%s)', 'curato'), esc_html($tag_tax)); ?></span>
                     </div>
                     <div class="curato__demo-stat">
-                        <strong><?php echo (int) $counts['posts']; ?> / 3</strong>
+                        <strong><?php echo (int) $counts['posts']; ?> / <?php echo (int) $total_posts; ?></strong>
                         <span><?php esc_html_e('Blog Posts', 'curato'); ?></span>
                     </div>
                 </div>
@@ -6945,10 +6953,10 @@ https://www.youtube.com/live/g0kUJk-rJGc?si=3OfshPfPglv_zewe
 
                         <h3><?php esc_html_e('What will be imported', 'curato'); ?></h3>
                         <ul class="curato__demo-list">
-                            <li><?php esc_html_e('12 curated product listings staggered across Today, This Week, This Month & All Time', 'curato'); ?></li>
-                            <li><?php esc_html_e('6 categories & 6 tags matching your active directory configuration', 'curato'); ?></li>
+                            <li><?php printf(esc_html__('%d curated product listings staggered across Today, This Week, This Month & All Time', 'curato'), (int) $total_listings); ?></li>
+                            <li><?php printf(esc_html__('%d categories & %d tags matching your active directory configuration', 'curato'), (int) $total_cats, (int) $total_tags); ?></li>
                             <li><?php esc_html_e('Upvotes, view counts, 5-star ratings, pricing badges, taglines & Maker badges', 'curato'); ?></li>
-                            <li><?php esc_html_e('15 crisp local cover images (zero external downloads required)', 'curato'); ?></li>
+                            <li><?php printf(esc_html__('%d crisp local cover images (zero external downloads required)', 'curato'), (int) $total_images); ?></li>
                         </ul>
 
                         <div class="curato__demo-checks">
