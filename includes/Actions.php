@@ -34,6 +34,10 @@ class Actions
         // Upvotes
         add_action('wp_ajax_curato_toggle_upvote', [$this, 'toggle_upvote']);
         add_action('wp_ajax_nopriv_curato_toggle_upvote', [$this, 'toggle_upvote']);
+
+        // Explore directory live filter + pagination
+        add_action('wp_ajax_curato_explore_directory', [$this, 'explore_directory']);
+        add_action('wp_ajax_nopriv_curato_explore_directory', [$this, 'explore_directory']);
     }
 
     /**
@@ -126,5 +130,152 @@ class Actions
 
         $upvotes = new Extensions\Upvotes($_REQUEST['actionPostId']);
         $upvotes->process();
+    }
+
+    /**
+     * Live filter, search, sort, and paginate directory listings for Explore Directory section
+     */
+    public static function explore_directory()
+    {
+        $search   = isset($_REQUEST['search']) ? sanitize_text_field(wp_unslash($_REQUEST['search'])) : '';
+        $category = isset($_REQUEST['category']) ? sanitize_title(wp_unslash($_REQUEST['category'])) : '';
+        $sort     = isset($_REQUEST['sort']) ? sanitize_key(wp_unslash($_REQUEST['sort'])) : 'upvoted';
+        $paged    = isset($_REQUEST['paged']) ? max(1, absint($_REQUEST['paged'])) : 1;
+        $per_page = isset($_REQUEST['per_page']) ? min(24, max(3, absint($_REQUEST['per_page']))) : 9;
+
+        $args = [
+            'posts_per_page' => $per_page,
+            'paged'          => $paged,
+            'no_found_rows'  => false,
+        ];
+
+        if ($search !== '') {
+            $args['s'] = $search;
+        }
+
+        if ($category !== '' && $category !== 'all') {
+            $args['tax_query'] = [
+                [
+                    'taxonomy' => Helpers::get_collection_taxonomy(),
+                    'field'    => 'slug',
+                    'terms'    => $category,
+                ],
+            ];
+        }
+
+        if ($sort === 'featured') {
+            $args['meta_query'] = [
+                [
+                    'key'     => Extensions\Launches::META_IS_FEATURED,
+                    'value'   => ['1', 'on'],
+                    'compare' => 'IN',
+                ],
+            ];
+            $args['orderby'] = 'date';
+            $args['order']   = 'DESC';
+        } elseif ($sort === 'rated' && class_exists('Curato\\Addons\\Ratings\\Ratings')) {
+            $args['meta_query'] = [
+                'relation' => 'OR',
+                'has_rating' => [
+                    'key'     => \Curato\Addons\Ratings\Ratings::$db_key_average,
+                    'compare' => 'EXISTS',
+                    'type'    => 'DECIMAL(4,2)',
+                ],
+                'no_rating' => [
+                    'key'     => \Curato\Addons\Ratings\Ratings::$db_key_average,
+                    'compare' => 'NOT EXISTS',
+                ],
+            ];
+            $args['orderby'] = [
+                'has_rating' => 'DESC',
+                'date'       => 'DESC',
+            ];
+        } elseif ($sort === 'newest') {
+            $args['orderby'] = 'date';
+            $args['order']   = 'DESC';
+        } else {
+            $args['meta_query'] = [
+                'relation' => 'OR',
+                'has_upvotes' => [
+                    'key'     => Extensions\Upvotes::$db_key_count,
+                    'compare' => 'EXISTS',
+                    'type'    => 'NUMERIC',
+                ],
+                'no_upvotes' => [
+                    'key'     => Extensions\Upvotes::$db_key_count,
+                    'compare' => 'NOT EXISTS',
+                ],
+            ];
+            $args['orderby'] = [
+                'has_upvotes' => 'DESC',
+                'date'        => 'DESC',
+            ];
+        }
+
+        $query = Query::get_resources($args);
+
+        $html = '';
+        if ($query->have_posts()) {
+            while ($query->have_posts()) : $query->the_post();
+                $html .= Helpers::get_template_part('home/partials/explore-card', [], false);
+            endwhile;
+            wp_reset_postdata();
+        } else {
+            $html = '<div class="c-explore-empty"><p>' . esc_html__('No tools matched your filters. Try clearing your search or switching categories.', 'curato') . '</p></div>';
+        }
+
+        $total       = (int) $query->found_posts;
+        $total_pages = max(1, (int) $query->max_num_pages);
+        $start       = $total > 0 ? (($paged - 1) * $per_page) + 1 : 0;
+        $end         = $total > 0 ? min($total, $paged * $per_page) : 0;
+        $summary     = $total > 0
+            ? sprintf(__('%1$d–%2$d of %3$d tools', 'curato'), $start, $end, $total)
+            : __('0 tools', 'curato');
+
+        wp_send_json_success([
+            'html'       => $html,
+            'pagination' => self::render_explore_pagination($paged, $total_pages),
+            'summary'    => $summary,
+            'total'      => $total,
+        ]);
+    }
+
+    /**
+     * Render compact pagination buttons for Explore Directory
+     *
+     * @param int $current
+     * @param int $total_pages
+     * @return string
+     */
+    public static function render_explore_pagination($current, $total_pages)
+    {
+        if ($total_pages <= 1) {
+            return '';
+        }
+
+        $out = '<div class="c-explore-pagination">';
+        $out .= '<button type="button" class="c-explore-page" data-explore-page="' . max(1, $current - 1) . '"' . ($current <= 1 ? ' disabled' : '') . '>' . esc_html__('Prev', 'curato') . '</button>';
+
+        $pages = [];
+        for ($i = 1; $i <= $total_pages; $i++) {
+            if ($i === 1 || $i === $total_pages || abs($i - $current) <= 1) {
+                $pages[] = $i;
+            }
+        }
+
+        $prev_p = 0;
+        foreach ($pages as $p) {
+            if ($prev_p && $p - $prev_p > 1) {
+                $out .= '<span class="c-explore-ellipsis">…</span>';
+            }
+            $active = ($p === $current) ? ' is-active' : '';
+            $out .= '<button type="button" class="c-explore-page' . $active . '" data-explore-page="' . (int) $p . '">' . (int) $p . '</button>';
+            $prev_p = $p;
+        }
+
+        $out .= '<button type="button" class="c-explore-page" data-explore-page="' . min($total_pages, $current + 1) . '"' . ($current >= $total_pages ? ' disabled' : '') . '>' . esc_html__('Next', 'curato') . '</button>';
+        $out .= '</div>';
+
+        return $out;
     }
 }

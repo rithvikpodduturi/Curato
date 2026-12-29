@@ -138,98 +138,273 @@ $now_ts = current_time('timestamp');
     </section>
 <?php endif; ?>
 
-<?php if ($all_query->have_posts() && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
+<?php
+$latest_table_query = Curato\Query::get_resources([
+    'posts_per_page' => 5,
+    'post__not_in'   => $sponsored_ids,
+    'orderby'        => 'date',
+    'order'          => 'DESC',
+]);
+
+$all_cats = get_terms([
+    'taxonomy'   => $collection_tax,
+    'hide_empty' => true,
+    'orderby'    => 'count',
+    'order'      => 'DESC',
+    'number'     => 16,
+]);
+$all_cats = is_wp_error($all_cats) ? [] : $all_cats;
+$best_cats = array_slice($all_cats, 0, 6);
+
+$explore_per_page = 9;
+$explore_query    = Curato\Query::get_resources([
+    'posts_per_page' => $explore_per_page,
+    'paged'          => 1,
+    'no_found_rows'  => false,
+    'meta_query'     => [
+        'relation' => 'OR',
+        'has_upvotes' => [
+            'key'     => Curato\Extensions\Upvotes::$db_key_count,
+            'compare' => 'EXISTS',
+            'type'    => 'NUMERIC',
+        ],
+        'no_upvotes' => [
+            'key'     => Curato\Extensions\Upvotes::$db_key_count,
+            'compare' => 'NOT EXISTS',
+        ],
+    ],
+    'orderby' => [
+        'has_upvotes' => 'DESC',
+        'date'        => 'DESC',
+    ],
+]);
+$explore_total = (int) $explore_query->found_posts;
+$explore_pages = max(1, (int) $explore_query->max_num_pages);
+?>
+
+<?php if ($latest_table_query->have_posts() && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
     <section class="c-ds-section c-ds-section--tight">
         <div class="l-container">
             <div class="c-ds-head">
-                <h2 class="c-ds-head__title"><?php esc_html_e('All tools', 'curato'); ?></h2>
+                <h2 class="c-ds-head__title"><?php esc_html_e('Latest Tools', 'curato'); ?></h2>
                 <a href="<?php echo esc_url($archive_url); ?>" class="c-ds-head__link">
-                    <?php esc_html_e('Browse categories', 'curato'); ?> →
+                    <?php esc_html_e('Latest apps', 'curato'); ?> →
                 </a>
             </div>
 
-            <?php if (!empty($categories)) : ?>
-                <div class="c-ds-filters">
-                    <a href="<?php echo esc_url($archive_url); ?>" class="c-ds-chip is-active">
-                        <span><?php esc_html_e('All', 'curato'); ?></span>
-                        <span class="c-ds-chip__count"><?php echo (int) $total_live; ?></span>
-                    </a>
-                    <?php foreach ($categories as $cat) : ?>
-                        <a href="<?php echo esc_url(get_term_link($cat)); ?>" class="c-ds-chip">
-                            <span><?php echo esc_html($cat->name); ?></span>
-                            <span class="c-ds-chip__count"><?php echo (int) $cat->count; ?></span>
-                        </a>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+            <div class="c-compare-wrap">
+                <table class="c-compare-table">
+                    <thead>
+                        <tr>
+                            <th><?php esc_html_e('Tool', 'curato'); ?></th>
+                            <th><?php esc_html_e('Overview', 'curato'); ?></th>
+                            <th><?php esc_html_e('Pricing', 'curato'); ?></th>
+                            <th class="is-right"><?php esc_html_e('Score', 'curato'); ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php while ($latest_table_query->have_posts()) : $latest_table_query->the_post();
+                            $tid           = get_the_ID();
+                            $ttagline      = Curato\Extensions\Launches::get_tagline($tid, 95);
+                            $tpricing      = Curato\Helpers::get_theme_option('disable_resource_pricing') ? '' : Curato\Extensions\Launches::get_pricing($tid);
+                            $tpricing_lbl  = $tpricing ? Curato\Extensions\Launches::get_pricing_label($tpricing) : __('—', 'curato');
+                            $tinitial      = strtoupper(mb_substr(get_the_title($tid), 0, 1));
+                            $tupvotes      = (new Curato\Extensions\Upvotes($tid))->get_upvote_count();
+                            $trating       = (Curato\Helpers::is_feature_enabled('ratings', 'resource') && Curato\Helpers::is_addon_enabled('ratings'))
+                                ? Curato\Addons\Ratings\Helpers::get_post_rating($tid)
+                                : null;
+                            ?>
+                            <tr>
+                                <td class="c-compare-table__tool">
+                                    <a href="<?php the_permalink(); ?>" class="c-compare-table__link">
+                                        <span class="c-ds-card__icon<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
+                                            <?php if (has_post_thumbnail()) : ?>
+                                                <?php the_post_thumbnail('thumbnail'); ?>
+                                            <?php else : ?>
+                                                <?php echo esc_html($tinitial); ?>
+                                            <?php endif; ?>
+                                        </span>
+                                        <span class="c-compare-table__name"><?php the_title(); ?></span>
+                                    </a>
+                                </td>
+                                <td class="c-compare-table__desc"><?php echo esc_html($ttagline); ?></td>
+                                <td class="c-compare-table__pricing">
+                                    <?php if ($tpricing !== '') : ?>
+                                        <span class="c-badge c-badge--pricing c-badge--<?php echo esc_attr($tpricing); ?>"><?php echo esc_html($tpricing_lbl); ?></span>
+                                    <?php else : ?>
+                                        <span class="c-compare-table__muted">—</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="c-compare-table__score is-right">
+                                    <?php if (!empty($trating['average'])) : ?>
+                                        <span class="c-explore-rating"><span aria-hidden="true">★</span><strong><?php echo esc_html(number_format((float) $trating['average'], 1)); ?></strong></span>
+                                    <?php else : ?>
+                                        <span class="c-compare-table__votes">▲ <?php echo (int) $tupvotes; ?></span>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endwhile; wp_reset_postdata(); ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>
 
-            <div class="c-ds-grid">
-                <?php while ($all_query->have_posts()) : $all_query->the_post(); ?>
-                    <?php
-                    $pid       = get_the_ID();
-                    $tagline   = Curato\Extensions\Launches::get_tagline($pid, 110);
-                    $terms     = get_the_terms($pid, $collection_tax);
-                    $cat_names = (!empty($terms) && !is_wp_error($terms))
-                        ? strtoupper(implode(' · ', array_map(function ($t) { return html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'); }, array_slice($terms, 0, 2))))
-                        : __('TOOL', 'curato');
-                    $maker     = Curato\Extensions\Launches::get_maker($pid);
-                    $verified  = !empty($maker['verified']);
-                    $initial   = strtoupper(mb_substr(get_the_title(), 0, 1));
-                    $is_new    = ($now_ts - get_the_time('U', $pid)) <= (14 * DAY_IN_SECONDS);
-                    $upvotes   = new Curato\Extensions\Upvotes($pid);
+<?php if (!empty($all_cats) && !Curato\Helpers::get_theme_option('disable_homepage_collections')) : ?>
+    <section class="c-ds-section c-ds-section--tight">
+        <div class="l-container">
+            <div class="c-ds-head">
+                <h2 class="c-ds-head__title"><?php esc_html_e('Browse by Category', 'curato'); ?></h2>
+                <a href="<?php echo esc_url($archive_url); ?>" class="c-ds-head__link">
+                    <?php esc_html_e('All categories', 'curato'); ?> →
+                </a>
+            </div>
+
+            <div class="c-cat-grid">
+                <?php foreach ($all_cats as $cat) : ?>
+                    <a href="<?php echo esc_url(get_term_link($cat)); ?>" class="c-cat-pill">
+                        <span class="c-cat-pill__name"><?php echo esc_html($cat->name); ?></span>
+                        <span class="c-cat-pill__count"><?php echo (int) $cat->count; ?></span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>
+
+<?php if (!empty($best_cats) && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
+    <section class="c-ds-section c-ds-section--tight">
+        <div class="l-container">
+            <div class="c-ds-head">
+                <h2 class="c-ds-head__title"><?php esc_html_e('Best by Category', 'curato'); ?></h2>
+                <a href="<?php echo esc_url($archive_url); ?>" class="c-ds-head__link">
+                    <?php esc_html_e('All rankings', 'curato'); ?> →
+                </a>
+            </div>
+
+            <div class="c-best-grid">
+                <?php foreach ($best_cats as $bcat) :
+                    $cat_tools = Curato\Query::get_resources([
+                        'posts_per_page' => 3,
+                        'tax_query'      => [
+                            [
+                                'taxonomy' => $collection_tax,
+                                'field'    => 'term_id',
+                                'terms'    => $bcat->term_id,
+                            ],
+                        ],
+                        'meta_query'     => [
+                            'relation' => 'OR',
+                            'has_upvotes' => [
+                                'key'     => Curato\Extensions\Upvotes::$db_key_count,
+                                'compare' => 'EXISTS',
+                                'type'    => 'NUMERIC',
+                            ],
+                            'no_upvotes' => [
+                                'key'     => Curato\Extensions\Upvotes::$db_key_count,
+                                'compare' => 'NOT EXISTS',
+                            ],
+                        ],
+                        'orderby' => [
+                            'has_upvotes' => 'DESC',
+                            'date'        => 'DESC',
+                        ],
+                    ]);
+                    if (!$cat_tools->have_posts()) {
+                        continue;
+                    }
                     ?>
-                    <article class="c-ds-card">
-                        <a href="<?php the_permalink(); ?>" class="c-ds-card__link">
-                            <div class="c-ds-card__body">
-                                <div class="c-ds-card__row">
-                                    <span class="c-ds-card__icon c-ds-card__icon--lg<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
-                                        <?php if (has_post_thumbnail()) : ?>
-                                            <?php the_post_thumbnail('thumbnail'); ?>
-                                        <?php else : ?>
-                                            <?php echo esc_html($initial); ?>
-                                        <?php endif; ?>
-                                    </span>
-                                    <h3 class="c-ds-card__title"><?php the_title(); ?></h3>
-                                    <?php if ($verified) : ?>
-                                        <span class="c-ds-card__verified" title="<?php esc_attr_e('Verified', 'curato'); ?>"><?php echo $verified_svg; ?></span>
-                                    <?php endif; ?>
-                                    <?php if ($is_new) : ?>
-                                        <span class="c-ds-card__new" style="margin-left:auto;"><?php esc_html_e('New', 'curato'); ?></span>
-                                    <?php endif; ?>
-                                </div>
-                                <?php if ($tagline !== '') : ?>
-                                    <p class="c-ds-card__tagline"><?php echo esc_html($tagline); ?></p>
-                                <?php endif; ?>
-                            </div>
-                        </a>
-                        <div class="c-ds-card__foot">
-                            <span class="c-ds-card__cats"><?php echo esc_html($cat_names); ?></span>
-                            <?php if (Curato\Helpers::is_feature_enabled('upvotes', 'resource')) : ?>
-                                <?php echo $upvotes->get_launch_button('toggle_upvote', 'c-upvote c-upvote--compact'); ?>
-                            <?php endif; ?>
+                    <div class="c-best-card">
+                        <div class="c-best-card__head">
+                            <h3 class="c-best-card__title">
+                                <?php printf(esc_html__('Best %s', 'curato'), esc_html($bcat->name)); ?>
+                            </h3>
+                            <a href="<?php echo esc_url(get_term_link($bcat)); ?>" class="c-best-card__all" aria-label="<?php echo esc_attr($bcat->name); ?>">→</a>
                         </div>
-                    </article>
-                <?php endwhile; wp_reset_postdata(); ?>
+                        <ol class="c-best-card__list">
+                            <?php $r = 1; while ($cat_tools->have_posts()) : $cat_tools->the_post();
+                                $btid = get_the_ID();
+                                $binit = strtoupper(mb_substr(get_the_title($btid), 0, 1));
+                                ?>
+                                <li>
+                                    <a href="<?php the_permalink(); ?>" class="c-best-card__row">
+                                        <span class="c-best-card__rank"><?php echo (int) $r; ?></span>
+                                        <span class="c-best-card__icon<?php echo has_post_thumbnail() ? '' : ' c-ds-card__icon--fallback'; ?>">
+                                            <?php if (has_post_thumbnail()) : ?>
+                                                <?php the_post_thumbnail('thumbnail'); ?>
+                                            <?php else : ?>
+                                                <?php echo esc_html($binit); ?>
+                                            <?php endif; ?>
+                                        </span>
+                                        <span class="c-best-card__name"><?php the_title(); ?></span>
+                                        <span class="c-best-card__arrow" aria-hidden="true">→</span>
+                                    </a>
+                                </li>
+                            <?php $r++; endwhile; wp_reset_postdata(); ?>
+                        </ol>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>
 
-                <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
-                    <a href="<?php echo esc_url($submit_url); ?>" class="c-ds-card c-ds-card--cta">
-                        <div class="c-ds-card__body">
-                            <div class="c-ds-card__row">
-                                <span class="c-ds-card__icon c-ds-card__icon--lg">
-                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-                                </span>
-                                <h3 class="c-ds-card__title"><?php esc_html_e('Your tool here', 'curato'); ?></h3>
-                            </div>
-                            <p class="c-ds-card__tagline">
-                                <?php esc_html_e('Reach an engaged audience of makers, founders, and early adopters.', 'curato'); ?>
-                            </p>
-                            <span class="c-ds-card__cta-link"><?php esc_html_e('Submit your product →', 'curato'); ?></span>
-                        </div>
-                        <div class="c-ds-card__foot">
-                            <span class="c-ds-card__cats"><?php echo esc_html(strtoupper(get_bloginfo('name'))); ?></span>
-                        </div>
-                    </a>
-                <?php endif; ?>
+<?php if (!Curato\Helpers::get_theme_option('disable_homepage_posts')) : ?>
+    <?php Curato\Helpers::get_template_part('home/partials/latest-posts'); ?>
+<?php endif; ?>
+
+<?php if ($explore_query->have_posts() && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>
+    <section class="c-ds-section c-ds-section--tight" id="explore-directory" data-explore-root data-per-page="<?php echo (int) $explore_per_page; ?>">
+        <div class="l-container">
+            <div class="c-ds-head">
+                <h2 class="c-ds-head__title"><?php esc_html_e('Explore the Directory', 'curato'); ?></h2>
+                <a href="<?php echo esc_url($archive_url); ?>" class="c-ds-head__link">
+                    <?php esc_html_e('All tools', 'curato'); ?> →
+                </a>
+            </div>
+
+            <div class="c-explore-bar">
+                <div class="c-explore-bar__search">
+                    <svg class="c-explore-bar__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="search" class="c-explore-bar__input" placeholder="<?php esc_attr_e('Search tools...', 'curato'); ?>" data-explore-search aria-label="<?php esc_attr_e('Search tools', 'curato'); ?>" />
+                </div>
+
+                <div class="c-explore-bar__controls">
+                    <select class="c-explore-bar__select" data-explore-category aria-label="<?php esc_attr_e('Filter by category', 'curato'); ?>">
+                        <option value="all"><?php esc_html_e('All categories', 'curato'); ?></option>
+                        <?php foreach ($all_cats as $ecat) : ?>
+                            <option value="<?php echo esc_attr($ecat->slug); ?>">
+                                <?php echo esc_html($ecat->name); ?> (<?php echo (int) $ecat->count; ?>)
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+
+                    <select class="c-explore-bar__select" data-explore-sort aria-label="<?php esc_attr_e('Sort tools', 'curato'); ?>">
+                        <option value="upvoted"><?php esc_html_e('Most Upvoted', 'curato'); ?></option>
+                        <?php if (Curato\Helpers::is_addon_enabled('ratings')) : ?>
+                            <option value="rated"><?php esc_html_e('Top Rated', 'curato'); ?></option>
+                        <?php endif; ?>
+                        <option value="featured"><?php esc_html_e('Featured', 'curato'); ?></option>
+                        <option value="newest"><?php esc_html_e('Newest', 'curato'); ?></option>
+                    </select>
+
+                    <span class="c-explore-bar__count" data-explore-summary>
+                        <?php printf(esc_html__('%1$d–%2$d of %3$d tools', 'curato'), 1, min($explore_per_page, $explore_total), $explore_total); ?>
+                    </span>
+                </div>
+            </div>
+
+            <div class="c-ds-grid c-explore-grid" data-explore-grid>
+                <?php while ($explore_query->have_posts()) : $explore_query->the_post(); ?>
+                    <?php Curato\Helpers::get_template_part('home/partials/explore-card'); ?>
+                <?php endwhile; wp_reset_postdata(); ?>
+            </div>
+
+            <div data-explore-pagination>
+                <?php echo Curato\Actions::render_explore_pagination(1, $explore_pages); ?>
             </div>
         </div>
     </section>
@@ -238,40 +413,18 @@ $now_ts = current_time('timestamp');
 <?php if (!Curato\Helpers::get_theme_option('disable_submissions')) : ?>
     <section class="c-ds-section c-ds-section--tight">
         <div class="l-container">
-            <div class="c-ds-bento-cta">
-                <div class="c-ds-bento-cta__copy">
-                    <span class="c-ds-bento-cta__kicker"><?php esc_html_e('For Makers', 'curato'); ?></span>
-                    <h2 class="c-ds-bento-cta__title"><?php esc_html_e('Get discovered by builders looking for their next tool.', 'curato'); ?></h2>
-                    <p class="c-ds-bento-cta__desc">
-                        <?php esc_html_e('List your product in minutes, collect community upvotes, and keep your launch page updated as you ship.', 'curato'); ?>
-                    </p>
-                    <a href="<?php echo esc_url($submit_url); ?>" class="c-ds-btn c-ds-btn--primary c-ds-btn--always">
-                        <?php esc_html_e('Submit a tool', 'curato'); ?>
-                    </a>
-                </div>
-                <div class="c-ds-bento-cta__stats">
-                    <div class="c-ds-bento-cta__stat">
-                        <strong><?php echo esc_html(number_format_i18n($total_live)); ?></strong>
-                        <span><?php esc_html_e('Curated tools', 'curato'); ?></span>
-                    </div>
-                    <div class="c-ds-bento-cta__stat">
-                        <strong><?php echo esc_html(number_format_i18n($cat_total)); ?></strong>
-                        <span><?php esc_html_e('Categories', 'curato'); ?></span>
-                    </div>
-                    <div class="c-ds-bento-cta__stat">
-                        <strong>24h</strong>
-                        <span><?php esc_html_e('Review turnaround', 'curato'); ?></span>
-                    </div>
-                    <div class="c-ds-bento-cta__stat">
-                        <strong>100%</strong>
-                        <span><?php esc_html_e('Spam-protected', 'curato'); ?></span>
+            <div class="c-cta-banner">
+                <div class="c-cta-banner__left">
+                    <span class="c-cta-banner__icon" aria-hidden="true">✦</span>
+                    <div>
+                        <h2 class="c-cta-banner__title"><?php esc_html_e('Built a tool?', 'curato'); ?></h2>
+                        <p class="c-cta-banner__desc"><?php esc_html_e('Get a dedicated page for your product with screenshots, pricing, and a link to your site.', 'curato'); ?></p>
                     </div>
                 </div>
+                <a href="<?php echo esc_url($submit_url); ?>" class="c-ds-btn c-ds-btn--primary c-ds-btn--always">
+                    <?php esc_html_e('+ Submit Tool', 'curato'); ?>
+                </a>
             </div>
         </div>
     </section>
-<?php endif; ?>
-
-<?php if (!Curato\Helpers::get_theme_option('disable_homepage_posts')) : ?>
-    <?php Curato\Helpers::get_template_part('home/partials/latest-posts'); ?>
 <?php endif; ?>
