@@ -43,7 +43,7 @@ $is_sponsored        = !empty($is_sponsored) || (empty($rank) && Curato\Extensio
 
         <div class="c-launch__body">
             <div class="c-launch__headline">
-                <<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?> class="c-launch__title c-heading c-heading--h5">
+                <<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?> class="c-launch__title">
                     <?php the_title(); ?>
                 </<?php echo (is_front_page() || is_single()) ? 'h3' : 'h2'; ?>>
 

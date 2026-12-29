@@ -106,11 +106,15 @@ $grid-columns: (
 
 .c-tile__image {
   position: relative;
-  background-color: var(--curato--color--gray-light);
+  background-color: var(--curato--color--surface-2, var(--curato--color--gray-light));
   transition: opacity var(--curato--transition-duration);
 
   &:not([class*='c-media--']) {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
+  }
+
+  > img {
+    object-fit: contain !important;
   }
 
   > img,

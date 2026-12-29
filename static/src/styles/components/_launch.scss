@@ -211,6 +211,12 @@
   letter-spacing: -0.015em;
   color: var(--curato--color--black);
   line-height: 1.25;
+  word-break: normal;
+  overflow-wrap: break-word;
+
+  @media (max-width: 639px) {
+    font-size: 1.5rem;
+  }
 }
 
 .c-launch__tagline {
