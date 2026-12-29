@@ -150,11 +150,11 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
                         <?php if (has_post_thumbnail() && Curato\Helpers::is_feature_enabled('single_thumbs', 'resource')) : ?>
                             <?php if (!empty($primary_website)) : ?>
                                 <a href="<?php echo esc_url(Curato\Helpers::render_external_link($primary_website)); ?>" class="c-product__preview" target="_blank" <?php echo Curato\Helpers::get_theme_option('disable_nofollow') ? '' : 'rel="nofollow"'; ?>>
-                                    <?php the_post_thumbnail('1280x960'); ?>
+                                    <?php the_post_thumbnail('large'); ?>
                                 </a>
                             <?php else : ?>
                                 <div class="c-product__preview">
-                                    <?php the_post_thumbnail('1280x960'); ?>
+                                    <?php the_post_thumbnail('large'); ?>
                                 </div>
                             <?php endif; ?>
                         <?php endif; ?>
@@ -290,7 +290,7 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
 
                 <?php if (has_post_thumbnail() && Curato\Helpers::is_feature_enabled('single_thumbs', 'resource')) : ?>
                     <?php $media_class = Curato\Helpers::class_name('c-media', Curato\Helpers::get_theme_option('resource_image_aspect_ratio')); ?>
-                    <a href="<?php the_permalink(); ?>" class="<?php echo esc_attr("c-resource__media $media_class"); ?>"><?php the_post_thumbnail('1280x960'); ?></a>
+                    <a href="<?php the_permalink(); ?>" class="<?php echo esc_attr("c-resource__media $media_class"); ?>"><?php the_post_thumbnail('large'); ?></a>
                 <?php endif; ?>
             </article>
         </div>

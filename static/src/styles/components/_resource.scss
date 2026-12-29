@@ -164,15 +164,21 @@
 
 .c-product__icon {
   flex-shrink: 0;
-  width: 6.8rem;
-  height: 6.8rem;
-  border-radius: 1.6rem;
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 1.4rem;
   overflow: hidden;
   border: 1px solid var(--curato--color--border);
   background: var(--curato--color--surface, var(--curato--color--background));
   display: flex;
   align-items: center;
   justify-content: center;
+
+  @include bp(md) {
+    width: 6.8rem;
+    height: 6.8rem;
+    border-radius: 1.6rem;
+  }
 
   img {
     width: 100%;
@@ -204,18 +210,26 @@
 
 .c-product__title {
   margin: 0;
-  font-size: 2.6rem;
+  font-size: 2.2rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--curato--color--black);
+
+  @include bp(md) {
+    font-size: 2.6rem;
+  }
 }
 
 .c-product__tagline {
   margin: 0;
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   line-height: 1.45;
   color: var(--curato--color--gray-dark);
+
+  @include bp(md) {
+    font-size: 1.7rem;
+  }
 }
 
 .c-product__maker {
@@ -339,14 +353,13 @@
   border-radius: 1.4rem;
   overflow: hidden;
   border: 1px solid var(--curato--color--border);
-  background: var(--curato--color--surface, var(--curato--color--background));
+  background: var(--curato--color--surface-2, var(--curato--color--background));
 
   img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   &[href]:hover {

@@ -23,7 +23,7 @@ $is_featured    = in_array((string) get_post_meta($pid, Curato\Extensions\Launch
     <div class="c-ds-card__media c-explore-card__media">
         <a href="<?php the_permalink(); ?>" class="c-explore-card__media-link" aria-label="<?php echo esc_attr(get_the_title()); ?>">
             <?php if (has_post_thumbnail()) : ?>
-                <?php the_post_thumbnail('640x480'); ?>
+                <?php the_post_thumbnail('medium_large'); ?>
             <?php else : ?>
                 <span class="c-explore-card__placeholder" aria-hidden="true"><?php echo esc_html($initial); ?></span>
             <?php endif; ?>

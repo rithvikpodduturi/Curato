@@ -42,7 +42,7 @@ if ($is_sponsored) {
 
             <div class="c-tile__image <?php echo esc_attr($media_class); ?>">
                 <?php if (!$options['disable_thumbs'] && has_post_thumbnail()) : ?>
-                    <?php the_post_thumbnail('640x480'); ?>
+                    <?php the_post_thumbnail('medium_large'); ?>
                 <?php endif; ?>
 
                 <?php if ($is_sponsored) : ?>

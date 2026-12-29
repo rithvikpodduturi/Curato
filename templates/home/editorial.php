@@ -171,7 +171,7 @@ $verified_svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentCo
                             <a href="<?php the_permalink(); ?>" class="c-ds-card__link">
                                 <div class="c-ds-card__media">
                                     <?php if (has_post_thumbnail()) : ?>
-                                        <?php the_post_thumbnail('640x480'); ?>
+                                        <?php the_post_thumbnail('medium_large'); ?>
                                     <?php endif; ?>
                                 </div>
                                 <div class="c-ds-card__body">

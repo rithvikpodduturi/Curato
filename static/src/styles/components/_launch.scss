@@ -502,3 +502,39 @@
   gap: 1rem;
   margin-bottom: 2.4rem;
 }
+
+@media (max-width: 639px) {
+  .c-leaderboard__head {
+    padding: 1.6rem;
+    gap: 1.2rem;
+  }
+
+  .c-leaderboard__tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .c-launch {
+    padding: 1.2rem 1.4rem;
+    gap: 1rem;
+  }
+
+  .c-launch--embedded {
+    padding: 1.4rem;
+  }
+
+  .c-launch__main {
+    gap: 1rem;
+  }
+
+  .c-launch__rank {
+    width: 1.8rem;
+    font-size: 1.3rem;
+  }
+
+  .c-launch__media {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
