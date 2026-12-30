@@ -1,5 +1,7 @@
 const SubmitForm = {
   init(element = document) {
+    this.initEmbedCards(element);
+
     const forms = Array.from(element.querySelectorAll('[data-submit-form]'));
     forms.forEach((form) => {
       this.initCharCounters(form);
@@ -298,6 +300,77 @@ const SubmitForm = {
         if (fileImg) fileImg.src = '';
       });
     }
+  },
+
+  initEmbedCards(element = document) {
+    const cards = Array.from(element.querySelectorAll('[data-embed-card]'));
+    cards.forEach((card) => {
+      const copyBtn = card.querySelector('[data-copy-embed]');
+      const codeEl = card.querySelector('[data-embed-code]');
+      const verifyBtn = card.querySelector('[data-verify-backlink]');
+      const urlInput = card.querySelector('[data-verify-url]');
+      const statusEl = card.querySelector('[data-verify-status]');
+      const postId = card.dataset.postId || '';
+      const nonce = card.dataset.nonce || '';
+      const ajaxUrl = document.body.dataset.ajaxSource;
+
+      if (copyBtn && codeEl) {
+        copyBtn.addEventListener('click', () => {
+          const snippet = codeEl.textContent.trim();
+          if (!snippet || !navigator.clipboard) return;
+          navigator.clipboard.writeText(snippet).then(() => {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 1800);
+          });
+        });
+      }
+
+      if (verifyBtn && ajaxUrl) {
+        verifyBtn.addEventListener('click', async () => {
+          const url = urlInput ? urlInput.value.trim() : '';
+          const orig = verifyBtn.textContent;
+          verifyBtn.disabled = true;
+          verifyBtn.textContent = 'Verifying...';
+          if (statusEl) statusEl.hidden = true;
+
+          try {
+            const body = new URLSearchParams({
+              action: 'curato_verify_backlink',
+              post_id: postId,
+              url,
+              nonce,
+            });
+            const res = await fetch(ajaxUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+              body: body.toString(),
+              credentials: 'same-origin',
+            });
+            const json = await res.json();
+
+            if (statusEl) {
+              statusEl.textContent = (json && json.data && json.data.message)
+                ? json.data.message
+                : (typeof json.data === 'string' ? json.data : 'Verification complete.');
+              statusEl.dataset.state = (json && json.success) ? 'success' : 'error';
+              statusEl.hidden = false;
+            }
+          } catch (_err) {
+            if (statusEl) {
+              statusEl.textContent = 'Could not verify right now. Please try again.';
+              statusEl.dataset.state = 'error';
+              statusEl.hidden = false;
+            }
+          } finally {
+            verifyBtn.disabled = false;
+            verifyBtn.textContent = orig;
+          }
+        });
+      }
+    });
   },
 };
 

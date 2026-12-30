@@ -654,3 +654,278 @@
   align-items: center;
   gap: 1.2rem;
 }
+
+.c-submit-embed-wrap {
+  margin-top: 2.8rem;
+}
+
+/* Finish Your Listing + Embed Badge */
+.c-finish {
+  max-width: 104rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+}
+
+.c-finish__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.8rem;
+  align-items: start;
+
+  @include bp(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  &--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.c-finish__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.c-finish__tool {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.c-finish__icon {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--curato--color--border);
+  background: var(--curato--color--surface-2);
+  color: var(--curato--color--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.c-finish__tool-name {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--curato--color--black);
+}
+
+.c-finish__tool-domain {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--curato--color--gray);
+}
+
+.c-finish__title {
+  margin: 0;
+  font-size: clamp(2.8rem, 4vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--curato--color--black);
+}
+
+.c-finish__lead {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.6;
+  color: var(--curato--color--gray-dark);
+}
+
+.c-finish__status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.c-finish__status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: var(--curato--color--surface-2);
+  border: 1px solid var(--curato--color--border);
+  color: var(--curato--color--black);
+}
+
+.c-finish__tiers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.6rem;
+
+  @include bp(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.c-tier-card {
+  padding: 2.2rem;
+  border-radius: 1.6rem;
+  border: 1px solid var(--curato--color--border);
+  background: var(--curato--color--section);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  &--featured {
+    border-color: var(--curato--color--border-hover);
+  }
+}
+
+.c-tier-card__title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--curato--color--black);
+}
+
+.c-tier-card__price {
+  font-size: 3.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--curato--color--black);
+
+  span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--curato--color--gray);
+  }
+}
+
+.c-tier-card__desc {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  color: var(--curato--color--gray-dark);
+  flex: 1;
+}
+
+.c-tier-card__btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Embed Badge Card */
+.c-embed-card {
+  padding: 2.4rem;
+  border-radius: 1.6rem;
+  border: 1px solid var(--curato--color--border);
+  background: var(--curato--color--section);
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+
+  @media (max-width: 639px) {
+    padding: 1.8rem;
+  }
+}
+
+.c-embed-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--curato--color--black);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.c-embed-card__desc {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--curato--color--gray-dark);
+}
+
+.c-embed-card__verified {
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  background: color-mix(in srgb, #10b981 14%, transparent);
+  color: #10b981;
+  border: 1px solid color-mix(in srgb, #10b981 30%, transparent);
+}
+
+.c-embed-card__preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.c-embed-card__badge-wrap {
+  display: inline-flex;
+  border-radius: 1rem;
+  overflow: hidden;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.c-embed-card__code {
+  margin: 0;
+  padding: 1.4rem 1.6rem;
+  border-radius: 1rem;
+  border: 1px solid var(--curato--color--border);
+  background: var(--curato--color--surface-2);
+  color: var(--curato--color--gray-dark);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.c-embed-card__verify {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  .c-submit-form__input {
+    flex: 1 1 26rem;
+  }
+}
+
+.c-embed-card__status {
+  font-size: 1.35rem;
+  font-weight: 500;
+  padding: 1rem 1.4rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--curato--color--border);
+
+  &[data-state='success'] {
+    color: #10b981;
+    border-color: color-mix(in srgb, #10b981 35%, transparent);
+    background: color-mix(in srgb, #10b981 10%, transparent);
+  }
+
+  &[data-state='error'] {
+    color: var(--curato--color--status-error);
+    border-color: color-mix(in srgb, var(--curato--color--status-error) 35%, transparent);
+    background: color-mix(in srgb, var(--curato--color--status-error) 10%, transparent);
+  }
+}

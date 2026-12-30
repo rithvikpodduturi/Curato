@@ -352,12 +352,16 @@ class Submissions
                 if (get_post_status($result['post_id']) === 'publish') {
                     $message .= ' <a href="' . esc_url(get_permalink($result['post_id'])) . '">' . esc_html__('View Listing →', 'curato') . '</a>';
                 }
+                wp_send_json_success($message);
             } else {
-                $message = esc_html(Helpers::get_theme_option('submission_thanks'));
-            }
+                $message      = esc_html(Helpers::get_theme_option('submission_thanks'));
+                $redirect_url = add_query_arg('finish', (int) $result['post_id'], Helpers::get_submit_page_url());
 
-            // Return success message
-            wp_send_json_success($message);
+                wp_send_json_success([
+                    'message'      => $message,
+                    'redirect_url' => $redirect_url,
+                ]);
+            }
         } catch (\Exception $e) {
 
             // Return exception message

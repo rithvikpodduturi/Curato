@@ -229,6 +229,20 @@ class Directory extends Settings
         if (isset($_POST['curato_sponsored_listing_id'])) {
             update_option('curato_sponsored_listing_id', absint($_POST['curato_sponsored_listing_id']));
         }
+        foreach (['1', '2'] as $tier_num) {
+            if (isset($_POST["curato_tier_{$tier_num}_title"])) {
+                update_option("curato_tier_{$tier_num}_title", sanitize_text_field(wp_unslash($_POST["curato_tier_{$tier_num}_title"])));
+            }
+            if (isset($_POST["curato_tier_{$tier_num}_price"])) {
+                update_option("curato_tier_{$tier_num}_price", sanitize_text_field(wp_unslash($_POST["curato_tier_{$tier_num}_price"])));
+            }
+            if (isset($_POST["curato_tier_{$tier_num}_desc"])) {
+                update_option("curato_tier_{$tier_num}_desc", sanitize_text_field(wp_unslash($_POST["curato_tier_{$tier_num}_desc"])));
+            }
+            if (isset($_POST["curato_tier_{$tier_num}_url"])) {
+                update_option("curato_tier_{$tier_num}_url", esc_url_raw(wp_unslash($_POST["curato_tier_{$tier_num}_url"])));
+            }
+        }
 
         // Flush rewrite rules immediately so URLs work right away without visiting Permalinks
         $this->schedule_rewrite_flush();
@@ -591,6 +605,28 @@ class Directory extends Settings
                                 </select>
                             </td>
                         </tr>
+                    </table>
+                </div>
+
+                <div class="curato__card" style="margin-top:20px;">
+                    <h3><?php esc_html_e('Paid Launch Upgrades (Optional — No WooCommerce Needed)', 'curato'); ?></h3>
+                    <p class="description" style="margin-bottom:12px;">
+                        <?php esc_html_e('Optionally paste Stripe Payment Links (or WooCommerce checkout URLs) to show Featured/Review upgrade cards right after a maker submits a tool. Leave Checkout URLs blank to show only the free Embed Badge & Backlink Verifier.', 'curato'); ?>
+                    </p>
+                    <table class="form-table" role="presentation" style="margin-top:0;">
+                        <?php foreach (['1' => __('Tier 1 (e.g. Featured Launch)', 'curato'), '2' => __('Tier 2 (e.g. In-Depth Review)', 'curato')] as $t_num => $t_heading) : ?>
+                            <tr>
+                                <th scope="row"><?php echo esc_html($t_heading); ?></th>
+                                <td>
+                                    <div style="display:grid;grid-template-columns:1fr 120px;gap:8px;max-width:520px;margin-bottom:8px;">
+                                        <input type="text" name="curato_tier_<?php echo $t_num; ?>_title" value="<?php echo esc_attr(get_option("curato_tier_{$t_num}_title", '')); ?>" class="regular-text" placeholder="<?php echo $t_num === '1' ? 'Featured Launch' : 'In-Depth Review + Blog Feature'; ?>" />
+                                        <input type="text" name="curato_tier_<?php echo $t_num; ?>_price" value="<?php echo esc_attr(get_option("curato_tier_{$t_num}_price", '')); ?>" class="regular-text" placeholder="<?php echo $t_num === '1' ? '$149' : '$349'; ?>" />
+                                    </div>
+                                    <input type="text" name="curato_tier_<?php echo $t_num; ?>_desc" value="<?php echo esc_attr(get_option("curato_tier_{$t_num}_desc", '')); ?>" class="large-text" style="max-width:520px;margin-bottom:8px;display:block;" placeholder="<?php esc_attr_e('Short summary of what is included...', 'curato'); ?>" />
+                                    <input type="url" name="curato_tier_<?php echo $t_num; ?>_url" value="<?php echo esc_attr(get_option("curato_tier_{$t_num}_url", '')); ?>" class="large-text code" style="max-width:520px;display:block;" placeholder="https://buy.stripe.com/..." />
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
                     </table>
                 </div>
 

@@ -74,6 +74,103 @@ if ($stat_1_value === '' && $stat_2_value === '') {
     $stat_2_value = number_format_i18n($tax_count);
     $stat_2_label = __('Categories', 'curato');
 }
+
+$finish_post_id = isset($_GET['finish']) ? absint($_GET['finish']) : 0;
+if ($finish_post_id > 0 && get_post_type($finish_post_id) === Curato\Helpers::get_resource_post_type()) :
+    $can_view_finish = is_user_logged_in()
+        ? Curato\Helpers::can_user_edit_listing($finish_post_id)
+        : (bool) Curato\Helpers::get_theme_option('allow_guest_submissions', false);
+
+    if ($can_view_finish) :
+        $f_post       = get_post($finish_post_id);
+        $f_website    = Curato\Helpers::get_resource_website($finish_post_id);
+        $f_domain     = $f_website ? preg_replace('#^https?://(www\.)?#i', '', rtrim((string) $f_website, '/')) : '';
+        $f_domain     = $f_domain ? explode('/', $f_domain)[0] : '';
+        $f_status     = get_post_status($finish_post_id);
+        $f_status_lbl = $f_status === 'publish' ? __('Published', 'curato') : __('Pending Review', 'curato');
+        $f_initial    = strtoupper(mb_substr($f_post->post_title, 0, 1));
+        $tier_1_url   = trim((string) get_option('curato_tier_1_url', ''));
+        $tier_1_title = trim((string) get_option('curato_tier_1_title', '')) ?: __('Featured Launch', 'curato');
+        $tier_1_price = trim((string) get_option('curato_tier_1_price', '')) ?: '$149';
+        $tier_1_desc  = trim((string) get_option('curato_tier_1_desc', '')) ?: __('Priority editorial review, Featured badge, and homepage spotlight visibility.', 'curato');
+        $tier_2_url   = trim((string) get_option('curato_tier_2_url', ''));
+        $tier_2_title = trim((string) get_option('curato_tier_2_title', '')) ?: __('In-Depth Review + Blog Feature', 'curato');
+        $tier_2_price = trim((string) get_option('curato_tier_2_price', '')) ?: '$349';
+        $tier_2_desc  = trim((string) get_option('curato_tier_2_desc', '')) ?: __('Everything in Featured Launch plus a dedicated review article and pinned category placement.', 'curato');
+        $has_tiers    = ($tier_1_url !== '' || $tier_2_url !== '');
+        ?>
+        <div class="c-finish">
+            <div class="c-finish__grid<?php echo $has_tiers ? '' : ' c-finish__grid--single'; ?>">
+                <div class="c-finish__summary">
+                    <div class="c-finish__tool">
+                        <span class="c-finish__icon">
+                            <?php if (has_post_thumbnail($finish_post_id)) : ?>
+                                <?php echo get_the_post_thumbnail($finish_post_id, 'thumbnail'); ?>
+                            <?php else : ?>
+                                <?php echo esc_html($f_initial); ?>
+                            <?php endif; ?>
+                        </span>
+                        <div>
+                            <strong class="c-finish__tool-name"><?php echo esc_html($f_post->post_title); ?></strong>
+                            <?php if ($f_domain !== '') : ?>
+                                <span class="c-finish__tool-domain"><?php echo esc_html($f_domain); ?></span>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <h1 class="c-finish__title"><?php esc_html_e('Finish your listing.', 'curato'); ?></h1>
+                    <p class="c-finish__lead">
+                        <?php esc_html_e('Your tool has been submitted. Grab your embed badge below to verify your backlink or manage your listing anytime.', 'curato'); ?>
+                    </p>
+
+                    <div class="c-finish__status-row">
+                        <span class="c-finish__status-pill"><?php printf(esc_html__('Status: %s', 'curato'), esc_html($f_status_lbl)); ?></span>
+                        <?php if ($f_status === 'publish') : ?>
+                            <a href="<?php echo esc_url(get_permalink($finish_post_id)); ?>" class="c-ds-btn c-ds-btn--outline c-ds-btn--always"><?php esc_html_e('View Listing →', 'curato'); ?></a>
+                        <?php endif; ?>
+                        <?php if (Curato\Helpers::can_user_edit_listing($finish_post_id)) : ?>
+                            <a href="<?php echo esc_url(Curato\Helpers::get_edit_listing_url($finish_post_id)); ?>" class="c-ds-btn c-ds-btn--outline c-ds-btn--always"><?php esc_html_e('Edit Listing', 'curato'); ?></a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <?php if ($has_tiers) : ?>
+                    <div class="c-finish__tiers">
+                        <?php if ($tier_1_url !== '') : ?>
+                            <div class="c-tier-card">
+                                <h2 class="c-tier-card__title"><?php echo esc_html($tier_1_title); ?></h2>
+                                <div class="c-tier-card__price"><?php echo esc_html($tier_1_price); ?> <span>USD</span></div>
+                                <p class="c-tier-card__desc"><?php echo esc_html($tier_1_desc); ?></p>
+                                <a href="<?php echo esc_url(add_query_arg('client_reference_id', $finish_post_id, $tier_1_url)); ?>" target="_blank" rel="noopener" class="c-ds-btn c-ds-btn--outline c-ds-btn--always c-tier-card__btn">
+                                    <?php printf(esc_html__('Get %s →', 'curato'), esc_html($tier_1_title)); ?>
+                                </a>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if ($tier_2_url !== '') : ?>
+                            <div class="c-tier-card c-tier-card--featured">
+                                <h2 class="c-tier-card__title"><?php echo esc_html($tier_2_title); ?></h2>
+                                <div class="c-tier-card__price"><?php echo esc_html($tier_2_price); ?> <span>USD</span></div>
+                                <p class="c-tier-card__desc"><?php echo esc_html($tier_2_desc); ?></p>
+                                <a href="<?php echo esc_url(add_query_arg('client_reference_id', $finish_post_id, $tier_2_url)); ?>" target="_blank" rel="noopener" class="c-ds-btn c-ds-btn--primary c-ds-btn--always c-tier-card__btn">
+                                    <?php printf(esc_html__('Get %s →', 'curato'), esc_html($tier_2_title)); ?>
+                                </a>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <?php Curato\Helpers::get_template_part('sections/embed-badge', [
+                'post_id'    => $finish_post_id,
+                'heading'    => __('Prefer a free listing?', 'curato'),
+                'subheading' => sprintf(__('Keep a link to %s on your website and verify your backlink below.', 'curato'), get_bloginfo('name')),
+            ]); ?>
+        </div>
+        <?php
+        return;
+    endif;
+endif;
 ?>
 
 <div class="c-submit-page" data-submit-page>
@@ -353,6 +450,11 @@ if ($stat_1_value === '' && $stat_2_value === '') {
                     </div>
                 </div>
             </form>
+            <?php if ($is_edit && $edit_post) : ?>
+                <div class="c-submit-embed-wrap">
+                    <?php Curato\Helpers::get_template_part('sections/embed-badge', ['post_id' => $edit_post_id]); ?>
+                </div>
+            <?php endif; ?>
         <?php endif; ?>
     </div>
 

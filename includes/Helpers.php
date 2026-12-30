@@ -205,6 +205,35 @@ class Helpers
     }
 
     /**
+     * Get the SVG badge URL for a directory listing.
+     *
+     * @param int $post_id Listing post ID.
+     * @return string
+     */
+    public static function get_embed_badge_svg_url($post_id)
+    {
+        return add_query_arg('curato_badge', absint($post_id), home_url('/'));
+    }
+
+    /**
+     * Build the HTML embed snippet for a directory listing badge.
+     *
+     * @param int $post_id Listing post ID.
+     * @return string
+     */
+    public static function get_embed_badge_html($post_id)
+    {
+        $post_id   = absint($post_id);
+        $site_name = get_bloginfo('name');
+        $title     = get_the_title($post_id);
+        $link      = get_permalink($post_id) ?: home_url('/');
+        $svg_url   = self::get_embed_badge_svg_url($post_id);
+        $alt       = sprintf(__('%1$s on %2$s', 'curato'), $title, $site_name);
+
+        return '<a href="' . esc_url($link) . '" target="_blank" rel="noopener"><img src="' . esc_url($svg_url) . '" alt="' . esc_attr($alt) . '" width="230" height="54" /></a>';
+    }
+
+    /**
      * Available built-in homepage layouts
      *
      * @return array

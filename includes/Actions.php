@@ -38,6 +38,11 @@ class Actions
         // Explore directory live filter + pagination
         add_action('wp_ajax_curato_explore_directory', [$this, 'explore_directory']);
         add_action('wp_ajax_nopriv_curato_explore_directory', [$this, 'explore_directory']);
+
+        // Embed SVG badge & backlink verifier
+        add_action('template_redirect', [$this, 'maybe_render_embed_badge']);
+        add_action('wp_ajax_curato_verify_backlink', [$this, 'verify_backlink']);
+        add_action('wp_ajax_nopriv_curato_verify_backlink', [$this, 'verify_backlink']);
     }
 
     /**
@@ -277,5 +282,91 @@ class Actions
         $out .= '</div>';
 
         return $out;
+    }
+
+    /**
+     * Serve a crisp SVG embed badge when ?curato_badge=<post_id> is requested
+     */
+    public static function maybe_render_embed_badge()
+    {
+        if (!isset($_GET['curato_badge'])) {
+            return;
+        }
+
+        $post_id   = absint($_GET['curato_badge']);
+        $site_name = wp_strip_all_tags(get_bloginfo('name'));
+        $label     = mb_strimwidth($site_name, 0, 22, '…');
+        $subtitle  = sprintf(__('Featured on %s', 'curato'), $label);
+
+        status_header(200);
+        header('Content-Type: image/svg+xml; charset=utf-8');
+        header('Cache-Control: public, max-age=3600');
+        header('X-Content-Type-Options: nosniff');
+
+        echo '<?xml version="1.0" encoding="UTF-8"?>';
+        echo '<svg xmlns="http://www.w3.org/2000/svg" width="230" height="54" viewBox="0 0 230 54" role="img" aria-label="' . esc_attr($subtitle) . '">';
+        echo '<rect x="0.5" y="0.5" width="229" height="53" rx="10" fill="#ffffff" stroke="#e4e4e7"/>';
+        echo '<rect x="10" y="10" width="34" height="34" rx="8" fill="#09090b"/>';
+        echo '<path d="M27 18.5l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#facc15"/>';
+        echo '<text x="54" y="23" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#71717a">LISTED ON</text>';
+        echo '<text x="54" y="38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="700" fill="#09090b">' . esc_html($subtitle) . '</text>';
+        echo '</svg>';
+        exit;
+    }
+
+    /**
+     * Verify whether a submitted tool's website contains an active backlink to this site
+     */
+    public static function verify_backlink()
+    {
+        check_ajax_referer('curato_verify_backlink', 'nonce');
+
+        $post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $url     = isset($_POST['url']) ? esc_url_raw(wp_unslash($_POST['url'])) : '';
+
+        if (!$post_id || get_post_type($post_id) !== Helpers::get_resource_post_type()) {
+            wp_send_json_error(__('Invalid listing ID.', 'curato'));
+        }
+
+        if ($url === '') {
+            $url = Helpers::get_resource_website($post_id);
+        }
+
+        if ($url === '' || !wp_http_validate_url($url)) {
+            wp_send_json_error(__('Please enter a valid website URL to verify.', 'curato'));
+        }
+
+        $response = wp_remote_get($url, [
+            'timeout'    => 10,
+            'user-agent' => 'CuratoBacklinkVerifier/1.0 (+' . home_url('/') . ')',
+        ]);
+
+        if (is_wp_error($response)) {
+            wp_send_json_error(__('Could not reach that URL right now. Please check the URL and try again.', 'curato'));
+        }
+
+        $html      = (string) wp_remote_retrieve_body($response);
+        $site_host = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
+        $site_host = preg_replace('/^www\./i', '', $site_host);
+        $found     = false;
+
+        if ($html !== '' && $site_host !== '') {
+            $pattern = '#<a\b[^>]*href=["\'][^"\']*' . preg_quote($site_host, '#') . '[^"\']*["\'][^>]*>#i';
+            $found   = (bool) preg_match($pattern, $html);
+        }
+
+        if ($found) {
+            update_post_meta($post_id, '_curato_backlink_verified', '1');
+            update_post_meta($post_id, '_curato_backlink_url', $url);
+            wp_send_json_success([
+                'verified' => true,
+                'message'  => __('Backlink verified! Thank you for linking back.', 'curato'),
+            ]);
+        }
+
+        wp_send_json_error(sprintf(
+            __('Backlink to %s was not found on that page yet. Make sure you pasted the embed HTML and try again.', 'curato'),
+            $site_host
+        ));
     }
 }

@@ -119,14 +119,21 @@ const Actions = {
     submit_resource: (trigger, { success, data }, action) => {
       const element = trigger.querySelector(`[data-action-element=${action}]`);
       const message = trigger.querySelector(`[data-action-message=${action}]`);
+      const text = (data && typeof data === 'object' && data.message) ? data.message : data;
+      const redirectUrl = (data && typeof data === 'object' && data.redirect_url) ? data.redirect_url : '';
 
       if (message) {
         message.style.display = null;
         message.dataset.status = success ? 'success' : 'error';
-        message.innerHTML = data;
+        message.innerHTML = text;
 
         if (success) {
           element.style.display = 'none';
+          if (redirectUrl) {
+            setTimeout(() => {
+              window.location.href = redirectUrl;
+            }, 450);
+          }
         }
       }
     },
