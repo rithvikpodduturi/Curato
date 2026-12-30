@@ -216,13 +216,6 @@
   &[data-status='error'] {
     color: var(--curato--color--status-error);
   }
-
-  .c-popup & {
-    max-width: 60rem;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
 }
 
 .c-form__info {

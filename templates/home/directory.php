@@ -36,27 +36,7 @@ $featured_query = Curato\Query::get_resources([
     'order'   => 'DESC',
 ]);
 
-$featured_ids = $featured_query->have_posts() ? wp_list_pluck($featured_query->posts, 'ID') : [];
-$exclude_ids  = array_values(array_unique(array_merge($sponsored_ids, $featured_ids)));
-
-$all_query = Curato\Query::get_resources([
-    'posts_per_page' => 5,
-    'post__not_in'   => $exclude_ids,
-    'orderby'        => 'date',
-    'order'          => 'DESC',
-]);
-
-if (!$all_query->have_posts() && !empty($exclude_ids)) {
-    $all_query = Curato\Query::get_resources([
-        'posts_per_page' => 5,
-        'post__not_in'   => $sponsored_ids,
-        'orderby'        => 'date',
-        'order'          => 'DESC',
-    ]);
-}
-
 $verified_svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 2.1 3.1-.3.8 3 2.7 1.6-1.1 2.9 1.1 2.9-2.7 1.6-.8 3-3.1-.3L12 22l-2.4-2.1-3.1.3-.8-3L3 15.6l1.1-2.9L3 9.8l2.7-1.6.8-3 3.1.3L12 2zm-1.1 12.6l5-5-1.1-1.1-3.9 3.9-1.8-1.8-1.1 1.1 2.9 2.9z"/></svg>';
-$now_ts = current_time('timestamp');
 ?>
 
 <?php if ((!empty($sponsored_ids) || $featured_query->have_posts()) && !Curato\Helpers::get_theme_option('disable_homepage_listings')) : ?>

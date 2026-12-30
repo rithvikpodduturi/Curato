@@ -13,44 +13,6 @@
   grid-column: 1 / -1;
 }
 
-.c-entry__hero {
-  @include cover(rgba(0 0 0 / 0.5));
-
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  width: 100%;
-  min-height: 42rem;
-  max-height: 70rem;
-  overflow: hidden;
-
-  > img,
-  > svg,
-  > video {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    user-select: none;
-    pointer-events: none;
-  }
-}
-
-.c-entry__details {
-  position: relative;
-  z-index: var(--curato--layer--base);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 56.25vw;
-
-  &:not(:first-child) {
-    color: var(--curato--color--white);
-  }
-}
-
 .c-entry__image {
   @include align-full(true, true);
 

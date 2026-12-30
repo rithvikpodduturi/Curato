@@ -1,16 +1,16 @@
 {
   "theme": {
     "css": [
-      "css/theme.26e9ba42.css"
+      "css/theme.c550b38c.css"
     ],
     "js": [
-      "js/theme.c059d232.js"
+      "js/theme.125646c8.js"
     ],
     "dependencies": []
   },
   "admin": {
     "css": [
-      "css/admin.cb15217d.css"
+      "css/admin.f8121a14.css"
     ],
     "dependencies": []
   }
