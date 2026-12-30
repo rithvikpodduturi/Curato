@@ -251,5 +251,42 @@ class Setup
 
         // Customizer
         Customizer::register_sections();
+
+        // Allow /category/<term>/ to resolve directory categories when Category URL Slug is set to "category"
+        add_filter('request', [__CLASS__, 'resolve_category_slug_conflict']);
+    }
+
+    /**
+     * Resolve /category/<slug>/ requests to the directory collection taxonomy when
+     * the admin sets Category URL Slug to "category" (which otherwise collides with
+     * WordPress's built-in blog category rewrite rule).
+     *
+     * @param array $query_vars
+     * @return array
+     */
+    public static function resolve_category_slug_conflict($query_vars)
+    {
+        if (empty($query_vars['category_name'])) {
+            return $query_vars;
+        }
+
+        $collection_tax  = Helpers::get_collection_taxonomy();
+        $collection_base = (string) get_option('curato_collection_cpt_base', '');
+
+        if ($collection_base !== 'category' && $collection_tax !== 'category') {
+            return $query_vars;
+        }
+
+        $term_slug = sanitize_title(basename(trim((string) $query_vars['category_name'], '/')));
+        if ($term_slug === '') {
+            return $query_vars;
+        }
+
+        if (term_exists($term_slug, $collection_tax)) {
+            unset($query_vars['category_name']);
+            $query_vars[$collection_tax] = $term_slug;
+        }
+
+        return $query_vars;
     }
 }
