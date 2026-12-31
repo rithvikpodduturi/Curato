@@ -87,33 +87,34 @@ $sharing_on   = Curato\Helpers::is_feature_enabled('sharing', 'post');
     </div>
 </article>
 
-<script type="application/ld+json">
-{
-    "@context": "http://schema.org/",
-    "@type": "BlogPosting",
-    "headline": "<?php echo esc_attr(strip_tags(get_the_title())); ?>",
-    "image": {
-        "@type": "ImageObject",
-        "url": "<?php the_post_thumbnail_url('thumbnail'); ?>",
-        "width": <?php echo get_option('thumbnail_size_w'); ?>,
-        "height": <?php echo get_option('thumbnail_size_h'); ?>
-    },
-    "author": {
-        "@type": "Person",
-        "name": "<?php the_author(); ?>",
-        "url": "<?php the_author_meta('url'); ?>"
-    },
-    "publisher": {
-        "@type": "Organization",
-        "name": "<?php bloginfo('name'); ?>",
-        "logo": {
-            "@type": "ImageObject",
-            "url": "<?php echo Curato\Helpers::get_theme_option('logo'); ?>"
-        }
-    },
-    "datePublished": "<?php the_time('c'); ?>",
-    "dateModified": "<?php the_modified_time('c'); ?>",
-    "mainEntityOfPage": "<?php the_permalink(); ?>",
-    "articleBody": "<?php the_content(); ?>"
-}
-</script>
+<?php
+$schema = [
+    '@context' => 'https://schema.org',
+    '@type'    => 'BlogPosting',
+    'headline' => wp_strip_all_tags(get_the_title()),
+    'image'    => [
+        '@type'  => 'ImageObject',
+        'url'    => get_the_post_thumbnail_url(get_the_ID(), 'thumbnail') ?: '',
+        'width'  => (int) get_option('thumbnail_size_w'),
+        'height' => (int) get_option('thumbnail_size_h'),
+    ],
+    'author'   => [
+        '@type' => 'Person',
+        'name'  => get_the_author(),
+        'url'   => get_the_author_meta('url'),
+    ],
+    'publisher' => [
+        '@type' => 'Organization',
+        'name'  => get_bloginfo('name'),
+        'logo'  => [
+            '@type' => 'ImageObject',
+            'url'   => (string) Curato\Helpers::get_theme_option('logo'),
+        ],
+    ],
+    'datePublished'    => get_the_time('c'),
+    'dateModified'     => get_the_modified_time('c'),
+    'mainEntityOfPage' => get_permalink(),
+    'articleBody'      => trim(preg_replace('/\s+/', ' ', wp_strip_all_tags(get_post_field('post_content', get_the_ID())))),
+];
+?>
+<script type="application/ld+json"><?php echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
