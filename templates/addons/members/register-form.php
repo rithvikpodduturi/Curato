@@ -27,9 +27,9 @@
             <input type="password" name="password2" id="pass2" placeholder="<?php esc_attr_e('Confirm password', 'curato'); ?>*" required minlength="6" data-parsley-equalto="#pass1" class="c-form__input">
         </div>
 
-        <?php if (!empty(Curato\Helpers::get_theme_option('recaptcha_enabled')) && Curato\Helpers::get_theme_option('recaptcha_site_key')) : ?>
+        <?php if (Curato\Helpers::is_captcha_enabled_for('register')) : ?>
             <div class="c-form__field c-form__field--wide">
-                <div class="g-recaptcha" id="register-recaptcha"></div>
+                <?php Curato\Helpers::render_captcha_widget('register-recaptcha'); ?>
             </div>
         <?php endif; ?>
 

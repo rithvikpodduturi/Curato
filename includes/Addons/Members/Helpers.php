@@ -101,6 +101,8 @@ class Helpers
         $possible_alerts = [
             'logged_out',
             'registered',
+            'verification_sent',
+            'email_verified',
             'lost_password_sent',
             'password_changed',
             'profile_updated',
@@ -185,6 +187,12 @@ class Helpers
             case 'captcha':
                 return __('Please verify that you are not a robot.', 'curato');
 
+            case 'email_not_verified':
+                return __('Please verify your email address before signing in. Check your inbox for the verification link.', 'curato');
+
+            case 'invalid_verification_link':
+                return __('The email verification link is invalid or has already been used.', 'curato');
+
             case 'expiredkey':
             case 'invalidkey':
                 return __('The password reset link you used is not valid anymore.', 'curato');
@@ -224,6 +232,18 @@ class Helpers
                 return [
                     'type' => 'success',
                     'message' => __('You have successfully registered your account. You can login now.', 'curato'),
+                ];
+
+            case 'verification_sent':
+                return [
+                    'type' => 'success',
+                    'message' => __('Account created! We sent a verification link to your email address. Please verify your email before signing in.', 'curato'),
+                ];
+
+            case 'email_verified':
+                return [
+                    'type' => 'success',
+                    'message' => __('Your email address has been verified! You can sign in now.', 'curato'),
                 ];
 
             case 'lost_password_sent':

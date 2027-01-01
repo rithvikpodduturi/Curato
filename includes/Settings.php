@@ -7,6 +7,7 @@ use Curato\Settings\Addons;
 use Curato\Settings\Directory;
 use Curato\Settings\DemoData;
 use Curato\Settings\SetupGuide;
+use Curato\Settings\Security;
 
 /**
  * Custom settings pages for the theme
@@ -30,6 +31,7 @@ class Settings
         SetupGuide::get_instance()->init();
         DemoData::get_instance()->init();
         Directory::get_instance()->init();
+        Security::get_instance()->init();
         Faker::get_instance()->init();
         Addons::get_instance()->init();
     }

@@ -12,17 +12,23 @@
         <?php Curato\Helpers::get_template_part('addons/members/partials/alerts', ['alerts' => $alerts], true); ?>
 
         <div class="c-form__field c-form__field--wide">
-            <input type="text" name="log" placeholder="<?php esc_attr_e('Username or Email Address', 'chimpunk'); ?>*" required minlength="3" class="c-form__input">
+            <input type="text" name="log" placeholder="<?php esc_attr_e('Username or Email Address', 'curato'); ?>*" required minlength="3" class="c-form__input">
         </div>
 
         <div class="c-form__field c-form__field--wide">
-            <input type="password" name="pwd" placeholder="<?php esc_attr_e('Password', 'chimpunk'); ?>*" required class="c-form__input">
+            <input type="password" name="pwd" placeholder="<?php esc_attr_e('Password', 'curato'); ?>*" required class="c-form__input">
         </div>
+
+        <?php if (Curato\Helpers::is_captcha_enabled_for('login')) : ?>
+            <div class="c-form__field c-form__field--wide">
+                <?php Curato\Helpers::render_captcha_widget('login-captcha'); ?>
+            </div>
+        <?php endif; ?>
 
         <div class="c-form__field c-form__field--wide c-form__field--cta">
             <button type="submit" class="c-button c-button--primary-outline"><?php esc_html_e('Login', 'curato'); ?></button>
 
-            <label class="c-form__checkbox"><input type="checkbox" name="rememberme" value="forever"> <?php esc_attr_e('Remember me', 'chimpunk'); ?></label>
+            <label class="c-form__checkbox"><input type="checkbox" name="rememberme" value="forever"> <?php esc_attr_e('Remember me', 'curato'); ?></label>
         </div>
 
         <div class="c-form__field c-form__field--wide c-form__field--cta">
@@ -37,6 +43,7 @@
             <?php endif; ?>
         </div>
 
+        <input type="hidden" name="curato_login_form" value="1">
         <input type="hidden" name="redirect_to" value="<?php echo esc_url($redirect_to ?? ''); ?>">
     </form>
 <?php endif; ?>

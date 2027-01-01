@@ -25,6 +25,10 @@ class Actions
         add_action('login_form_rp', [$this, 'do_reset_password']);
         add_action('login_form_resetpass', [$this, 'do_reset_password']);
 
+        // Login CAPTCHA & Email Verification gates
+        add_filter('authenticate', [$this, 'verify_login_security'], 30, 3);
+        add_action('init', [$this, 'handle_email_verification']);
+
         // Custom user account handles
         add_action('wp_loaded', [$this, 'do_update_user']);
     }
@@ -44,14 +48,14 @@ class Actions
                 // Registration closed, display error
                 $redirect_url = add_query_arg('errors', 'closed', $redirect_url);
             } elseif (!$this->verify_recaptcha()) {
-                // Recaptcha check failed, display error
+                // Captcha check failed, display error
                 $redirect_url = add_query_arg('errors', 'captcha', $redirect_url);
             } else {
-                $username = $_POST['username'];
-                $email = $_POST['email'];
+                $username = isset($_POST['username']) ? sanitize_user(wp_unslash($_POST['username'])) : '';
+                $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
 
-                $password = esc_attr($_POST['password']);
-                $password2 = esc_attr($_POST['password2']);
+                $password = isset($_POST['password']) ? wp_unslash($_POST['password']) : '';
+                $password2 = isset($_POST['password2']) ? wp_unslash($_POST['password2']) : '';
 
                 if (empty($password) || ($password !== $password2)) {
                     // Password empty or don't match confirmation
@@ -66,7 +70,11 @@ class Actions
                     } else {
                         // Success, redirect to login page.
                         $redirect_url = Helpers::get_page_permalink('login');
-                        $redirect_url = add_query_arg('registered', true, $redirect_url);
+                        if (get_option('curato_require_email_verification')) {
+                            $redirect_url = add_query_arg('verification_sent', '1', $redirect_url);
+                        } else {
+                            $redirect_url = add_query_arg('registered', true, $redirect_url);
+                        }
 
                         // Rewrite rules
                         flush_rewrite_rules();
@@ -231,6 +239,13 @@ class Actions
             return $errors;
         }
 
+        do_action('register_post', $username, $email, $errors);
+        $errors = apply_filters('registration_errors', $errors, $username, $email);
+
+        if ($errors->has_errors()) {
+            return $errors;
+        }
+
         $user_data = [
             'user_email'    => $email,
             'user_login'    => $username,
@@ -238,9 +253,117 @@ class Actions
         ];
 
         $user_id = wp_insert_user($user_data);
-        // wp_new_user_notification( $user_id, $password );
+
+        if (!is_wp_error($user_id) && get_option('curato_require_email_verification')) {
+            update_user_meta($user_id, '_curato_email_verified', '0');
+            $this->send_verification_email($user_id);
+        }
 
         return $user_id;
+    }
+
+    /**
+     * Send email verification link to a newly registered user via wp_mail() (Brevo/SMTP compatible).
+     *
+     * @param int $user_id
+     * @return bool
+     */
+    private function send_verification_email($user_id)
+    {
+        $user = get_userdata($user_id);
+        if (!$user || empty($user->user_email)) {
+            return false;
+        }
+
+        $token = wp_generate_password(32, false, false);
+        update_user_meta($user_id, '_curato_email_verify_token', wp_hash_password($token));
+        update_user_meta($user_id, '_curato_email_verify_sent', time());
+
+        $verify_url = add_query_arg([
+            'curato_verify_email' => '1',
+            'user'                => $user_id,
+            'token'               => rawurlencode($token),
+        ], Helpers::get_page_permalink('login'));
+
+        $site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
+        $subject   = get_option('curato_verification_email_subject', '');
+        if (empty($subject)) {
+            $subject = sprintf(__('Verify your email address on %s', 'curato'), $site_name);
+        }
+
+        $message = sprintf(
+            "<p>%s</p><p>%s</p><p><a href=\"%s\" style=\"display:inline-block;padding:12px 22px;background:#ff6154;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;\">%s</a></p><p>%s<br><a href=\"%s\">%s</a></p>",
+            sprintf(esc_html__('Hi %s,', 'curato'), esc_html($user->user_login)),
+            sprintf(esc_html__('Thanks for signing up on %s! Please confirm your email address to activate your account:', 'curato'), esc_html($site_name)),
+            esc_url($verify_url),
+            esc_html__('Verify Email Address', 'curato'),
+            esc_html__('If the button above does not work, copy and paste this link into your browser:', 'curato'),
+            esc_url($verify_url),
+            esc_html($verify_url)
+        );
+
+        $headers = ['Content-Type: text/html; charset=UTF-8'];
+
+        return wp_mail($user->user_email, $subject, $message, $headers);
+    }
+
+    /**
+     * Handle email verification link clicks.
+     */
+    public function handle_email_verification()
+    {
+        if (empty($_GET['curato_verify_email'])) {
+            return;
+        }
+
+        $user_id = isset($_GET['user']) ? absint($_GET['user']) : 0;
+        $token   = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+        $login_url = Helpers::get_page_permalink('login');
+
+        if (!$user_id || $token === '') {
+            wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+            exit;
+        }
+
+        $stored_hash = get_user_meta($user_id, '_curato_email_verify_token', true);
+        if (empty($stored_hash) || !wp_check_password($token, $stored_hash, $user_id)) {
+            wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+            exit;
+        }
+
+        update_user_meta($user_id, '_curato_email_verified', '1');
+        delete_user_meta($user_id, '_curato_email_verify_token');
+
+        do_action('curato_user_email_verified', $user_id);
+
+        wp_safe_redirect(add_query_arg('email_verified', '1', $login_url));
+        exit;
+    }
+
+    /**
+     * Enforce CAPTCHA on frontend login form and block unverified accounts.
+     *
+     * @param \WP_User|\WP_Error|null $user
+     * @param string                  $username
+     * @param string                  $password
+     * @return \WP_User|\WP_Error|null
+     */
+    public function verify_login_security($user, $username, $password)
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['curato_login_form'])) {
+            if (!\Curato\Helpers::verify_captcha(null, 'login')) {
+                return new \WP_Error('captcha', Helpers::get_error_message('captcha'));
+            }
+        }
+
+        if ($user instanceof \WP_User && get_option('curato_require_email_verification')) {
+            $verified = get_user_meta($user->ID, '_curato_email_verified', true);
+            if ($verified === '0') {
+                return new \WP_Error('email_not_verified', Helpers::get_error_message('email_not_verified'));
+            }
+        }
+
+        return $user;
     }
 
     /**
@@ -285,17 +408,13 @@ class Actions
     }
 
     /**
-     * Checks that the reCAPTCHA parameter sent with the registration
+     * Checks that the CAPTCHA parameter sent with the registration
      * request is valid.
      *
      * @return bool True if the CAPTCHA is OK, otherwise false.
      */
     private function verify_recaptcha()
     {
-        if (isset($_REQUEST['g-recaptcha-response'])) {
-            return \Curato\Helpers::verify_recaptcha($_REQUEST['g-recaptcha-response']);
-        }
-
-        return true;
+        return \Curato\Helpers::verify_captcha(null, 'register');
     }
 }

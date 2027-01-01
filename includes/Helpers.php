@@ -400,54 +400,190 @@ class Helpers
     }
 
     /**
-     * Checks that the reCAPTCHA parameter sent with the registration
-     * request is valid.
+     * Get active CAPTCHA configuration (Cloudflare Turnstile or Google reCAPTCHA).
+     *
+     * @return array
+     */
+    public static function get_captcha_config()
+    {
+        $provider = get_option('curato_captcha_provider', '');
+
+        // Backwards compatibility with legacy Customizer reCAPTCHA setting
+        if ($provider === '' && self::get_theme_option('recaptcha_enabled')) {
+            $provider = 'recaptcha';
+        }
+
+        if ($provider === 'turnstile') {
+            return [
+                'provider'    => 'turnstile',
+                'site_key'    => (string) get_option('curato_turnstile_site_key', ''),
+                'secret_key'  => (string) get_option('curato_turnstile_secret_key', ''),
+                'theme'       => (string) get_option('curato_turnstile_theme', 'auto'),
+                'on_register' => (bool) get_option('curato_captcha_on_register', true),
+                'on_login'    => (bool) get_option('curato_captcha_on_login', false),
+                'on_submit'   => (bool) get_option('curato_captcha_on_submit', true),
+            ];
+        }
+
+        if ($provider === 'recaptcha') {
+            return [
+                'provider'    => 'recaptcha',
+                'site_key'    => (string) self::get_theme_option('recaptcha_site_key'),
+                'secret_key'  => (string) self::get_theme_option('recaptcha_secret_key'),
+                'theme'       => 'light',
+                'on_register' => (bool) get_option('curato_captcha_on_register', true),
+                'on_login'    => (bool) get_option('curato_captcha_on_login', false),
+                'on_submit'   => (bool) get_option('curato_captcha_on_submit', true),
+            ];
+        }
+
+        return [
+            'provider'    => 'none',
+            'site_key'    => '',
+            'secret_key'  => '',
+            'theme'       => 'auto',
+            'on_register' => false,
+            'on_login'    => false,
+            'on_submit'   => false,
+        ];
+    }
+
+    /**
+     * Check whether CAPTCHA is configured and enabled for a specific form context.
+     *
+     * @param string $context One of 'register', 'login', 'submit'.
+     * @return bool
+     */
+    public static function is_captcha_enabled_for($context = 'register')
+    {
+        $config = self::get_captcha_config();
+
+        if ($config['provider'] === 'none' || empty($config['site_key'])) {
+            return false;
+        }
+
+        $key = 'on_' . $context;
+
+        return !empty($config[$key]);
+    }
+
+    /**
+     * Output the CAPTCHA widget markup for the active provider.
+     *
+     * @param string $element_id Element ID for reCAPTCHA explicit rendering.
+     * @return void
+     */
+    public static function render_captcha_widget($element_id = 'curato-captcha')
+    {
+        $config = self::get_captcha_config();
+
+        if ($config['provider'] === 'none' || empty($config['site_key'])) {
+            return;
+        }
+
+        if ($config['provider'] === 'turnstile') {
+            printf(
+                '<div class="cf-turnstile" data-sitekey="%s" data-theme="%s"></div>',
+                esc_attr($config['site_key']),
+                esc_attr($config['theme'])
+            );
+            return;
+        }
+
+        printf('<div class="g-recaptcha" id="%s"></div>', esc_attr($element_id));
+    }
+
+    /**
+     * Verify CAPTCHA response token for Cloudflare Turnstile or Google reCAPTCHA.
+     *
+     * @param string|null $response Token from form submission.
+     * @param string      $context  Form context ('register', 'login', 'submit').
+     * @return bool
+     */
+    public static function verify_captcha($response = null, $context = 'register')
+    {
+        $config = self::get_captcha_config();
+
+        if ($context === 'submit' && is_user_logged_in()) {
+            return true;
+        }
+
+        if (!self::is_captcha_enabled_for($context)) {
+            return true;
+        }
+
+        if ($config['provider'] === 'turnstile') {
+            $token = $response !== null ? $response : (isset($_POST['cf-turnstile-response']) ? wp_unslash($_POST['cf-turnstile-response']) : '');
+            $token = trim((string) $token);
+
+            if ($token === '') {
+                return false;
+            }
+
+            if (empty($config['secret_key'])) {
+                return true;
+            }
+
+            $body = [
+                'secret'   => $config['secret_key'],
+                'response' => $token,
+            ];
+
+            if (!empty($_SERVER['REMOTE_ADDR'])) {
+                $body['remoteip'] = sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR']));
+            }
+
+            $remote_response = wp_remote_post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                'timeout' => 10,
+                'body'    => $body,
+            ]);
+
+            if (is_wp_error($remote_response) || wp_remote_retrieve_response_code($remote_response) !== 200) {
+                return false;
+            }
+
+            $decoded = json_decode(wp_remote_retrieve_body($remote_response));
+
+            return !empty($decoded->success);
+        }
+
+        // Google reCAPTCHA
+        $token = $response !== null ? $response : (isset($_POST['g-recaptcha-response']) ? wp_unslash($_POST['g-recaptcha-response']) : '');
+        $token = trim((string) $token);
+
+        if ($token === '') {
+            return false;
+        }
+
+        if (empty($config['secret_key'])) {
+            return true;
+        }
+
+        $remote_response = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', [
+            'timeout' => 10,
+            'body'    => [
+                'secret'   => $config['secret_key'],
+                'response' => $token,
+            ],
+        ]);
+
+        if (is_wp_error($remote_response) || wp_remote_retrieve_response_code($remote_response) !== 200) {
+            return false;
+        }
+
+        $decoded = json_decode(wp_remote_retrieve_body($remote_response));
+
+        return !empty($decoded->success);
+    }
+
+    /**
+     * Backwards-compatible wrapper for reCAPTCHA verification.
      *
      * @return bool True if the CAPTCHA is OK, otherwise false.
      */
     public static function verify_recaptcha($response)
     {
-        $enabled    = self::get_theme_option('recaptcha_enabled');
-        $site_key   = self::get_theme_option('recaptcha_site_key');
-        $secret_key = self::get_theme_option('recaptcha_secret_key');
-
-        // Verify if user is logged in
-        if (is_user_logged_in()) {
-            return true;
-        }
-
-        // Verify if recaptcha is disabled
-        if (!$enabled or !$site_key) {
-            return true;
-        }
-
-        if (!isset($response) or empty($response)) {
-            return false;
-        }
-
-        if ($secret_key) {
-            // Verify the captcha response from Google
-            $remote_response = wp_remote_post(
-                'https://www.google.com/recaptcha/api/siteverify',
-                [
-                    'body' => [
-                        'secret' => $secret_key,
-                        'response' => $response
-                    ]
-                ]
-            );
-
-            $success = false;
-
-            if ($remote_response && is_array($remote_response)) {
-                $decoded_response = json_decode($remote_response['body']);
-                $success = $decoded_response->success;
-            }
-
-            return $success;
-        }
-
-        return true;
+        return self::verify_captcha($response, 'submit');
     }
 
     /**

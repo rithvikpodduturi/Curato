@@ -171,10 +171,12 @@ class Assets
      */
     public static function enqueue_external_scripts()
     {
-        $enabled = Helpers::get_theme_option('recaptcha_enabled');
-        $site_key = Helpers::get_theme_option('recaptcha_site_key');
+        $captcha = Helpers::get_captcha_config();
 
-        if ($enabled && $site_key) {
+        if ($captcha['provider'] === 'turnstile' && !empty($captcha['site_key'])) {
+            wp_enqueue_script('curato-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', [], null, true);
+        } elseif ($captcha['provider'] === 'recaptcha' && !empty($captcha['site_key'])) {
+            $site_key = esc_js($captcha['site_key']);
             wp_enqueue_script('curato-recaptcha', '//google.com/recaptcha/api.js?onload=CaptchaCallback&render=explicit', false, null, true);
 
             wp_add_inline_script('curato-recaptcha', "
@@ -185,6 +187,10 @@ class Assets
 
 					if (document.getElementById('register-recaptcha')) {
 						grecaptcha.render('register-recaptcha', {'sitekey' : '$site_key'});
+					}
+
+					if (document.getElementById('login-captcha')) {
+						grecaptcha.render('login-captcha', {'sitekey' : '$site_key'});
 					}
 				};
 			");
@@ -222,8 +228,8 @@ class Assets
     {
         // add script handles to the array below
         $scripts = [
-            'defer' => ['curato-scripts'],
-            'async' => ['curato-recaptcha'],
+            'defer' => ['curato-scripts', 'curato-turnstile'],
+            'async' => ['curato-recaptcha', 'curato-turnstile'],
         ];
 
         if (in_array($handle, $scripts['defer'])) {
