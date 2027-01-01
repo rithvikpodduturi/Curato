@@ -355,6 +355,8 @@ class Actions
             $found   = (bool) preg_match($pattern, $html);
         }
 
+        update_post_meta($post_id, '_curato_backlink_checked_at', time());
+
         if ($found) {
             update_post_meta($post_id, '_curato_backlink_verified', '1');
             update_post_meta($post_id, '_curato_backlink_url', $url);
@@ -363,6 +365,8 @@ class Actions
                 'message'  => __('Backlink verified! Thank you for linking back.', 'curato'),
             ]);
         }
+
+        update_post_meta($post_id, '_curato_backlink_verified', '0');
 
         wp_send_json_error(sprintf(
             __('Backlink to %s was not found on that page yet. Make sure you pasted the embed HTML and try again.', 'curato'),

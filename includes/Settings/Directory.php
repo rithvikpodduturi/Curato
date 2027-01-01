@@ -57,6 +57,7 @@ class Directory extends Settings
     {
         add_action('admin_init', [$this, 'register_options']);
         add_action('admin_init', [$this, 'handle_connect_action']);
+        add_action('admin_init', [$this, 'register_admin_backlink_column']);
         add_action('init', [$this, 'maybe_flush_rewrites'], 99);
         add_filter('curato_settings_tabs', [$this, 'add_settings_tab']);
     }
@@ -659,6 +660,230 @@ class Directory extends Settings
         </script>
 <?php
         return ob_get_clean();
+    }
+
+    /**
+     * Register Backlink verification status column and filter on the directory post type list table
+     */
+    public function register_admin_backlink_column()
+    {
+        $post_type = \Curato\Helpers::get_resource_post_type();
+        if (empty($post_type)) {
+            return;
+        }
+
+        add_filter("manage_{$post_type}_posts_columns", [$this, 'add_backlink_column']);
+        add_action("manage_{$post_type}_posts_custom_column", [$this, 'render_backlink_column'], 10, 2);
+        add_action('restrict_manage_posts', [$this, 'add_backlink_filter_dropdown']);
+        add_action('pre_get_posts', [$this, 'filter_by_backlink_status']);
+        add_action('admin_footer-edit.php', [$this, 'render_backlink_admin_scripts']);
+    }
+
+    /**
+     * Add Backlink column to the Resources admin list table
+     */
+    public function add_backlink_column($columns)
+    {
+        $new_columns = [];
+        $inserted = false;
+
+        foreach ($columns as $key => $label) {
+            $new_columns[$key] = $label;
+            if ($key === 'title' || $key === 'author') {
+                // Insert right after author (or title if author is absent)
+                if ($key === 'author') {
+                    $new_columns['curato_backlink'] = esc_html__('Backlink', 'curato');
+                    $inserted = true;
+                }
+            }
+        }
+
+        if (!$inserted) {
+            $new_columns['curato_backlink'] = esc_html__('Backlink', 'curato');
+        }
+
+        return $new_columns;
+    }
+
+    /**
+     * Render Backlink status cell in the Resources admin list table
+     */
+    public function render_backlink_column($column, $post_id)
+    {
+        if ($column !== 'curato_backlink') {
+            return;
+        }
+
+        $is_verified = get_post_meta($post_id, '_curato_backlink_verified', true) === '1';
+        $backlink_url = (string) get_post_meta($post_id, '_curato_backlink_url', true);
+        $website      = \Curato\Helpers::get_resource_website($post_id);
+        $target_url   = $backlink_url !== '' ? $backlink_url : $website;
+        $checked_at   = (int) get_post_meta($post_id, '_curato_backlink_checked_at', true);
+        $nonce        = wp_create_nonce('curato_verify_backlink');
+
+        echo '<div class="curato-admin-backlink" data-post-id="' . (int) $post_id . '" data-nonce="' . esc_attr($nonce) . '" data-url="' . esc_attr($target_url) . '">';
+
+        if ($is_verified) {
+            echo '<span class="curato-admin-backlink__badge is-verified" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#dcfce7;color:#166534;">&#10003; ' . esc_html__('Verified', 'curato') . '</span>';
+        } else {
+            echo '<span class="curato-admin-backlink__badge is-unverified" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#fef3c7;color:#92400e;">' . esc_html__('Not Verified', 'curato') . '</span>';
+        }
+
+        if ($target_url !== '') {
+            $host = (string) wp_parse_url($target_url, PHP_URL_HOST);
+            $label = $host !== '' ? preg_replace('/^www\./i', '', $host) : $target_url;
+            echo '<div style="margin-top:4px;font-size:12px;">';
+            echo '<a href="' . esc_url($target_url) . '" target="_blank" rel="noopener" style="color:#50575e;text-decoration:none;">' . esc_html($label) . ' &#8599;</a>';
+            echo '</div>';
+            echo '<div style="margin-top:4px;">';
+            echo '<button type="button" class="button button-small curato-admin-verify-btn">' . ($is_verified ? esc_html__('Re-check', 'curato') : esc_html__('Check Now', 'curato')) . '</button>';
+            echo '</div>';
+        } else {
+            echo '<div style="margin-top:4px;font-size:11px;color:#8c8f94;">' . esc_html__('No website URL', 'curato') . '</div>';
+        }
+
+        if ($checked_at > 0) {
+            echo '<div class="curato-admin-backlink__meta" style="margin-top:3px;font-size:11px;color:#8c8f94;">' . sprintf(esc_html__('Checked %s ago', 'curato'), human_time_diff($checked_at, time())) . '</div>';
+        }
+
+        echo '</div>';
+    }
+
+    /**
+     * Add Backlink Status filter dropdown above the Resources list table
+     */
+    public function add_backlink_filter_dropdown($post_type)
+    {
+        if ($post_type !== \Curato\Helpers::get_resource_post_type()) {
+            return;
+        }
+
+        $selected = isset($_GET['curato_backlink_status']) ? sanitize_key(wp_unslash($_GET['curato_backlink_status'])) : '';
+        ?>
+        <select name="curato_backlink_status" id="curato_backlink_status">
+            <option value=""><?php esc_html_e('All Backlinks', 'curato'); ?></option>
+            <option value="verified" <?php selected($selected, 'verified'); ?>><?php esc_html_e('Backlink Verified', 'curato'); ?></option>
+            <option value="unverified" <?php selected($selected, 'unverified'); ?>><?php esc_html_e('Backlink Not Verified', 'curato'); ?></option>
+        </select>
+        <?php
+    }
+
+    /**
+     * Filter Resources list table by Backlink status
+     */
+    public function filter_by_backlink_status($query)
+    {
+        if (!is_admin() || !$query->is_main_query()) {
+            return;
+        }
+
+        global $pagenow;
+        if ($pagenow !== 'edit.php') {
+            return;
+        }
+
+        if ($query->get('post_type') !== \Curato\Helpers::get_resource_post_type()) {
+            return;
+        }
+
+        if (empty($_GET['curato_backlink_status'])) {
+            return;
+        }
+
+        $status = sanitize_key(wp_unslash($_GET['curato_backlink_status']));
+        $meta_query = (array) $query->get('meta_query');
+
+        if ($status === 'verified') {
+            $meta_query[] = [
+                'key'   => '_curato_backlink_verified',
+                'value' => '1',
+            ];
+            $query->set('meta_query', $meta_query);
+        } elseif ($status === 'unverified') {
+            $meta_query[] = [
+                'relation' => 'OR',
+                [
+                    'key'     => '_curato_backlink_verified',
+                    'compare' => 'NOT EXISTS',
+                ],
+                [
+                    'key'     => '_curato_backlink_verified',
+                    'value'   => '1',
+                    'compare' => '!=',
+                ],
+            ];
+            $query->set('meta_query', $meta_query);
+        }
+    }
+
+    /**
+     * Inline AJAX script for one-click Backlink Check Now button in WP Admin
+     */
+    public function render_backlink_admin_scripts()
+    {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || $screen->post_type !== \Curato\Helpers::get_resource_post_type()) {
+            return;
+        }
+        ?>
+        <script>
+            (function () {
+                document.addEventListener('click', function (e) {
+                    const btn = e.target.closest('.curato-admin-verify-btn');
+                    if (!btn) return;
+
+                    const wrap = btn.closest('.curato-admin-backlink');
+                    if (!wrap) return;
+
+                    const postId = wrap.dataset.postId;
+                    const nonce = wrap.dataset.nonce;
+                    const url = wrap.dataset.url || '';
+                    const badge = wrap.querySelector('.curato-admin-backlink__badge');
+
+                    btn.disabled = true;
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Checking...';
+
+                    const body = new URLSearchParams();
+                    body.append('action', 'curato_verify_backlink');
+                    body.append('post_id', postId);
+                    body.append('url', url);
+                    body.append('nonce', nonce);
+
+                    fetch(ajaxurl, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: body.toString()
+                    })
+                    .then(function (r) { return r.json(); })
+                    .then(function (res) {
+                        if (res && res.success) {
+                            if (badge) {
+                                badge.style.background = '#dcfce7';
+                                badge.style.color = '#166534';
+                                badge.innerHTML = '&#10003; Verified';
+                            }
+                            btn.textContent = 'Re-check';
+                        } else {
+                            if (badge) {
+                                badge.style.background = '#fee2e2';
+                                badge.style.color = '#991b1b';
+                                badge.textContent = 'Not Found';
+                            }
+                            btn.textContent = 'Check Now';
+                        }
+                    })
+                    .catch(function () {
+                        btn.textContent = originalText;
+                    })
+                    .finally(function () {
+                        btn.disabled = false;
+                    });
+                });
+            })();
+        </script>
+        <?php
     }
 
     /**
