@@ -3,7 +3,7 @@
 namespace Curato\Settings;
 
 use Curato\Helpers;
-use Curato\Interfaces\Singleton;
+use Curato\Settings;
 
 /**
  * Security & Signup Settings (Email Verification + Cloudflare Turnstile / reCAPTCHA)
@@ -11,9 +11,14 @@ use Curato\Interfaces\Singleton;
  * @package WordPress
  * @subpackage Curato
  */
-class Security
+class Security extends Settings
 {
-    use Singleton;
+    /**
+     * Singleton instances
+     *
+     * @var array
+     */
+    private static $instances = [];
 
     /**
      * Option group used on the Security & Signup tab
@@ -27,6 +32,21 @@ class Security
      */
     protected function __construct()
     {
+    }
+
+    /**
+     * Get singleton instance
+     *
+     * @return static
+     */
+    public static function get_instance()
+    {
+        $cls = static::class;
+        if (!isset(self::$instances[$cls])) {
+            self::$instances[$cls] = new static();
+        }
+
+        return self::$instances[$cls];
     }
 
     /**
