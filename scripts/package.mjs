@@ -8,7 +8,12 @@ const rootDir = path.resolve(__dirname, '..');
 const outDir = path.join(rootDir, 'dist');
 const stageRoot = path.join(outDir, '_stage');
 const themeDir = path.join(stageRoot, 'curato');
-const zipPath = path.join(outDir, 'curato.zip');
+
+const styleCss = fs.readFileSync(path.join(rootDir, 'style.css'), 'utf8');
+const versionMatch = styleCss.match(/^\s*\*?\s*Version:\s*([0-9A-Za-z._-]+)/im);
+const version = versionMatch ? versionMatch[1].trim() : '';
+const zipFilename = version ? `curato-${version}.zip` : 'curato.zip';
+const zipPath = path.join(outDir, zipFilename);
 
 // 1. Rebuild production assets first
 console.log('Building production assets...');
@@ -52,7 +57,7 @@ for (const dir of ['includes', 'templates', 'languages', 'vendor']) {
 copyRecursive(path.join(rootDir, 'static', 'dist'), path.join(themeDir, 'static', 'dist'));
 
 // 3. Create zip archive
-console.log('Creating dist/curato.zip...');
+console.log(`Creating dist/${zipFilename}...`);
 execFileSync('zip', ['-r', '-q', zipPath, 'curato'], { cwd: stageRoot, stdio: 'inherit' });
 
 // Clean up staging folder
