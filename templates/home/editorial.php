@@ -105,8 +105,24 @@ $verified_svg = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentCo
                         <?php endif; ?>
 
                         <?php if ($maker) : ?>
-                            <div class="c-ds-card__cats" style="text-transform:none;font-size:1.3rem;">
-                                <?php esc_html_e('Built by', 'curato'); ?> <strong style="color:var(--curato--color--black);"><?php echo esc_html($maker['name']); ?></strong>
+                            <div class="c-resource__maker" style="font-size:1.3rem;">
+                                <span class="c-resource__maker-label"><?php echo !empty($maker['is_author']) ? esc_html__('Posted by', 'curato') : esc_html__('Built by', 'curato'); ?></span>
+                                <?php
+                                $ed_avatar = !empty($maker['user_id'])
+                                    ? get_avatar((int) $maker['user_id'], 44, '', $maker['name'], ['class' => 'c-resource__maker-avatar'])
+                                    : '<span class="c-resource__maker-avatar c-resource__maker-avatar--initial">' . esc_html(mb_strtoupper(mb_substr($maker['name'], 0, 1))) . '</span>';
+                                ?>
+                                <?php if (!empty($maker['url'])) : ?>
+                                    <a href="<?php echo esc_url($maker['url']); ?>" class="c-resource__maker-name">
+                                        <?php echo $ed_avatar; ?>
+                                        <span><?php echo esc_html($maker['name']); ?></span>
+                                    </a>
+                                <?php else : ?>
+                                    <span class="c-resource__maker-name">
+                                        <?php echo $ed_avatar; ?>
+                                        <span><?php echo esc_html($maker['name']); ?></span>
+                                    </span>
+                                <?php endif; ?>
                             </div>
                         <?php endif; ?>
 

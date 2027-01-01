@@ -82,12 +82,22 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
                                 <?php if ($maker) : ?>
                                     <div class="c-product__maker">
                                         <span class="c-resource__maker-label"><?php echo !empty($maker['is_author']) ? esc_html__('Posted by', 'curato') : esc_html__('Built by', 'curato'); ?></span>
+                                        <?php
+                                        $maker_avatar = !empty($maker['user_id'])
+                                            ? get_avatar((int) $maker['user_id'], 44, '', $maker['name'], ['class' => 'c-resource__maker-avatar'])
+                                            : '<span class="c-resource__maker-avatar c-resource__maker-avatar--initial">' . esc_html(mb_strtoupper(mb_substr($maker['name'], 0, 1))) . '</span>';
+                                        $is_external_maker_url = !empty($maker['url']) && strpos($maker['url'], home_url('/')) !== 0;
+                                        ?>
                                         <?php if (!empty($maker['url'])) : ?>
-                                            <a href="<?php echo esc_url($maker['url']); ?>" class="c-resource__maker-name" <?php echo $maker['user_id'] ? '' : 'target="_blank" rel="nofollow"'; ?>>
-                                                <?php echo esc_html($maker['name']); ?>
+                                            <a href="<?php echo esc_url($maker['url']); ?>" class="c-resource__maker-name" <?php echo $is_external_maker_url ? 'target="_blank" rel="nofollow"' : ''; ?>>
+                                                <?php echo $maker_avatar; ?>
+                                                <span><?php echo esc_html($maker['name']); ?></span>
                                             </a>
                                         <?php else : ?>
-                                            <span class="c-resource__maker-name"><?php echo esc_html($maker['name']); ?></span>
+                                            <span class="c-resource__maker-name">
+                                                <?php echo $maker_avatar; ?>
+                                                <span><?php echo esc_html($maker['name']); ?></span>
+                                            </span>
                                         <?php endif; ?>
                                         <?php if (!empty($maker['verified'])) : ?>
                                             <span class="c-badge c-badge--maker" title="<?php esc_attr_e('Verified maker', 'curato'); ?>">

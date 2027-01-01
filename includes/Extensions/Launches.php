@@ -130,6 +130,9 @@ class Launches
             $url = '';
         }
 
+        $post      = get_post($post_id);
+        $author_id = ($post && !empty($post->post_author)) ? (int) $post->post_author : 0;
+
         if ($user_id > 0 && $user = get_userdata($user_id)) {
             return [
                 'user_id'   => $user_id,
@@ -141,21 +144,23 @@ class Launches
         }
 
         if ($name !== '') {
+            $resolved_user_id = $author_id;
+            $resolved_url     = $url !== '' ? $url : ($resolved_user_id > 0 ? get_author_posts_url($resolved_user_id) : '');
+
             return [
-                'user_id'   => 0,
+                'user_id'   => $resolved_user_id,
                 'name'      => $name,
-                'url'       => $url,
+                'url'       => $resolved_url,
                 'verified'  => $verified,
                 'is_author' => false,
             ];
         }
 
-        $post = get_post($post_id);
-        if ($post && !empty($post->post_author) && $author = get_userdata((int) $post->post_author)) {
+        if ($author_id > 0 && $author = get_userdata($author_id)) {
             return [
-                'user_id'   => (int) $author->ID,
+                'user_id'   => $author_id,
                 'name'      => $author->display_name,
-                'url'       => get_author_posts_url((int) $author->ID),
+                'url'       => get_author_posts_url($author_id),
                 'verified'  => $verified,
                 'is_author' => true,
             ];
