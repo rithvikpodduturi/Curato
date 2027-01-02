@@ -229,6 +229,8 @@ class Setup
         new Shortcodes();
         new Blocks();
         new Extensions\Launches();
+        new Extensions\Claims();
+        new Extensions\Ads();
 
         new Config\Admin();
         new Config\Assets();

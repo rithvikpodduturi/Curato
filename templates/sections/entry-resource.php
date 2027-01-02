@@ -117,6 +117,12 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
                                 </a>
                             <?php endif; ?>
 
+                            <?php if (Curato\Extensions\Claims::is_claimable(get_the_ID())) : ?>
+                                <button type="button" class="c-ds-btn c-ds-btn--outline c-ds-btn--always" data-claim-open>
+                                    <?php esc_html_e('Claim listing', 'curato'); ?>
+                                </button>
+                            <?php endif; ?>
+
                             <?php if ($has_acf_links) : ?>
                                 <?php while (have_rows('_' . THEME_SLUG . '_resource_links')) : the_row(); ?>
                                     <?php if (!empty(get_sub_field('link'))) : ?>
@@ -306,6 +312,9 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
         </div>
     </div>
 <?php endif; ?>
+
+<?php Curato\Extensions\Ads::render_slot('single'); ?>
+<?php Curato\Helpers::get_template_part('partials/claim-modal', ['post_id' => get_the_ID()]); ?>
 
 <?php if (Curato\Helpers::should_output_schema()) :
 $resource_schema = [

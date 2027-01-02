@@ -75,14 +75,26 @@ $is_embedded = !empty($embedded);
                             <?php wp_reset_postdata(); ?>
                         <?php endif; ?>
 
-                        <?php $rank = 1; ?>
+                        <?php
+                        $rank = 1;
+                        $feed_ad_cfg = Curato\Extensions\Ads::get_active_slot('feed');
+                        $feed_ad_pos = $feed_ad_cfg ? max(1, (int) ($feed_ad_cfg['feed_position'] ?? 3)) : 0;
+                        $feed_ad_rendered = false;
+                        ?>
                         <?php while ($results[$key]->have_posts()) : $results[$key]->the_post(); ?>
                             <?php if (!empty($sponsored_ids) && in_array(get_the_ID(), $sponsored_ids, true)) {
                                 continue;
                             } ?>
                             <?php Curato\Helpers::get_template_part('sections/tile-launch', ['rank' => $rank]); ?>
+                            <?php if ($feed_ad_cfg && !$feed_ad_rendered && $rank === $feed_ad_pos) :
+                                $feed_ad_rendered = true;
+                                Curato\Extensions\Ads::render_slot('feed');
+                            endif; ?>
                             <?php $rank++; ?>
                         <?php endwhile; ?>
+                        <?php if ($feed_ad_cfg && !$feed_ad_rendered) :
+                            Curato\Extensions\Ads::render_slot('feed');
+                        endif; ?>
                         <?php wp_reset_postdata(); ?>
                     </div>
                 </div>

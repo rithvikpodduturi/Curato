@@ -51,6 +51,7 @@ $submit_url = Curato\Helpers::get_submit_page_url();
                             <span class="c-lr-rail__count"><?php echo (int) $cat->count; ?></span>
                         </a>
                     <?php endforeach; ?>
+                    <?php Curato\Extensions\Ads::render_slot('sidebar'); ?>
                 </aside>
             <?php endif; ?>
 

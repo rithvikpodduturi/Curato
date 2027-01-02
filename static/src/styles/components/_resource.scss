@@ -601,3 +601,226 @@
     }
   }
 }
+
+.c-ad-slot {
+  margin: 1rem 0;
+  border: 1px solid var(--curato--color--border);
+  border-radius: 14px;
+  background: var(--curato--color--surface);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--curato--color--primary);
+  }
+}
+
+.c-ad-slot__link {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.4rem 1.8rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.c-ad-slot--sidebar {
+  margin-top: 1.6rem;
+
+  .c-ad-slot__link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.4rem;
+  }
+}
+
+.c-ad-slot--single {
+  max-width: 1120px;
+  margin: 2rem auto 0;
+}
+
+.c-ad-slot__media {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--curato--color--border);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.c-ad-slot__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.c-ad-slot__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.c-ad-slot__title {
+  font-size: 1.5rem;
+  color: var(--curato--color--black);
+}
+
+.c-ad-slot__desc {
+  font-size: 1.35rem;
+  color: var(--curato--color--gray);
+  line-height: 1.45;
+}
+
+.c-ad-slot__cta {
+  flex-shrink: 0;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--curato--color--border);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--curato--color--black);
+  white-space: nowrap;
+}
+
+.c-claim-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.c-claim-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.c-claim-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  background: var(--curato--color--white);
+  color: var(--curato--color--black);
+  border: 1px solid var(--curato--color--border);
+  border-radius: 16px;
+  padding: 2.4rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.c-claim-modal__close {
+  position: absolute;
+  top: 1.4rem;
+  right: 1.6rem;
+  background: none;
+  border: 0;
+  color: var(--curato--color--gray);
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--curato--color--black);
+  }
+}
+
+.c-claim-modal__title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.c-claim-modal__subtitle {
+  margin: 0 0 1.6rem;
+  font-size: 1.4rem;
+  color: var(--curato--color--gray);
+}
+
+.c-claim-modal__tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--curato--color--border);
+  padding-bottom: 0.8rem;
+}
+
+.c-claim-modal__tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--curato--color--gray);
+  cursor: pointer;
+
+  &.is-active {
+    background: var(--curato--color--surface);
+    border-color: var(--curato--color--border);
+    color: var(--curato--color--black);
+  }
+}
+
+.c-claim-modal__hint {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  color: var(--curato--color--gray);
+}
+
+.c-claim-modal__row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+
+  .c-submit-form__input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.c-claim-modal__code {
+  background: var(--curato--color--surface);
+  border: 1px solid var(--curato--color--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-size: 1.25rem;
+  overflow-x: auto;
+  margin: 0 0 1.2rem;
+  user-select: all;
+}
+
+.c-claim-modal__status {
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1.35rem;
+  font-weight: 500;
+
+  &[data-state="success"] {
+    background: rgba(22, 163, 74, 0.14);
+    color: #22c55e;
+  }
+
+  &[data-state="error"] {
+    background: rgba(220, 38, 38, 0.14);
+    color: #f87171;
+  }
+}

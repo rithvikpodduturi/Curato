@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Curato\n"
 "Report-Msgid-Bugs-To: https://github.com/rithvikpodduturi/Curato/issues\n"
-"POT-Creation-Date: 2027-01-02 08:53+0000\n"
+"POT-Creation-Date: 2027-01-02 09:16+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -386,7 +386,7 @@ msgstr ""
 #: includes/Blocks.php:109
 #: includes/Settings/SetupGuide.php:70
 #: includes/Shortcodes.php:66
-#: templates/home/launch.php:59
+#: templates/home/launch.php:60
 #: templates/sections/leaderboard.php:10
 #: templates/shortcodes/leaderboard.php:3
 msgid "Top Launches"
@@ -1228,6 +1228,47 @@ msgstr ""
 msgid "&copy; %1$s %2$s"
 msgstr ""
 
+#: includes/Extensions/Ads.php:26
+msgid "Between Launch Rows (Feed)"
+msgstr ""
+
+#: includes/Extensions/Ads.php:27
+msgid "Appears inside the Top Launches leaderboard and Directory grid after row #3."
+msgstr ""
+
+#: includes/Extensions/Ads.php:30
+msgid "Category / Launch Sidebar"
+msgstr ""
+
+#: includes/Extensions/Ads.php:31
+msgid "Appears in the left category rail on the Launch Board homepage."
+msgstr ""
+
+#: includes/Extensions/Ads.php:34
+msgid "Single Tool Page"
+msgstr ""
+
+#: includes/Extensions/Ads.php:35
+msgid "Appears below the tool description on individual product pages."
+msgstr ""
+
+#: includes/Extensions/Ads.php:61
+#: includes/Settings/Monetization.php:94
+#: templates/home/editorial.php:74
+#: templates/partials/ad-slot.php:22
+#: templates/sections/tile-launch.php:29
+#: templates/sections/tile-launch.php:52
+#: templates/sections/tile-resource.php:50
+#: templates/sections/tile-resource.php:68
+msgid "Sponsored"
+msgstr ""
+
+#: includes/Extensions/Ads.php:64
+#: includes/Settings/Monetization.php:97
+#: templates/partials/ad-slot.php:18
+msgid "Learn more →"
+msgstr ""
+
 #: includes/Extensions/Bookmarks.php:65
 msgid "Remove bookmark"
 msgstr ""
@@ -1240,6 +1281,68 @@ msgstr ""
 #: includes/Extensions/Bookmarks.php:121
 #: templates/addons/members/dashboard.php:27
 msgid "Bookmarked"
+msgstr ""
+
+#: includes/Extensions/Claims.php:133
+#: includes/Extensions/Claims.php:187
+msgid "Please sign in to claim this listing."
+msgstr ""
+
+#: includes/Extensions/Claims.php:143
+#: includes/Extensions/Claims.php:197
+msgid "This listing is no longer available to claim."
+msgstr ""
+
+#: includes/Extensions/Claims.php:149
+msgid "Please enter a valid email address ending in @%s."
+msgstr ""
+
+#: includes/Extensions/Claims.php:163
+msgid "[%1$s] Claim verification code for %2$s"
+msgstr ""
+
+#: includes/Extensions/Claims.php:166
+msgid "Use this 6-digit verification code to claim %s:"
+msgstr ""
+
+#: includes/Extensions/Claims.php:168
+msgid "This code expires in 15 minutes."
+msgstr ""
+
+#: includes/Extensions/Claims.php:173
+msgid "Could not send the verification email. Please try HTML Meta Tag or DNS TXT verification instead."
+msgstr ""
+
+#: includes/Extensions/Claims.php:177
+msgid "Verification code sent to %s. Check your inbox and enter it below."
+msgstr ""
+
+#: includes/Extensions/Claims.php:214
+msgid "Invalid or expired verification code. Please request a new code."
+msgstr ""
+
+#: includes/Extensions/Claims.php:223
+msgid "Could not reach your website right now. Please try again."
+msgstr ""
+
+#: includes/Extensions/Claims.php:235
+msgid "Meta tag with content=\"%s\" was not found on %s."
+msgstr ""
+
+#: includes/Extensions/Claims.php:242
+msgid "DNS lookup is not available on this server. Please use Domain Email or HTML Meta Tag verification."
+msgstr ""
+
+#: includes/Extensions/Claims.php:259
+msgid "TXT record \"%s\" was not found on %s yet. DNS changes can take a few minutes to propagate."
+msgstr ""
+
+#: includes/Extensions/Claims.php:265
+msgid "Invalid verification method."
+msgstr ""
+
+#: includes/Extensions/Claims.php:272
+msgid "Listing claimed! You are now the verified Maker and can edit this listing."
 msgstr ""
 
 #: includes/Extensions/Launches.php:55
@@ -1917,6 +2020,105 @@ msgstr ""
 msgid "views"
 msgstr ""
 
+#: includes/Settings/Monetization.php:132
+msgid "Monetization"
+msgstr ""
+
+#: includes/Settings/Monetization.php:155
+msgid "Ad & affiliate stats have been reset."
+msgstr ""
+
+#: includes/Settings/Monetization.php:159
+msgid "Claim Listing Workflow"
+msgstr ""
+
+#: includes/Settings/Monetization.php:161
+msgid "Allow founders to claim unclaimed listings on your directory by verifying ownership via Domain Email, HTML Meta Tag, or DNS TXT record. Once verified, they become the verified Maker and can edit their listing."
+msgstr ""
+
+#: includes/Settings/Monetization.php:169
+msgid "Enable Claim Listing"
+msgstr ""
+
+#: includes/Settings/Monetization.php:173
+msgid "Show \"Claim this listing\" button on unclaimed tool pages"
+msgstr ""
+
+#: includes/Settings/Monetization.php:181
+msgid "Ad & Affiliate Slots (With Impression & Click Tracking)"
+msgstr ""
+
+#: includes/Settings/Monetization.php:183
+msgid "Configure native sponsor cards or custom ad HTML for each placement. Clicks route through an uncached tracker so CTR is measured accurately (admin views/clicks are excluded)."
+msgstr ""
+
+#: includes/Settings/Monetization.php:197
+msgid "Impressions"
+msgstr ""
+
+#: includes/Settings/Monetization.php:198
+msgid "Clicks"
+msgstr ""
+
+#: includes/Settings/Monetization.php:199
+msgid "CTR"
+msgstr ""
+
+#: includes/Settings/Monetization.php:205
+msgid "Enable Slot"
+msgstr ""
+
+#: includes/Settings/Monetization.php:209
+#: includes/Settings/SetupGuide.php:415
+msgid "Active"
+msgstr ""
+
+#: includes/Settings/Monetization.php:215
+msgid "Insert After Row #"
+msgstr ""
+
+#: includes/Settings/Monetization.php:222
+msgid "Badge & Title"
+msgstr ""
+
+#: includes/Settings/Monetization.php:226
+msgid "Sponsor or Affiliate Title"
+msgstr ""
+
+#: includes/Settings/Monetization.php:231
+#: templates/addons/members/profile-form.php:31
+#: templates/sections/submit.php:256
+msgid "Description"
+msgstr ""
+
+#: includes/Settings/Monetization.php:233
+msgid "Short one-line pitch..."
+msgstr ""
+
+#: includes/Settings/Monetization.php:237
+msgid "Destination URL & CTA"
+msgstr ""
+
+#: includes/Settings/Monetization.php:246
+msgid "Logo / Image URL (Optional)"
+msgstr ""
+
+#: includes/Settings/Monetization.php:252
+msgid "Custom HTML / Ad Code (Optional)"
+msgstr ""
+
+#: includes/Settings/Monetization.php:254
+msgid "Used instead of the native card if filled..."
+msgstr ""
+
+#: includes/Settings/Monetization.php:261
+msgid "Save Monetization Settings"
+msgstr ""
+
+#: includes/Settings/Monetization.php:267
+msgid "Reset Ad & Affiliate Stats"
+msgstr ""
+
 #: includes/Settings/Security.php:81
 #: includes/Settings/Security.php:193
 msgid "Verify your email address"
@@ -2158,10 +2360,6 @@ msgstr ""
 
 #: includes/Settings/SetupGuide.php:384
 msgid "Live Preview in Customizer"
-msgstr ""
-
-#: includes/Settings/SetupGuide.php:415
-msgid "Active"
 msgstr ""
 
 #: includes/Settings/SetupGuide.php:424
@@ -2508,11 +2706,6 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: templates/addons/members/profile-form.php:31
-#: templates/sections/submit.php:256
-msgid "Description"
-msgstr ""
-
 #: templates/addons/members/profile-form.php:35
 msgid "Socials"
 msgstr ""
@@ -2612,7 +2805,7 @@ msgid "Tool"
 msgstr ""
 
 #: templates/home/directory.php:166
-#: templates/sections/entry-resource.php:148
+#: templates/sections/entry-resource.php:154
 msgid "Overview"
 msgstr ""
 
@@ -2699,14 +2892,6 @@ msgstr ""
 msgid "+ Submit Tool"
 msgstr ""
 
-#: templates/home/editorial.php:74
-#: templates/sections/tile-launch.php:29
-#: templates/sections/tile-launch.php:52
-#: templates/sections/tile-resource.php:50
-#: templates/sections/tile-resource.php:68
-msgid "Sponsored"
-msgstr ""
-
 #: templates/home/editorial.php:76
 msgid "Editor’s Spotlight"
 msgstr ""
@@ -2791,6 +2976,71 @@ msgstr ""
 msgid "Read guide"
 msgstr ""
 
+#: templates/partials/claim-modal.php:28
+#: templates/partials/page-head.php:115
+msgid "Close"
+msgstr ""
+
+#: templates/partials/claim-modal.php:31
+msgid "Claim %s"
+msgstr ""
+
+#: templates/partials/claim-modal.php:34
+msgid "Verify you own %s to unlock the verified Maker badge and edit this listing."
+msgstr ""
+
+#: templates/partials/claim-modal.php:39
+msgid "Please sign in or create an account first so we can link this listing to your Maker profile."
+msgstr ""
+
+#: templates/partials/claim-modal.php:41
+msgid "Sign in to Claim →"
+msgstr ""
+
+#: templates/partials/claim-modal.php:46
+msgid "Domain Email"
+msgstr ""
+
+#: templates/partials/claim-modal.php:47
+msgid "HTML Meta Tag"
+msgstr ""
+
+#: templates/partials/claim-modal.php:48
+msgid "DNS TXT"
+msgstr ""
+
+#: templates/partials/claim-modal.php:56
+msgid "Enter an email address at %s to receive a 6-digit verification code."
+msgstr ""
+
+#: templates/partials/claim-modal.php:60
+msgid "Send Code"
+msgstr ""
+
+#: templates/partials/claim-modal.php:63
+msgid "6-digit code"
+msgstr ""
+
+#: templates/partials/claim-modal.php:64
+msgid "Verify & Claim"
+msgstr ""
+
+#: templates/partials/claim-modal.php:71
+msgid "Add this meta tag inside the %1$s of %2$s:"
+msgstr ""
+
+#: templates/partials/claim-modal.php:74
+msgid "Verify Meta Tag"
+msgstr ""
+
+#: templates/partials/claim-modal.php:80
+msgid "Add this TXT record to the DNS settings for %s:"
+msgstr ""
+
+#: templates/partials/claim-modal.php:83
+msgid "Verify DNS TXT"
+msgstr ""
+
 #: templates/partials/filters.php:14
 msgid "Filter by"
 msgstr ""
@@ -2856,10 +3106,6 @@ msgstr ""
 msgid "Sign in"
 msgstr ""
 
-#: templates/partials/page-head.php:115
-msgid "Close"
-msgstr ""
-
 #: templates/partials/search-form.php:3
 msgid "Search query..."
 msgstr ""
@@ -2874,7 +3120,7 @@ msgstr ""
 
 #: templates/partials/stats/comments.php:3
 #: templates/sections/author.php:170
-#: templates/sections/entry-resource.php:151
+#: templates/sections/entry-resource.php:157
 #: templates/sections/tile-launch.php:79
 msgid "Comments"
 msgstr ""
@@ -3011,37 +3257,41 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: templates/sections/entry-resource.php:147
+#: templates/sections/entry-resource.php:122
+msgid "Claim listing"
+msgstr ""
+
+#: templates/sections/entry-resource.php:153
 msgid "Product sections"
 msgstr ""
 
-#: templates/sections/entry-resource.php:197
-#: templates/sections/entry-resource.php:239
+#: templates/sections/entry-resource.php:203
+#: templates/sections/entry-resource.php:245
 msgid "Launched in %s"
 msgstr ""
 
-#: templates/sections/entry-resource.php:197
+#: templates/sections/entry-resource.php:203
 msgid "Support this product"
 msgstr ""
 
-#: templates/sections/entry-resource.php:213
+#: templates/sections/entry-resource.php:219
 #: templates/sections/submit.php:132
 msgid "Edit Listing"
 msgstr ""
 
-#: templates/sections/entry-resource.php:225
+#: templates/sections/entry-resource.php:231
 msgid "Product Info"
 msgstr ""
 
-#: templates/sections/entry-resource.php:253
+#: templates/sections/entry-resource.php:259
 msgid "%s users"
 msgstr ""
 
-#: templates/sections/entry-resource.php:262
+#: templates/sections/entry-resource.php:268
 msgid "%s views"
 msgstr ""
 
-#: templates/sections/entry-resource.php:297
+#: templates/sections/entry-resource.php:303
 #: templates/sections/excerpt-post.php:19
 #: templates/sections/tile-post.php:39
 msgid "Read more"
