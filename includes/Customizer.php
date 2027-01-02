@@ -171,7 +171,7 @@ class Customizer
                     [
                         'name'        => 'logo_height',
                         'type'        => 'range',
-                        'label'       => esc_html__('Logo height', 'curato-lite'),
+                        'label'       => esc_html__('Logo height', 'curato'),
                         'default'     => 32,
                         'description' => esc_html__('Width will be calculated automatically.', 'curato'),
                         'input_attrs'     => [

@@ -1193,4 +1193,29 @@ class Helpers
 
         return wp_http_validate_url($image_url) ? $image_url : false;
     }
+
+    /**
+     * Detect whether a major WordPress SEO plugin is active (Rank Math, Yoast, AIOSEO, SEOPress, TSF).
+     *
+     * @return bool
+     */
+    public static function has_seo_plugin()
+    {
+        return defined('RANK_MATH_VERSION')
+            || defined('WPSEO_VERSION')
+            || defined('AIOSEO_VERSION')
+            || defined('SEOPRESS_VERSION')
+            || defined('THE_SEO_FRAMEWORK_VERSION');
+    }
+
+    /**
+     * Whether Curato should output its own JSON-LD schema markup.
+     * Automatically yields to active SEO plugins unless overridden via filter.
+     *
+     * @return bool
+     */
+    public static function should_output_schema()
+    {
+        return (bool) apply_filters('curato_output_schema', !self::has_seo_plugin());
+    }
 }

@@ -48,7 +48,7 @@ class Admin
      */
     public static function add_resource_permalink_setting()
     {
-        if (isset($_POST['curato_resource_cpt_base'])) {
+        if (isset($_POST['curato_resource_cpt_base']) && current_user_can('manage_options') && check_admin_referer('update-permalink')) {
             update_option('curato_resource_cpt_base', sanitize_title(wp_unslash($_POST['curato_resource_cpt_base'])));
         }
 
@@ -74,7 +74,7 @@ class Admin
      */
     public static function add_collection_permalink_setting()
     {
-        if (isset($_POST['curato_collection_cpt_base'])) {
+        if (isset($_POST['curato_collection_cpt_base']) && current_user_can('manage_options') && check_admin_referer('update-permalink')) {
             update_option('curato_collection_cpt_base', sanitize_title(wp_unslash($_POST['curato_collection_cpt_base'])));
         }
 
@@ -100,7 +100,7 @@ class Admin
      */
     public static function add_tag_permalink_setting()
     {
-        if (isset($_POST['curato_tag_cpt_base'])) {
+        if (isset($_POST['curato_tag_cpt_base']) && current_user_can('manage_options') && check_admin_referer('update-permalink')) {
             update_option('curato_tag_cpt_base', sanitize_title(wp_unslash($_POST['curato_tag_cpt_base'])));
         }
 

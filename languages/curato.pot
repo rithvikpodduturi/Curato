@@ -1,1530 +1,2461 @@
-#, fuzzy
+# Copyright (C) 2027 Curato Theme
+# This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Curato\n"
-"POT-Creation-Date: 2022-04-20 12:09+0200\n"
-"PO-Revision-Date: 2017-08-30 14:30+0200\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Report-Msgid-Bugs-To: https://github.com/rithvikpodduturi/Curato/issues\n"
+"POT-Creation-Date: 2027-01-02 08:53+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.3\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: style.css\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-"X-Poedit-SearchPathExcluded-1: vendor\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: curato\n"
 
-#: 404.php:14
+#: 404.php:15
 msgid "Page not found!"
 msgstr ""
 
-#: 404.php:15
+#: 404.php:16
 msgid "Sorry, we couldn't find what you're looking for."
 msgstr ""
 
-#: 404.php:17
+#: 404.php:18
 msgid "Bring me to the frontpage"
 msgstr ""
 
-#: comments.php:14
-msgid ""
-"This post is password protected. Enter the password to view any comments."
+#: comments.php:15
+msgid "This post is password protected. Enter the password to view any comments."
 msgstr ""
 
-#: comments.php:35
-#, php-format
+#: comments.php:36
 msgid "%s Comment"
 msgid_plural "%s Comments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: comments.php:76 includes/Customizer.php:424
-#: templates/partials/filters.php:45 templates/partials/filters.php:50
+#: comments.php:77
+#: includes/Customizer.php:524
+#: templates/partials/filters.php:45
+#: templates/partials/filters.php:50
 msgid "Name"
 msgstr ""
 
-#: comments.php:80
+#: comments.php:81
 msgid "Email"
 msgstr ""
 
-#: comments.php:95
+#: comments.php:96
 msgid "Comment"
 msgstr ""
 
-#: comments.php:96
-#, php-format
-msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
+#: comments.php:97
+msgid "You must be <a href=\"%s\">signed in</a> to post a comment."
 msgstr ""
 
-#: includes/Actions.php:63
+#: includes/Actions.php:75
 msgid "No more results found."
 msgstr ""
 
-#: includes/Addons/Members.php:59 templates/addons/members/login-form.php:4
-#: templates/addons/members/login-form.php:23
-#: templates/partials/page-head.php:59 templates/partials/page-overlay.php:20
+#: includes/Actions.php:84
+#: includes/Extensions/Submissions.php:63
+msgid "Please sign in to submit a resource."
+msgstr ""
+
+#: includes/Actions.php:100
+msgid "Please sign in first."
+msgstr ""
+
+#: includes/Actions.php:107
+msgid "Please enter a valid website URL first."
+msgstr ""
+
+#: includes/Actions.php:112
+msgid "No Open Graph preview image was found on that URL. You can upload your own image instead."
+msgstr ""
+
+#: includes/Actions.php:133
+msgid "Please sign in to upvote."
+msgstr ""
+
+#: includes/Actions.php:229
+msgid "No tools matched your filters. Try clearing your search or switching categories."
+msgstr ""
+
+#: includes/Actions.php:237
+#: templates/home/directory.php:361
+msgid "%1$d–%2$d of %3$d tools"
+msgstr ""
+
+#: includes/Actions.php:238
+msgid "0 tools"
+msgstr ""
+
+#: includes/Actions.php:262
+msgid "Prev"
+msgstr ""
+
+#: includes/Actions.php:281
+#: templates/sections/pagination.php:22
+msgid "Next"
+msgstr ""
+
+#: includes/Actions.php:299
+#: templates/sections/embed-badge.php:41
+msgid "Featured on %s"
+msgstr ""
+
+#: includes/Actions.php:328
+msgid "Invalid listing ID."
+msgstr ""
+
+#: includes/Actions.php:336
+msgid "Please enter a valid website URL to verify."
+msgstr ""
+
+#: includes/Actions.php:345
+msgid "Could not reach that URL right now. Please check the URL and try again."
+msgstr ""
+
+#: includes/Actions.php:365
+msgid "Backlink verified! Thank you for linking back."
+msgstr ""
+
+#: includes/Actions.php:372
+msgid "Backlink to %s was not found on that page yet. Make sure you pasted the embed HTML and try again."
+msgstr ""
+
+#: includes/Addons/Members.php:80
+#: templates/addons/members/login-form.php:4
+#: templates/addons/members/login-form.php:29
+#: templates/partials/page-overlay.php:20
 msgid "Login"
 msgstr ""
 
-#: includes/Addons/Members.php:65 templates/addons/members/register-form.php:4
-#: templates/addons/members/register-form.php:37
-#: templates/partials/page-head.php:64 templates/partials/page-overlay.php:24
+#: includes/Addons/Members.php:86
+#: templates/addons/members/register-form.php:4
+#: templates/addons/members/register-form.php:42
+#: templates/partials/page-overlay.php:24
 msgid "Register"
 msgstr ""
 
-#: includes/Addons/Members.php:71
+#: includes/Addons/Members.php:92
 #: templates/addons/members/lost-password-form.php:4
 msgid "Forgot Your Password?"
 msgstr ""
 
-#: includes/Addons/Members.php:77
+#: includes/Addons/Members.php:98
 #: templates/addons/members/lost-password-form.php:23
 #: templates/addons/members/reset-password-form.php:4
 #: templates/addons/members/reset-password-form.php:27
 msgid "Reset Password"
 msgstr ""
 
-#: includes/Addons/Members.php:83 templates/addons/members/profile-form.php:4
-#: templates/partials/page-head.php:52
+#: includes/Addons/Members.php:104
+#: templates/addons/members/profile-form.php:4
+#: templates/partials/page-head.php:82
+#: templates/sections/author.php:96
 msgid "Edit Profile"
 msgstr ""
 
-#: includes/Addons/Members.php:89 templates/addons/members/dashboard.php:4
-#: templates/partials/page-head.php:48
+#: includes/Addons/Members.php:110
+#: templates/addons/members/dashboard.php:4
+#: templates/partials/page-head.php:78
+#: templates/sections/author.php:91
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:154
-#: includes/Addons/Members/Actions.php:193
+#: includes/Addons/Members/Actions.php:173
 msgid "Invalid request."
 msgstr ""
 
-#: includes/Addons/Members/Config.php:85
+#: includes/Addons/Members/Actions.php:184
+msgid "You must be signed in to update your profile."
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:188
+msgid "Security check failed. Please refresh and try again."
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:193
+msgid "You are not allowed to edit this profile."
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:311
+msgid "Verify your email address on %s"
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:316
+msgid "Hi %s,"
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:317
+msgid "Thanks for signing up on %s! Please confirm your email address to activate your account:"
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:319
+msgid "Verify Email Address"
+msgstr ""
+
+#: includes/Addons/Members/Actions.php:320
+msgid "If the button above does not work, copy and paste this link into your browser:"
+msgstr ""
+
+#: includes/Addons/Members/Config.php:89
 msgid "Hello!"
 msgstr ""
 
-#: includes/Addons/Members/Config.php:86
-#, php-format
-msgid ""
-"You asked us to reset your password for your account using the email address "
-"%s."
+#: includes/Addons/Members/Config.php:90
+msgid "You asked us to reset your password for your account using the email address %s."
 msgstr ""
 
-#: includes/Addons/Members/Config.php:87
-msgid ""
-"If this was a mistake, or you didn't ask for a password reset, just ignore "
-"this email and nothing will happen."
+#: includes/Addons/Members/Config.php:91
+msgid "If this was a mistake, or you didn't ask for a password reset, just ignore this email and nothing will happen."
 msgstr ""
 
-#: includes/Addons/Members/Config.php:88
+#: includes/Addons/Members/Config.php:92
 msgid "To reset your password, visit the following address:"
 msgstr ""
 
-#: includes/Addons/Members/Config.php:90
+#: includes/Addons/Members/Config.php:94
 msgid "Thanks!"
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:152
+#: includes/Addons/Members/Helpers.php:162
 msgid "You need to enter your username or email address to continue."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:157
+#: includes/Addons/Members/Helpers.php:167
 msgid "There is no account with that username or email address."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:160
+#: includes/Addons/Members/Helpers.php:170
 msgid "You need to enter a password to login."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:163
-msgid ""
-"The password you entered wasn't quite right. Did you forget your password?"
+#: includes/Addons/Members/Helpers.php:173
+msgid "The password you entered wasn't quite right. Did you forget your password?"
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:166
+#: includes/Addons/Members/Helpers.php:176
 msgid "The email address you entered is not valid."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:169
-msgid ""
-"An account exists with this email address. Please choose a different one."
-msgstr ""
-
-#: includes/Addons/Members/Helpers.php:172
-msgid "An account exists with this username. Please choose a different one."
-msgstr ""
-
-#: includes/Addons/Members/Helpers.php:175
-#: includes/Addons/Members/Helpers.php:259
-msgid "Registering new users is currently not allowed."
-msgstr ""
-
-#: includes/Addons/Members/Helpers.php:178
-#: includes/Extensions/Submissions.php:48
-msgid "Please verify that you are not a robot."
+#: includes/Addons/Members/Helpers.php:179
+msgid "An account exists with this email address. Please choose a different one."
 msgstr ""
 
 #: includes/Addons/Members/Helpers.php:182
-msgid "The password reset link you used is not valid anymore."
+msgid "An account exists with this username. Please choose a different one."
 msgstr ""
 
 #: includes/Addons/Members/Helpers.php:185
-msgid "The two passwords you entered don't match."
+#: includes/Addons/Members/Helpers.php:289
+msgid "Registering new users is currently not allowed."
 msgstr ""
 
 #: includes/Addons/Members/Helpers.php:188
-msgid "Sorry, we don't accept empty passwords."
+#: includes/Extensions/Submissions.php:70
+msgid "Please verify that you are not a robot."
 msgstr ""
 
 #: includes/Addons/Members/Helpers.php:191
-#: includes/Addons/Members/Helpers.php:256
-msgid "You have to be signed in to view this page."
+msgid "Please verify your email address before signing in. Check your inbox for the verification link."
 msgstr ""
 
 #: includes/Addons/Members/Helpers.php:194
+msgid "The email verification link is invalid or has already been used."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:198
+msgid "The password reset link you used is not valid anymore."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:201
+msgid "The two passwords you entered don't match."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:204
+msgid "Sorry, we don't accept empty passwords."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:207
+#: includes/Addons/Members/Helpers.php:286
+msgid "You have to be signed in to view this page."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:210
 msgid "An unknown error occurred. Please try again later."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:211
+#: includes/Addons/Members/Helpers.php:228
 msgid "You have signed out. Would you like to sign in again?"
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:217
+#: includes/Addons/Members/Helpers.php:234
 msgid "You have successfully registered your account. You can login now."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:223
+#: includes/Addons/Members/Helpers.php:240
+msgid "Account created! We sent a verification link to your email address. Please verify your email before signing in."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:246
+msgid "Your email address has been verified! You can sign in now."
+msgstr ""
+
+#: includes/Addons/Members/Helpers.php:252
 msgid "Check your email for a link to reset your password."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:229
+#: includes/Addons/Members/Helpers.php:258
 msgid "Your password has been changed. You can sign in now."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:235
+#: includes/Addons/Members/Helpers.php:264
 msgid "Your profile has been updated successfully."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:253
+#: includes/Addons/Members/Helpers.php:283
 msgid "You are already signed in."
 msgstr ""
 
-#: includes/Addons/Members/Helpers.php:262
+#: includes/Addons/Members/Helpers.php:292
 msgid "Invalid password reset link."
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:35
+#: includes/Addons/Members/Settings.php:43
 msgid "Login Page"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:36
+#: includes/Addons/Members/Settings.php:44
 msgid "Register Page"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:37
+#: includes/Addons/Members/Settings.php:45
 msgid "Forgot Password Page"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:38
+#: includes/Addons/Members/Settings.php:46
 msgid "Reset Password Page"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:39
+#: includes/Addons/Members/Settings.php:47
 msgid "Profile Page"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:40
+#: includes/Addons/Members/Settings.php:48
 msgid "Dashboard Page"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:51
+#: includes/Addons/Members/Settings.php:59
 msgid "Page Options"
 msgstr ""
 
-#: includes/Addons/Members/Settings.php:80
+#: includes/Addons/Members/Settings.php:89
 msgid "Choose page"
 msgstr ""
 
-#: includes/Addons/Ratings/Ratings.php:174
+#: includes/Addons/Ratings/Ratings.php:199
 msgid "out of"
 msgstr ""
 
-#: includes/Addons/Ratings/Ratings.php:174
+#: includes/Addons/Ratings/Ratings.php:199
 msgid "stars"
 msgstr ""
 
-#: includes/Addons/Ratings/Ratings.php:175
+#: includes/Addons/Ratings/Ratings.php:200
 msgid "rating"
 msgid_plural "ratings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Addons/Ratings/Ratings.php:215
-#: includes/Extensions/Bookmarks.php:116 includes/Extensions/Upvotes.php:141
+#: includes/Addons/Ratings/Ratings.php:242
+#: includes/Extensions/Bookmarks.php:135
+#: includes/Extensions/Upvotes.php:260
 msgid "Not permitted."
 msgstr ""
 
-#: includes/Config/Admin.php:54
+#: includes/Blocks.php:33
+msgid "Curato"
+msgstr ""
+
+#: includes/Blocks.php:109
+#: includes/Settings/SetupGuide.php:70
+#: includes/Shortcodes.php:66
+#: templates/home/launch.php:59
+#: templates/sections/leaderboard.php:10
+#: templates/shortcodes/leaderboard.php:3
+msgid "Top Launches"
+msgstr ""
+
+#: includes/Config/Admin.php:57
 msgid "Resource base"
 msgstr ""
 
-#: includes/Config/Admin.php:78
+#: includes/Config/Admin.php:83
 msgid "Collection base"
 msgstr ""
 
-#: includes/Config/Admin.php:102
+#: includes/Config/Admin.php:109
 msgid "Resource tag base"
 msgstr ""
 
-#: includes/Customizer.php:68
+#: includes/Config/Misc.php:162
+msgid "Please sign in to post a comment."
+msgstr ""
+
+#: includes/Config/Misc.php:163
+msgid "Sign in required"
+msgstr ""
+
+#: includes/Customizer.php:70
 msgid "Site Identity"
 msgstr ""
 
-#: includes/Customizer.php:74
+#: includes/Customizer.php:76
 msgid "Site Logo"
 msgstr ""
 
-#: includes/Customizer.php:75
-msgid ""
-"Upload a logo for your theme. You can leave it empty to use your site name "
-"as a plain text logo."
+#: includes/Customizer.php:77
+msgid "Upload a logo for your theme. You can leave it empty to use your site name as a plain text logo."
 msgstr ""
 
-#: includes/Customizer.php:81
+#: includes/Customizer.php:83
 msgid "Visuals"
 msgstr ""
 
-#: includes/Customizer.php:87
-msgid "Primary Color"
+#: includes/Customizer.php:89
+msgid "Default Color Scheme"
+msgstr ""
+
+#: includes/Customizer.php:92
+msgid "Obsidian Dark (Default)"
 msgstr ""
 
 #: includes/Customizer.php:93
+msgid "Minimal Light"
+msgstr ""
+
+#: includes/Customizer.php:95
+msgid "Visitors can also switch between dark and light mode using the header toggle."
+msgstr ""
+
+#: includes/Customizer.php:100
+msgid "Primary Color"
+msgstr ""
+
+#: includes/Customizer.php:106
 msgid "Link Color"
 msgstr ""
 
-#: includes/Customizer.php:99
+#: includes/Customizer.php:112
 msgid "Background Color"
 msgstr ""
 
-#: includes/Customizer.php:105
+#: includes/Customizer.php:118
 msgid "Section Background Color"
 msgstr ""
 
-#: includes/Customizer.php:111
+#: includes/Customizer.php:124
 msgid "Section Border Color"
 msgstr ""
 
-#: includes/Customizer.php:117
+#: includes/Customizer.php:130
 msgid "Primary Font"
 msgstr ""
 
-#: includes/Customizer.php:119 includes/Customizer.php:126
+#: includes/Customizer.php:132
+#: includes/Customizer.php:139
 msgid "System font"
 msgstr ""
 
-#: includes/Customizer.php:124
+#: includes/Customizer.php:137
 msgid "Heading Font"
 msgstr ""
 
-#: includes/Customizer.php:131
+#: includes/Customizer.php:144
 msgid "Content Size"
 msgstr ""
 
-#: includes/Customizer.php:133
+#: includes/Customizer.php:146
 msgid "You can use any CSS unit here (eg. px, em, rem, vw)"
 msgstr ""
 
-#: includes/Customizer.php:138
+#: includes/Customizer.php:151
 msgid "Content Width"
 msgstr ""
 
-#: includes/Customizer.php:140
+#: includes/Customizer.php:153
 msgid "You can can still overwrite it by setting page templates."
 msgstr ""
 
-#: includes/Customizer.php:142
+#: includes/Customizer.php:155
 msgid "Narrow"
 msgstr ""
 
-#: includes/Customizer.php:143 includes/Setup.php:91
+#: includes/Customizer.php:156
+#: includes/Setup.php:93
 msgid "Normal"
 msgstr ""
 
-#: includes/Customizer.php:144
+#: includes/Customizer.php:157
 msgid "Wide"
 msgstr ""
 
-#: includes/Customizer.php:145
+#: includes/Customizer.php:158
 msgid "Full"
 msgstr ""
 
-#: includes/Customizer.php:151
+#: includes/Customizer.php:164
 msgid "Dropdown Color Theme"
 msgstr ""
 
-#: includes/Customizer.php:154
+#: includes/Customizer.php:167
+#: includes/Settings/Security.php:299
 msgid "Light"
 msgstr ""
 
-#: includes/Customizer.php:155
+#: includes/Customizer.php:168
+#: includes/Settings/Security.php:300
 msgid "Dark"
 msgstr ""
 
-#: includes/Customizer.php:161
+#: includes/Customizer.php:174
 msgid "Logo height"
 msgstr ""
 
-#: includes/Customizer.php:163
+#: includes/Customizer.php:176
 msgid "Width will be calculated automatically."
 msgstr ""
 
-#: includes/Customizer.php:173
+#: includes/Customizer.php:186
 msgid "Enable sticky header"
 msgstr ""
 
-#: includes/Customizer.php:179
+#: includes/Customizer.php:192
 msgid "Disable section borders"
 msgstr ""
 
-#: includes/Customizer.php:185
+#: includes/Customizer.php:198
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/Customizer.php:187
+#: includes/Customizer.php:200
 msgid "Quickly add some CSS to your theme by adding it to this block."
 msgstr ""
 
-#: includes/Customizer.php:193
+#: includes/Customizer.php:206
 msgid "Open Graph"
 msgstr ""
 
-#: includes/Customizer.php:199
+#: includes/Customizer.php:212
 msgid "Disable Open Graph"
 msgstr ""
 
-#: includes/Customizer.php:204
+#: includes/Customizer.php:217
 msgid "Open Graph Image"
 msgstr ""
 
-#: includes/Customizer.php:205
+#: includes/Customizer.php:218
 msgid "1200x630 pixels"
 msgstr ""
 
-#: includes/Customizer.php:210
+#: includes/Customizer.php:223
 msgid "Remove 'on [website name]' text"
 msgstr ""
 
-#: includes/Customizer.php:216
+#: includes/Customizer.php:229
 msgid "Homepage"
 msgstr ""
 
-#: includes/Customizer.php:222
-msgid "Intro text"
-msgstr ""
-
-#: includes/Customizer.php:223
-msgid ""
-"Enter your site's tagline to show on homepage under the header. Leave empty "
-"to hide."
-msgstr ""
-
-#: includes/Customizer.php:228
-msgid "Latest resources count"
-msgstr ""
-
-#: includes/Customizer.php:230
-msgid "Enter the max resources number to show on resource sliders."
-msgstr ""
-
 #: includes/Customizer.php:235
-msgid "Disable resource listings"
+msgid "Homepage layout"
+msgstr ""
+
+#: includes/Customizer.php:237
+msgid "Choose from 3 ready-made homepage designs (preview updates live)."
+msgstr ""
+
+#: includes/Customizer.php:239
+msgid "Launch Board (Product Hunt style)"
+msgstr ""
+
+#: includes/Customizer.php:240
+msgid "Directory Hub (Search-first SaaS)"
 msgstr ""
 
 #: includes/Customizer.php:241
-msgid "Disable resource listings sliders"
+msgid "Editorial Showcase (Spotlight & picks)"
 msgstr ""
 
 #: includes/Customizer.php:247
-msgid "Make resource sliders infinite"
+msgid "Intro text"
+msgstr ""
+
+#: includes/Customizer.php:248
+msgid "Enter your site's tagline to show on homepage under the header. Leave empty to hide."
 msgstr ""
 
 #: includes/Customizer.php:253
-msgid "Disable collections"
+msgid "Latest resources count"
 msgstr ""
 
-#: includes/Customizer.php:259
-msgid "Disable latest posts"
+#: includes/Customizer.php:255
+msgid "Enter the max resources number to show on resource sliders."
 msgstr ""
 
-#: includes/Customizer.php:266 includes/Setup.php:115
-#: templates/partials/stats/count-resources.php:1
-#: templates/sections/loop-resource.php:12
-msgid "Resources"
+#: includes/Customizer.php:260
+msgid "Disable resource listings"
+msgstr ""
+
+#: includes/Customizer.php:266
+msgid "Disable resource listings sliders"
 msgstr ""
 
 #: includes/Customizer.php:272
-msgid "Number of resources per page"
+msgid "Make resource sliders infinite"
 msgstr ""
 
 #: includes/Customizer.php:278
-msgid "Number of search results per page"
+msgid "Disable collections"
 msgstr ""
 
 #: includes/Customizer.php:284
+msgid "Disable latest posts"
+msgstr ""
+
+#: includes/Customizer.php:291
+#: includes/Setup.php:126
+#: templates/partials/stats/count-resources.php:1
+#: templates/sections/loop-resource.php:18
+#: templates/sections/loop-resource.php:22
+msgid "Resources"
+msgstr ""
+
+#: includes/Customizer.php:297
+msgid "Number of resources per page"
+msgstr ""
+
+#: includes/Customizer.php:303
+msgid "Number of search results per page"
+msgstr ""
+
+#: includes/Customizer.php:309
 msgid "Display resources as"
 msgstr ""
 
-#: includes/Customizer.php:287 includes/Customizer.php:453
+#: includes/Customizer.php:312
+#: includes/Customizer.php:553
 msgid "Tile"
 msgstr ""
 
-#: includes/Customizer.php:288 includes/Customizer.php:454
+#: includes/Customizer.php:313
+#: includes/Customizer.php:554
 msgid "Card"
 msgstr ""
 
-#: includes/Customizer.php:289 includes/Customizer.php:455
+#: includes/Customizer.php:314
+#: includes/Customizer.php:555
 msgid "Card (blank)"
 msgstr ""
 
-#: includes/Customizer.php:290
+#: includes/Customizer.php:315
 msgid "List"
 msgstr ""
 
-#: includes/Customizer.php:296
+#: includes/Customizer.php:316
+msgid "Launch List (Product Hunt style)"
+msgstr ""
+
+#: includes/Customizer.php:322
 msgid "Resouce image aspect ratio"
 msgstr ""
 
-#: includes/Customizer.php:314
+#: includes/Customizer.php:340
 msgid "Display resource content in a separate section"
 msgstr ""
 
-#: includes/Customizer.php:320
+#: includes/Customizer.php:346
 msgid "Disable featured panel"
 msgstr ""
 
-#: includes/Customizer.php:326
+#: includes/Customizer.php:352
 msgid "Disable description"
 msgstr ""
 
-#: includes/Customizer.php:332 includes/Customizer.php:599
+#: includes/Customizer.php:358
+#: includes/Customizer.php:764
 msgid "Disable date"
 msgstr ""
 
-#: includes/Customizer.php:338 includes/Customizer.php:593
+#: includes/Customizer.php:364
+#: includes/Customizer.php:758
 msgid "Disable tags"
 msgstr ""
 
-#: includes/Customizer.php:344
+#: includes/Customizer.php:370
 msgid "Disable thumbnails on resource list"
 msgstr ""
 
-#: includes/Customizer.php:350
+#: includes/Customizer.php:376
 msgid "Disable thumbnails on resource page"
 msgstr ""
 
-#: includes/Customizer.php:356
+#: includes/Customizer.php:382
 msgid "Disable website button"
 msgstr ""
 
-#: includes/Customizer.php:362 includes/Customizer.php:605
+#: includes/Customizer.php:388
+#: includes/Customizer.php:770
 msgid "Disable view count"
 msgstr ""
 
-#: includes/Customizer.php:368
+#: includes/Customizer.php:394
 msgid "Disable upvoting"
 msgstr ""
 
-#: includes/Customizer.php:374 includes/Customizer.php:587
+#: includes/Customizer.php:400
+#: includes/Customizer.php:752
 msgid "Disable sharing"
 msgstr ""
 
-#: includes/Customizer.php:380
+#: includes/Customizer.php:406
 msgid "Disable author link"
 msgstr ""
 
-#: includes/Customizer.php:387
+#: includes/Customizer.php:413
 msgid "Disable bookmarking"
 msgstr ""
 
-#: includes/Customizer.php:394 includes/Customizer.php:611
+#: includes/Customizer.php:420
+#: includes/Customizer.php:776
 msgid "Disable ratings"
 msgstr ""
 
-#: includes/Customizer.php:401
+#: includes/Customizer.php:427
 msgid "Disable sorting"
 msgstr ""
 
-#: includes/Customizer.php:407
+#: includes/Customizer.php:433
 msgid "Disable filters"
 msgstr ""
 
-#: includes/Customizer.php:413
+#: includes/Customizer.php:439
+msgid "Disable homepage launch leaderboard"
+msgstr ""
+
+#: includes/Customizer.php:445
+msgid "Default leaderboard period"
+msgstr ""
+
+#: includes/Customizer.php:448
+#: includes/Extensions/Launches.php:211
+#: includes/Settings/DemoData.php:7028
+msgid "Today"
+msgstr ""
+
+#: includes/Customizer.php:449
+#: includes/Extensions/Launches.php:212
+#: includes/Settings/DemoData.php:7030
+msgid "This Week"
+msgstr ""
+
+#: includes/Customizer.php:450
+#: includes/Extensions/Launches.php:213
+#: includes/Settings/DemoData.php:7032
+msgid "This Month"
+msgstr ""
+
+#: includes/Customizer.php:451
+#: includes/Extensions/Launches.php:214
+#: includes/Settings/DemoData.php:7034
+msgid "All Time"
+msgstr ""
+
+#: includes/Customizer.php:457
+msgid "Hide \"Today\" leaderboard tab"
+msgstr ""
+
+#: includes/Customizer.php:463
+msgid "Hide \"This Week\" leaderboard tab"
+msgstr ""
+
+#: includes/Customizer.php:469
+msgid "Hide \"This Month\" leaderboard tab"
+msgstr ""
+
+#: includes/Customizer.php:475
+msgid "Leaderboard items per tab"
+msgstr ""
+
+#: includes/Customizer.php:481
+msgid "Disable pricing badge"
+msgstr ""
+
+#: includes/Customizer.php:487
+msgid "Disable comment count on listings"
+msgstr ""
+
+#: includes/Customizer.php:493
+msgid "Disable Maker badge in comments"
+msgstr ""
+
+#: includes/Customizer.php:499
+msgid "Allow guest (logged-out) upvotes"
+msgstr ""
+
+#: includes/Customizer.php:500
+msgid "Disabled by default to prevent spam. Users must sign in to upvote."
+msgstr ""
+
+#: includes/Customizer.php:506
+msgid "Allow guest (logged-out) comments"
+msgstr ""
+
+#: includes/Customizer.php:507
+msgid "Disabled by default to prevent spam. Users must sign in to comment."
+msgstr ""
+
+#: includes/Customizer.php:513
 msgid "Restrict guest upvoting"
 msgstr ""
 
-#: includes/Customizer.php:420 templates/partials/filters.php:82
+#: includes/Customizer.php:520
+#: templates/partials/filters.php:82
 msgid "Sort by"
 msgstr ""
 
-#: includes/Customizer.php:423 templates/partials/filters.php:35
+#: includes/Customizer.php:523
+#: templates/partials/filters.php:35
 #: templates/partials/filters.php:40
 msgid "Date"
 msgstr ""
 
-#: includes/Customizer.php:425 includes/Settings/Faker.php:127
-#: templates/partials/filters.php:58 templates/partials/stats/views.php:2
+#: includes/Customizer.php:525
+#: includes/Settings/Faker.php:155
+#: templates/partials/filters.php:58
+#: templates/partials/stats/views.php:2
 msgid "Views"
 msgstr ""
 
-#: includes/Customizer.php:426 includes/Settings/Faker.php:111
-#: templates/partials/filters.php:66 templates/partials/stats/upvotes.php:11
+#: includes/Customizer.php:526
+#: includes/Settings/DemoData.php:7021
+#: includes/Settings/Faker.php:138
+#: templates/partials/filters.php:66
+#: templates/partials/stats/upvotes.php:11
 msgid "Upvotes"
 msgstr ""
 
-#: includes/Customizer.php:427 templates/partials/filters.php:74
+#: includes/Customizer.php:527
+#: templates/partials/filters.php:74
 #: templates/partials/stats/ratings.php:5
 msgid "Ratings"
 msgstr ""
 
-#: includes/Customizer.php:433
+#: includes/Customizer.php:533
 msgid "Sort order"
 msgstr ""
 
-#: includes/Customizer.php:436
+#: includes/Customizer.php:536
 msgid "Ascending"
 msgstr ""
 
-#: includes/Customizer.php:437
+#: includes/Customizer.php:537
 msgid "Descending"
 msgstr ""
 
-#: includes/Customizer.php:444 includes/Setup.php:139
-#: templates/sections/collections.php:17
+#: includes/Customizer.php:544
+#: includes/Setup.php:150
 msgid "Collections"
 msgstr ""
 
-#: includes/Customizer.php:450
+#: includes/Customizer.php:550
 msgid "Display collections as"
 msgstr ""
 
-#: includes/Customizer.php:461
+#: includes/Customizer.php:561
 msgid "Disable collection thumbs"
 msgstr ""
 
-#: includes/Customizer.php:467
+#: includes/Customizer.php:567
 msgid "Disable collection stats"
 msgstr ""
 
-#: includes/Customizer.php:474
+#: includes/Customizer.php:574
 msgid "Submissions"
 msgstr ""
 
-#: includes/Customizer.php:480
+#: includes/Customizer.php:580
 msgid "Disable user submissions"
 msgstr ""
 
-#: includes/Customizer.php:486
+#: includes/Customizer.php:586
+msgid "Allow guest (logged-out) submissions"
+msgstr ""
+
+#: includes/Customizer.php:587
+msgid "Disabled by default to prevent spam. Users must sign in before submitting."
+msgstr ""
+
+#: includes/Customizer.php:593
 msgid "Inform me about new submissions"
 msgstr ""
 
-#: includes/Customizer.php:492
+#: includes/Customizer.php:599
 msgid "Disable asking for submitter info"
 msgstr ""
 
-#: includes/Customizer.php:498
+#: includes/Customizer.php:605
 msgid "Disable image auto-fetching"
 msgstr ""
 
-#: includes/Customizer.php:504
+#: includes/Customizer.php:611
 msgid "Submit form page"
 msgstr ""
 
-#: includes/Customizer.php:505
-msgid ""
-"Select one if you want to display the submit form on a standard page instead "
-"of in a popup. Make sure to put [curato-submit] shortode on the page."
+#: includes/Customizer.php:612
+msgid "All Submit buttons link to this dedicated page (assign the \"Submit a Product\" template or [curato-submit] shortcode)."
 msgstr ""
 
-#: includes/Customizer.php:510
-msgid "Submission tagline"
-msgstr ""
-
-#: includes/Customizer.php:511
-msgid "Internet is huge! Help us find great content"
-msgstr ""
-
-#: includes/Customizer.php:516
-msgid "Submission consent"
-msgstr ""
-
-#: includes/Customizer.php:521
-msgid "Submission \"Thank You\" message"
-msgstr ""
-
-#: includes/Customizer.php:522
-msgid ""
-"Thank you for your contribution. The submission was sent to the website "
-"owners for review."
-msgstr ""
-
-#: includes/Customizer.php:527
-msgid "Submission \"Failure\" message"
-msgstr ""
-
-#: includes/Customizer.php:528
-msgid "Your submission could not be processed."
-msgstr ""
-
-#: includes/Customizer.php:534 templates/sections/loop-post.php:24
-msgid "Blog"
-msgstr ""
-
-#: includes/Customizer.php:540
-msgid "Blog list layout"
-msgstr ""
-
-#: includes/Customizer.php:543
-msgid "Tiles"
-msgstr ""
-
-#: includes/Customizer.php:544
-msgid "Excerpts"
-msgstr ""
-
-#: includes/Customizer.php:545
-msgid "Mixed"
-msgstr ""
-
-#: includes/Customizer.php:551
-msgid "Blog post layout"
-msgstr ""
-
-#: includes/Customizer.php:554
-msgid "Hero"
-msgstr ""
-
-#: includes/Customizer.php:555
-msgid "No Hero"
-msgstr ""
-
-#: includes/Customizer.php:561
-msgid "Number of blog posts per page"
-msgstr ""
-
-#: includes/Customizer.php:567
-msgid "Blog post image aspect ratio"
-msgstr ""
-
-#: includes/Customizer.php:581
-msgid "Disable author"
+#: includes/Customizer.php:617
+msgid "Submission page heading"
 msgstr ""
 
 #: includes/Customizer.php:618
-msgid "Pagination"
+#: templates/sections/submit.php:9
+#: templates/sections/submit.php:488
+msgid "Submit your tool"
+msgstr ""
+
+#: includes/Customizer.php:623
+msgid "Submission tagline"
 msgstr ""
 
 #: includes/Customizer.php:624
-msgid "Pagination type"
-msgstr ""
-
-#: includes/Customizer.php:627
-msgid "Standard"
-msgstr ""
-
-#: includes/Customizer.php:628
-msgid "Load More"
+msgid "Submit your product to get dofollow backlinks, website visitors, new customers, and boost visibility across search and AI tools."
 msgstr ""
 
 #: includes/Customizer.php:629
-msgid "Infinite scroll"
+msgid "Show Free / Premium plan cards on submit page"
 msgstr ""
 
-#: includes/Customizer.php:636
-msgid "Social Profiles"
+#: includes/Customizer.php:635
+msgid "Premium plan price"
+msgstr ""
+
+#: includes/Customizer.php:641
+msgid "Premium plan billing note"
 msgstr ""
 
 #: includes/Customizer.php:642
-msgid "ReCaptcha"
+msgid "Per Product"
+msgstr ""
+
+#: includes/Customizer.php:647
+msgid "Premium plan checkout URL (optional)"
 msgstr ""
 
 #: includes/Customizer.php:648
-msgid "Enable reCAPTCHA"
+msgid "Stripe / LemonSqueezy / Paddle payment link shown after a Premium submission is created."
+msgstr ""
+
+#: includes/Customizer.php:653
+msgid "Sidebar stat 1 value (optional)"
 msgstr ""
 
 #: includes/Customizer.php:654
-msgid "reCAPTCHA Site key"
+msgid "Leave empty to show your live published listing count."
 msgstr ""
 
-#: includes/Customizer.php:655 includes/Customizer.php:661
-#, php-format
-msgid "Register at <a href=\"%1$s\" target=\"_blank\">reCAPTCHA</a>."
+#: includes/Customizer.php:659
+msgid "Sidebar stat 1 label (optional)"
 msgstr ""
 
-#: includes/Customizer.php:660
-msgid "reCAPTCHA Secret key"
+#: includes/Customizer.php:664
+msgid "Sidebar stat 2 value (optional)"
 msgstr ""
 
-#: includes/Customizer.php:667
-msgid "Ads"
+#: includes/Customizer.php:665
+msgid "Leave empty to show your live total upvotes count."
 msgstr ""
 
-#: includes/Customizer.php:673
-msgid "Disable ads"
+#: includes/Customizer.php:670
+msgid "Sidebar stat 2 label (optional)"
 msgstr ""
 
-#: includes/Customizer.php:679
-msgid "Show ads only on homepage"
+#: includes/Customizer.php:675
+msgid "Sidebar stats footnote (optional)"
 msgstr ""
 
-#: includes/Customizer.php:685
-msgid "Ad link URL"
+#: includes/Customizer.php:676
+msgid "e.g., Powered by Google Analytics"
 msgstr ""
 
-#: includes/Customizer.php:690
-msgid "Ad image (Desktop)"
+#: includes/Customizer.php:681
+msgid "Submission consent"
 msgstr ""
 
-#: includes/Customizer.php:691 includes/Customizer.php:697
-#, php-format
-msgid ""
-"We recommend using a rectangle horizontal image that is at least %1$d pixels "
-"wide."
+#: includes/Customizer.php:686
+msgid "Submission \"Thank You\" message"
 msgstr ""
 
-#: includes/Customizer.php:696
-msgid "Ad image (Tablet)"
+#: includes/Customizer.php:687
+msgid "Thank you for your contribution. Your submission was sent for review and will go live once approved."
 msgstr ""
 
-#: includes/Customizer.php:702
-msgid "Ad image (Mobile)"
+#: includes/Customizer.php:692
+msgid "Submission \"Failure\" message"
 msgstr ""
 
-#: includes/Customizer.php:703
-#, php-format
-msgid ""
-"We recommend using a rectangle vertical image that is at least %1$d pixels "
-"wide."
+#: includes/Customizer.php:693
+msgid "Your submission could not be processed."
+msgstr ""
+
+#: includes/Customizer.php:699
+#: includes/Settings/SetupGuide.php:92
+#: templates/sections/loop-post.php:24
+msgid "Blog"
+msgstr ""
+
+#: includes/Customizer.php:705
+msgid "Blog list layout"
 msgstr ""
 
 #: includes/Customizer.php:708
-msgid "Ad HTML code"
+msgid "Tiles"
 msgstr ""
 
 #: includes/Customizer.php:709
-msgid ""
-"Insert your Google AdSense (or other) generated HTML code to display ads in "
-"designated areas."
+msgid "Excerpts"
 msgstr ""
 
-#: includes/Customizer.php:715 templates/partials/newsletter.php:28
-msgid "Newsletter"
+#: includes/Customizer.php:710
+msgid "Mixed"
 msgstr ""
 
-#: includes/Customizer.php:721
-msgid "Disable newsletter"
+#: includes/Customizer.php:716
+msgid "Blog post layout"
 msgstr ""
 
-#: includes/Customizer.php:727
-msgid "Form action URL"
+#: includes/Customizer.php:719
+msgid "Hero"
 msgstr ""
 
-#: includes/Customizer.php:728
-#, php-format
-msgid ""
-"We support Mailchimp, ConvertKit, Revue and AWeber. <a href=\"%1$s\" target="
-"\"_blank\">Learn how to find your URL</a>."
+#: includes/Customizer.php:720
+msgid "No Hero"
 msgstr ""
 
-#: includes/Customizer.php:733
-msgid "Newsletter tagline"
+#: includes/Customizer.php:726
+msgid "Number of blog posts per page"
 msgstr ""
 
-#: includes/Customizer.php:734
-msgid "Never miss a thing! Sign up for our newsletter to stay updated."
+#: includes/Customizer.php:732
+msgid "Blog post image aspect ratio"
 msgstr ""
 
-#: includes/Customizer.php:739
-msgid "Newsletter consent"
-msgstr ""
-
-#: includes/Customizer.php:745
-msgid "Theme Options"
-msgstr ""
-
-#: includes/Customizer.php:751
-msgid "Disable theme credits"
-msgstr ""
-
-#: includes/Customizer.php:757
-msgid "Disable search"
-msgstr ""
-
-#: includes/Customizer.php:763
-msgid "Disable \"ref\" attribute"
-msgstr ""
-
-#: includes/Customizer.php:769
-msgid "Disable \"nofollow\" attribute"
-msgstr ""
-
-#: includes/Customizer.php:775
-msgid "Disable cookies"
-msgstr ""
-
-#: includes/Customizer.php:781
-msgid "About copy (footer)"
+#: includes/Customizer.php:746
+msgid "Disable author"
 msgstr ""
 
 #: includes/Customizer.php:783
-msgid ""
-"Enter your site's description displayed in the footer section. You can use "
-"basic HTML tags here (<p>, <a>, <strong>, <i>)."
-msgstr ""
-
-#: includes/Customizer.php:788
-msgid "Copyright text"
+msgid "Pagination"
 msgstr ""
 
 #: includes/Customizer.php:789
-#, php-format
+msgid "Pagination type"
+msgstr ""
+
+#: includes/Customizer.php:792
+msgid "Standard"
+msgstr ""
+
+#: includes/Customizer.php:793
+msgid "Load More"
+msgstr ""
+
+#: includes/Customizer.php:794
+msgid "Infinite scroll"
+msgstr ""
+
+#: includes/Customizer.php:801
+msgid "Social Profiles"
+msgstr ""
+
+#: includes/Customizer.php:807
+msgid "ReCaptcha"
+msgstr ""
+
+#: includes/Customizer.php:813
+msgid "Enable reCAPTCHA"
+msgstr ""
+
+#: includes/Customizer.php:819
+msgid "reCAPTCHA Site key"
+msgstr ""
+
+#: includes/Customizer.php:820
+#: includes/Customizer.php:826
+msgid "Register at <a href=\"%1$s\" target=\"_blank\">reCAPTCHA</a>."
+msgstr ""
+
+#: includes/Customizer.php:825
+msgid "reCAPTCHA Secret key"
+msgstr ""
+
+#: includes/Customizer.php:832
+msgid "Ads"
+msgstr ""
+
+#: includes/Customizer.php:838
+msgid "Disable ads"
+msgstr ""
+
+#: includes/Customizer.php:844
+msgid "Show ads only on homepage"
+msgstr ""
+
+#: includes/Customizer.php:850
+msgid "Ad link URL"
+msgstr ""
+
+#: includes/Customizer.php:855
+msgid "Ad image (Desktop)"
+msgstr ""
+
+#: includes/Customizer.php:856
+#: includes/Customizer.php:862
+msgid "We recommend using a rectangle horizontal image that is at least %1$d pixels wide."
+msgstr ""
+
+#: includes/Customizer.php:861
+msgid "Ad image (Tablet)"
+msgstr ""
+
+#: includes/Customizer.php:867
+msgid "Ad image (Mobile)"
+msgstr ""
+
+#: includes/Customizer.php:868
+msgid "We recommend using a rectangle vertical image that is at least %1$d pixels wide."
+msgstr ""
+
+#: includes/Customizer.php:873
+msgid "Ad HTML code"
+msgstr ""
+
+#: includes/Customizer.php:874
+msgid "Insert your Google AdSense (or other) generated HTML code to display ads in designated areas."
+msgstr ""
+
+#: includes/Customizer.php:880
+#: templates/partials/newsletter.php:28
+msgid "Newsletter"
+msgstr ""
+
+#: includes/Customizer.php:886
+msgid "Disable newsletter"
+msgstr ""
+
+#: includes/Customizer.php:892
+msgid "Form action URL"
+msgstr ""
+
+#: includes/Customizer.php:893
+msgid "Enter the form action URL from your newsletter provider (e.g., Mailchimp, ConvertKit, or AWeber)."
+msgstr ""
+
+#: includes/Customizer.php:898
+msgid "Newsletter tagline"
+msgstr ""
+
+#: includes/Customizer.php:899
+msgid "Never miss a thing! Sign up for our newsletter to stay updated."
+msgstr ""
+
+#: includes/Customizer.php:904
+msgid "Newsletter consent"
+msgstr ""
+
+#: includes/Customizer.php:910
+msgid "Theme Options"
+msgstr ""
+
+#: includes/Customizer.php:916
+msgid "Disable theme credits"
+msgstr ""
+
+#: includes/Customizer.php:922
+msgid "Disable search"
+msgstr ""
+
+#: includes/Customizer.php:928
+msgid "Disable \"ref\" attribute"
+msgstr ""
+
+#: includes/Customizer.php:934
+msgid "Disable \"nofollow\" attribute"
+msgstr ""
+
+#: includes/Customizer.php:940
+msgid "Disable cookies"
+msgstr ""
+
+#: includes/Customizer.php:946
+msgid "Affiliate ID"
+msgstr ""
+
+#: includes/Customizer.php:947
+msgid "Optional affiliate ID appended to footer credit links as the \"aff\" query parameter."
+msgstr ""
+
+#: includes/Customizer.php:952
+msgid "About copy (footer)"
+msgstr ""
+
+#: includes/Customizer.php:954
+msgid "Enter your site's description displayed in the footer section. You can use basic HTML tags here (<p>, <a>, <strong>, <i>)."
+msgstr ""
+
+#: includes/Customizer.php:959
+msgid "Copyright text"
+msgstr ""
+
+#: includes/Customizer.php:960
 msgid "&copy; %1$s %2$s"
 msgstr ""
 
-#: includes/Extensions/Bookmarks.php:49
+#: includes/Extensions/Bookmarks.php:65
 msgid "Remove bookmark"
 msgstr ""
 
-#: includes/Extensions/Bookmarks.php:52 includes/Extensions/Bookmarks.php:103
+#: includes/Extensions/Bookmarks.php:67
+#: includes/Extensions/Bookmarks.php:121
 msgid "Bookmark"
 msgstr ""
 
-#: includes/Extensions/Bookmarks.php:103
+#: includes/Extensions/Bookmarks.php:121
 #: templates/addons/members/dashboard.php:27
 msgid "Bookmarked"
 msgstr ""
 
-#: includes/Extensions/Submissions.php:53
-msgid "Please fill out required fields."
+#: includes/Extensions/Launches.php:55
+msgid "None"
 msgstr ""
 
-#: includes/Extensions/Submissions.php:60
-msgid "Your request could not be processed."
+#: includes/Extensions/Launches.php:56
+#: includes/Extensions/Launches.php:476
+msgid "Free"
 msgstr ""
 
-#: includes/Extensions/Submissions.php:116
-#, php-format
-msgid "%s: New user submission"
+#: includes/Extensions/Launches.php:57
+msgid "Freemium"
 msgstr ""
 
-#: includes/Extensions/Upvotes.php:52
-msgid "Remove upvote"
+#: includes/Extensions/Launches.php:58
+msgid "Paid"
 msgstr ""
 
-#: includes/Extensions/Upvotes.php:55
-msgid "Upvote"
+#: includes/Extensions/Launches.php:59
+msgid "One-time"
 msgstr ""
 
-#: includes/Helpers.php:84
-#, php-format
-msgid "Curato requires PHP %1$s or greater. You have %2$s."
+#: includes/Extensions/Launches.php:60
+msgid "Open Source"
 msgstr ""
 
-#: includes/Helpers.php:95
-#, php-format
-msgid "Curato requires WordPress %1$s or greater. You have %2$s."
+#: includes/Extensions/Launches.php:373
+msgid "Launch Details"
 msgstr ""
 
-#: includes/Helpers.php:217
-#, php-format
-msgid "%s on %s"
+#: includes/Extensions/Launches.php:402
+msgid "One-line tagline"
 msgstr ""
 
-#: includes/Helpers.php:424
-msgid "Reply"
+#: includes/Extensions/Launches.php:404
+msgid "e.g., AI session replay and debugging for dev teams"
 msgstr ""
 
-#: includes/Helpers.php:428
-msgid "Your comment is awaiting moderation."
+#: includes/Extensions/Launches.php:405
+msgid "Shown in launch feed rows and below the title on single pages. Falls back to the excerpt if empty."
 msgstr ""
 
-#: includes/Settings.php:83
-#, php-format
-msgid "%s License"
+#: includes/Extensions/Launches.php:409
+msgid "Pricing model"
 msgstr ""
 
-#: includes/Settings/Addons.php:94 templates/sections/entry-resource.php:82
-#: templates/sections/excerpt-post.php:19 templates/sections/tile-post.php:39
-msgid "Read more"
+#: includes/Extensions/Launches.php:419
+#: templates/emails/submission.php:31
+#: templates/sections/submit.php:239
+msgid "Website URL"
 msgstr ""
 
-#: includes/Settings/Addons.php:99
-msgid "Please use a valid license to enable."
+#: includes/Extensions/Launches.php:422
+msgid "Primary launch URL used when no ACF links repeater or external meta key is set."
 msgstr ""
 
-#: includes/Settings/Addons.php:103
-msgid "Upgrade now"
+#: includes/Extensions/Launches.php:426
+msgid "Maker account"
 msgstr ""
 
-#: includes/Settings/Addons.php:104
-#, php-format
-msgid "Available in the %s plan."
+#: includes/Extensions/Launches.php:429
+msgid "— None (use post author or custom name) —"
 msgstr ""
 
-#: includes/Settings/Addons.php:109
-#, php-format
-msgid "Enable %s Addon"
+#: includes/Extensions/Launches.php:434
+msgid "Replies from this user (or the post author) display a Maker badge in comments."
 msgstr ""
 
-#: includes/Settings/Faker.php:59
-msgid "You need to provide both values for the range!"
+#: includes/Extensions/Launches.php:438
+msgid "Maker name (optional)"
 msgstr ""
 
-#: includes/Settings/Faker.php:79
-msgid "Fake counters successfully generated!"
+#: includes/Extensions/Launches.php:440
+msgid "Overrides linked account name or works standalone"
 msgstr ""
 
-#: includes/Settings/Faker.php:102
-msgid "Fake counter generators"
+#: includes/Extensions/Launches.php:444
+msgid "Maker URL (optional)"
 msgstr ""
 
-#: includes/Settings/Faker.php:105
-msgid "Adds fake values for your upvote or view counters."
+#: includes/Extensions/Launches.php:450
+#: templates/sections/entry-resource.php:103
+msgid "Verified maker"
 msgstr ""
 
-#: includes/Settings/Faker.php:115 includes/Settings/Faker.php:131
-#: includes/Vendors/Almond.php:44
-msgid "Start"
+#: includes/Extensions/Launches.php:454
+msgid "Show verified badge next to Maker attribution"
 msgstr ""
 
-#: includes/Settings/Faker.php:116 includes/Settings/Faker.php:132
-msgid "End"
+#: includes/Extensions/Launches.php:459
+msgid "Total users (optional)"
 msgstr ""
 
-#: includes/Settings/Faker.php:117 includes/Settings/Faker.php:133
-msgid "Generate"
+#: includes/Extensions/Launches.php:465
+msgid "Launched year (optional)"
 msgstr ""
 
-#: includes/Settings/Faker.php:121 includes/Settings/Faker.php:137
-#, php-format
-msgid "Pick a range to generate %1$s from."
+#: includes/Extensions/Launches.php:471
+msgid "Submission plan"
 msgstr ""
 
-#: includes/Settings/Faker.php:121
-msgid "upvotes"
+#: includes/Extensions/Launches.php:475
+msgid "— Not set —"
 msgstr ""
 
-#: includes/Settings/Faker.php:137
-msgid "views"
+#: includes/Extensions/Launches.php:477
+msgid "Premium"
 msgstr ""
 
-#: includes/Settings/Licenser.php:51
-msgid "To receive updates, please enter your valid license key."
-msgstr ""
-
-#: includes/Settings/Licenser.php:52
-msgid "License Key"
-msgstr ""
-
-#: includes/Settings/Licenser.php:53
-msgid "License Action"
-msgstr ""
-
-#: includes/Settings/Licenser.php:54
-msgid "Deactivate License"
-msgstr ""
-
-#: includes/Settings/Licenser.php:55
-msgid "Activate License"
-msgstr ""
-
-#: includes/Settings/Licenser.php:56 includes/Settings/Licenser.php:69
-msgid "License status is unknown."
-msgstr ""
-
-#: includes/Settings/Licenser.php:57
-msgid "Renew?"
-msgstr ""
-
-#: includes/Settings/Licenser.php:58
-msgid "unlimited"
-msgstr ""
-
-#: includes/Settings/Licenser.php:59
-msgid "License key is active."
-msgstr ""
-
-#: includes/Settings/Licenser.php:60
-#, php-format
-msgid "Expires %s."
-msgstr ""
-
-#: includes/Settings/Licenser.php:61
-#, php-format
-msgid "You have %1$s / %2$s sites activated."
-msgstr ""
-
-#: includes/Settings/Licenser.php:62
-#, php-format
-msgid "License key expired %s."
-msgstr ""
-
-#: includes/Settings/Licenser.php:63
-msgid "License key has expired."
-msgstr ""
-
-#: includes/Settings/Licenser.php:64
-msgid "License keys do not match."
-msgstr ""
-
-#: includes/Settings/Licenser.php:65
-msgid "License is invalid."
-msgstr ""
-
-#: includes/Settings/Licenser.php:66
-msgid "License is inactive."
-msgstr ""
-
-#: includes/Settings/Licenser.php:67
-msgid "License key is disabled."
-msgstr ""
-
-#: includes/Settings/Licenser.php:68
-msgid "Site is inactive."
-msgstr ""
-
-#: includes/Settings/Licenser.php:74
-#, php-format
-msgid "Your license key expired on %s."
-msgstr ""
-
-#: includes/Settings/Licenser.php:75
-msgid "Your license key has been disabled."
-msgstr ""
-
-#: includes/Settings/Licenser.php:76 includes/Settings/Licenser.php:77
-msgid "Your license key is invalid."
-msgstr ""
-
-#: includes/Settings/Licenser.php:78
-#, php-format
-msgid "This appears to be an invalid license key for %s."
-msgstr ""
-
-#: includes/Settings/Licenser.php:79
-msgid "Your license key has reached its activation limit."
-msgstr ""
-
-#: includes/Settings/Licenser.php:80
-msgid "An error occurred, please try again."
-msgstr ""
-
-#: includes/Setup.php:63
-msgid "Black"
-msgstr ""
-
-#: includes/Setup.php:68
-msgid "Gray"
-msgstr ""
-
-#: includes/Setup.php:73
-msgid "White"
-msgstr ""
-
-#: includes/Setup.php:86
-msgid "Small"
-msgstr ""
-
-#: includes/Setup.php:96
-msgid "Medium"
-msgstr ""
-
-#: includes/Setup.php:101
-msgid "Large"
-msgstr ""
-
-#: includes/Setup.php:106
-msgid "Huge"
-msgstr ""
-
-#: includes/Setup.php:114 includes/Setup.php:116 includes/Vendors/ACF.php:44
-msgid "Resource"
-msgstr ""
-
-#: includes/Setup.php:124
-msgid "Add New Resource"
-msgstr ""
-
-#: includes/Setup.php:125
-msgid "Edit Resource"
-msgstr ""
-
-#: includes/Setup.php:126
-msgid "New Resource"
-msgstr ""
-
-#: includes/Setup.php:127
-msgid "View Resource"
-msgstr ""
-
-#: includes/Setup.php:128
-msgid "All Resources"
-msgstr ""
-
-#: includes/Setup.php:129
-msgid "Search Resources"
-msgstr ""
-
-#: includes/Setup.php:130
-msgid "No Resources found."
-msgstr ""
-
-#: includes/Setup.php:131
-msgid "No Resources found in trash."
-msgstr ""
-
-#: includes/Setup.php:138 includes/Setup.php:141 includes/Vendors/ACF.php:97
-#: templates/emails/submission.php:9 templates/sections/submit.php:26
-msgid "Collection"
-msgstr ""
-
-#: includes/Setup.php:145
-msgid "Add Collection"
-msgstr ""
-
-#: includes/Setup.php:146
-msgid "New Collection Name"
-msgstr ""
-
-#: includes/Setup.php:147
-msgid "Edit Collection"
-msgstr ""
-
-#: includes/Setup.php:148
-msgid "Update Collection"
-msgstr ""
-
-#: includes/Setup.php:149
-msgid "Parent Collection"
-msgstr ""
-
-#: includes/Setup.php:150
-msgid "Parent Collection:"
-msgstr ""
-
-#: includes/Setup.php:151
-msgid "All Collections"
-msgstr ""
-
-#: includes/Setup.php:152
-msgid "Search Collections"
-msgstr ""
-
-#: includes/Setup.php:157
-msgid "Tag"
-msgstr ""
-
-#: includes/Setup.php:158
-msgid "Tags"
-msgstr ""
-
-#: includes/Setup.php:160
-msgid "Resource Tag"
-msgstr ""
-
-#: includes/Setup.php:163
-msgid "Add Tag"
-msgstr ""
-
-#: includes/Setup.php:164
-msgid "New Tag Name"
-msgstr ""
-
-#: includes/Setup.php:165
-msgid "Edit Tag"
-msgstr ""
-
-#: includes/Setup.php:166
-msgid "Update Tag"
-msgstr ""
-
-#: includes/Setup.php:167
-msgid "Parent Tag"
-msgstr ""
-
-#: includes/Setup.php:168
-msgid "Parent Tag:"
-msgstr ""
-
-#: includes/Setup.php:169
-msgid "All Tags"
-msgstr ""
-
-#: includes/Setup.php:170
-msgid "Search Tags"
-msgstr ""
-
-#: includes/Vendors/ACF.php:55
+#: includes/Extensions/Launches.php:482
 msgid "Featured on homepage"
 msgstr ""
 
-#: includes/Vendors/ACF.php:62
-msgid "Links"
+#: includes/Extensions/Launches.php:487
+msgid "Highlight this listing in Featured & Spotlight sections"
 msgstr ""
 
-#: includes/Vendors/ACF.php:66
-msgid "Add link"
+#: includes/Extensions/Launches.php:492
+msgid "Sponsored listing"
 msgstr ""
 
-#: includes/Vendors/ACF.php:70
-msgid "Link"
+#: includes/Extensions/Launches.php:497
+msgid "Pin this listing at the very top of all listings with a Sponsored badge"
 msgstr ""
 
-#: includes/Vendors/ACF.php:78 templates/addons/members/profile-form.php:27
-msgid "Website"
+#: includes/Extensions/Submissions.php:80
+msgid "Please select at least one category."
 msgstr ""
 
-#: includes/Vendors/ACF.php:81
-msgid "Deprecated. Please use \"Links\" functionality above."
+#: includes/Extensions/Submissions.php:86
+msgid "Please fill out required fields."
 msgstr ""
 
-#: includes/Vendors/ACF.php:85
-msgid "Submitter"
+#: includes/Extensions/Submissions.php:93
+msgid "Your request could not be processed."
 msgstr ""
 
-#: includes/Vendors/ACF.php:88
-msgid "Read only, will contain the email of resource submitter."
+#: includes/Extensions/Submissions.php:173
+msgid "%s: New user submission"
 msgstr ""
 
-#: includes/Vendors/ACF.php:108
-msgid "Image"
+#: includes/Extensions/Submissions.php:271
+msgid "You do not have permission to edit this listing."
 msgstr ""
 
-#: includes/Vendors/Almond.php:35
-msgid "Theme Setup"
+#: includes/Extensions/Submissions.php:282
+msgid "Unable to update listing. Please try again."
 msgstr ""
 
-#. translators: 1: Title Tag 2: Theme Name 3: Closing Title Tag
-#: includes/Vendors/Almond.php:38
-#, php-format
-msgid "%1$s%2$s Theme wizard &lsaquo; Theme Setup: %3$s%4$s"
+#: includes/Extensions/Submissions.php:355
+msgid "Listing updated successfully!"
 msgstr ""
 
-#: includes/Vendors/Almond.php:39
-msgid "Return to the dashboard"
+#: includes/Extensions/Submissions.php:357
+#: templates/sections/submit.php:129
+#: templates/sections/submit.php:447
+msgid "View Listing →"
 msgstr ""
 
-#: includes/Vendors/Almond.php:40
-msgid "Disable this wizard"
+#: includes/Extensions/Upvotes.php:84
+#: includes/Extensions/Upvotes.php:110
+msgid "Sign in to upvote"
 msgstr ""
 
-#: includes/Vendors/Almond.php:42
-msgid "Skip"
+#: includes/Extensions/Upvotes.php:87
+#: includes/Extensions/Upvotes.php:113
+msgid "Remove upvote"
 msgstr ""
 
-#: includes/Vendors/Almond.php:43 templates/sections/pagination.php:22
-msgid "Next"
+#: includes/Extensions/Upvotes.php:89
+#: includes/Extensions/Upvotes.php:115
+msgid "Upvote"
 msgstr ""
 
-#: includes/Vendors/Almond.php:45
-msgid "Cancel"
+#: includes/Extensions/Upvotes.php:264
+msgid "Too many requests. Please slow down."
 msgstr ""
 
-#: includes/Vendors/Almond.php:46 includes/Vendors/Almond.php:47
-#: includes/Vendors/Almond.php:48
-msgid "Install"
+#: includes/Helpers.php:231
+msgid "%1$s on %2$s"
 msgstr ""
 
-#: includes/Vendors/Almond.php:49
-msgid "Import"
+#: includes/Helpers.php:245
+msgid "Launch Board"
 msgstr ""
 
-#: includes/Vendors/Almond.php:50
-msgid "Activate"
+#: includes/Helpers.php:246
+msgid "Product Hunt-style feed"
 msgstr ""
 
-#: includes/Vendors/Almond.php:51
-msgid "Later"
+#: includes/Helpers.php:247
+msgid "Compact hero + 2-column tabbed upvote leaderboard with a sticky categories & submit sidebar."
 msgstr ""
 
-#. translators: Theme Name
-#: includes/Vendors/Almond.php:54
-#, php-format
-msgid "Activate %s"
+#: includes/Helpers.php:250
+msgid "Directory Hub"
 msgstr ""
 
-#. translators: Theme Name
-#: includes/Vendors/Almond.php:56
-#, php-format
-msgid "%s is Activated"
+#: includes/Helpers.php:251
+msgid "Search-first SaaS directory"
 msgstr ""
 
-#. translators: Theme Name
-#: includes/Vendors/Almond.php:58
-msgid "Enter your license key to enable remote updates and theme support."
+#: includes/Helpers.php:252
+msgid "Big search hero with category quick pills, featured/latest card grid, categories showcase, and blog."
 msgstr ""
 
-#: includes/Vendors/Almond.php:59
-msgid "License key"
+#: includes/Helpers.php:255
+msgid "Editorial Showcase"
 msgstr ""
 
-#: includes/Vendors/Almond.php:60
-msgid "The theme is already registered, so you can go to the next step!"
+#: includes/Helpers.php:256
+msgid "Spotlight & curated picks"
 msgstr ""
 
-#: includes/Vendors/Almond.php:61
-msgid "Your theme is activated! Remote updates and theme support are enabled."
+#: includes/Helpers.php:257
+msgid "Full-width #1 featured product spotlight, compact Top 5 picks list, category cards, and latest articles."
 msgstr ""
 
-#: includes/Vendors/Almond.php:62
-msgid "Need help?"
+#: includes/Helpers.php:347
+msgid "Curato requires PHP %1$s or greater. You have %2$s."
 msgstr ""
 
-#. translators: Theme Name
-#: includes/Vendors/Almond.php:65
-#, php-format
-msgid "Welcome to %s"
+#: includes/Helpers.php:358
+msgid "Curato requires WordPress %1$s or greater. You have %2$s."
 msgstr ""
 
-#: includes/Vendors/Almond.php:66
-msgid "Hi. Welcome back"
+#: includes/Helpers.php:631
+msgid "%s on %s"
 msgstr ""
 
-#: includes/Vendors/Almond.php:67
-msgid ""
-"This wizard will set up your theme, import the demo content and activate the "
-"license. It should only take a few minutes."
+#: includes/Helpers.php:866
+msgid "Product maker"
 msgstr ""
 
-#: includes/Vendors/Almond.php:68
-msgid ""
-"You may have already run this theme setup wizard. If you would like to "
-"proceed anyway, click on the \"Start\" button below."
+#: includes/Helpers.php:868
+#: templates/sections/author.php:111
+#: templates/sections/entry-resource.php:105
+msgid "Maker"
 msgstr ""
 
-#: includes/Vendors/Almond.php:70
-msgid "Install Child Theme"
+#: includes/Helpers.php:882
+msgid "Reply"
 msgstr ""
 
-#: includes/Vendors/Almond.php:71
-msgid "You're good to go!"
+#: includes/Helpers.php:886
+msgid "Your comment is awaiting moderation."
 msgstr ""
 
-#: includes/Vendors/Almond.php:72
-msgid ""
-"Let's build & activate a child theme so you may easily make theme changes."
+#: includes/Settings/Addons.php:125
+msgid "Enable %s Addon"
 msgstr ""
 
-#: includes/Vendors/Almond.php:73
-msgid ""
-"Your child theme has already been installed and is now activated, if it "
-"wasn't already."
+#: includes/Settings/DemoData.php:6886
+msgid "Demo data ready! Created %1$d new listing(s) and %2$d blog post(s). Visit your homepage to preview all 3 layouts."
 msgstr ""
 
-#: includes/Vendors/Almond.php:74
-msgid "Learn about child themes"
+#: includes/Settings/DemoData.php:6891
+#: includes/Settings/SetupGuide.php:327
+msgid "View Site →"
 msgstr ""
 
-#: includes/Vendors/Almond.php:75
-msgid ""
-"Awesome. Your child theme has already been installed and is now activated."
+#: includes/Settings/DemoData.php:6899
+msgid "Removed %d demo item(s). Your real site content was untouched."
 msgstr ""
 
-#: includes/Vendors/Almond.php:76
-msgid "Awesome. Your child theme has been created and is now activated."
+#: includes/Settings/DemoData.php:6910
+msgid "One-Click Demo Content"
 msgstr ""
 
-#: includes/Vendors/Almond.php:78
-msgid "Install Plugins"
+#: includes/Settings/DemoData.php:6912
+msgid "Load realistic sample products, categories, upvotes, comments, ratings, and cover artwork so you can test every Curato homepage layout right away. Everything is tagged and can be removed cleanly in one click."
 msgstr ""
 
-#: includes/Vendors/Almond.php:79
-msgid "You're up to speed!"
+#: includes/Settings/DemoData.php:6916
+msgid "Demo Installed"
 msgstr ""
 
-#: includes/Vendors/Almond.php:80
-msgid ""
-"Let's install some essential WordPress plugins to get your site up to speed."
+#: includes/Settings/DemoData.php:6931
+msgid "Demo Listings (%s)"
 msgstr ""
 
-#: includes/Vendors/Almond.php:81
-msgid ""
-"The required WordPress plugins are all installed and up to date. Press \"Next"
-"\" to continue the setup wizard."
+#: includes/Settings/DemoData.php:6935
+msgid "Categories (%s)"
 msgstr ""
 
-#: includes/Vendors/Almond.php:82 includes/Vendors/Almond.php:86
-msgid "Advanced"
+#: includes/Settings/DemoData.php:6939
+msgid "Tags (%s)"
 msgstr ""
 
-#: includes/Vendors/Almond.php:84
-msgid "Import Content"
+#: includes/Settings/DemoData.php:6943
+msgid "Blog Posts"
 msgstr ""
 
-#: includes/Vendors/Almond.php:85
-msgid ""
-"Let's import content to your website, to help you get familiar with the "
-"theme."
+#: includes/Settings/DemoData.php:6954
+msgid "What will be imported"
 msgstr ""
 
-#: includes/Vendors/Almond.php:88
-msgid "All done. Have fun!"
+#: includes/Settings/DemoData.php:6956
+msgid "%d curated product listings staggered across Today, This Week, This Month & All Time"
 msgstr ""
 
-#. translators: Theme Author
-#: includes/Vendors/Almond.php:91
-msgid "Your theme has been all set up. Enjoy your new theme."
+#: includes/Settings/DemoData.php:6957
+msgid "%d categories & %d tags matching your active directory configuration"
 msgstr ""
 
-#: includes/Vendors/Almond.php:92
-msgid "Extras"
+#: includes/Settings/DemoData.php:6958
+msgid "Upvotes, view counts, 5-star ratings, pricing badges, taglines & Maker badges"
 msgstr ""
 
-#: includes/Vendors/Almond.php:93
-msgid "View your website"
+#: includes/Settings/DemoData.php:6959
+msgid "%d crisp local cover images (zero external downloads required)"
 msgstr ""
 
-#: includes/Vendors/Almond.php:146
-msgid "Demo Import"
+#: includes/Settings/DemoData.php:6965
+msgid "Include 3 sample blog posts"
 msgstr ""
 
-#: includes/Vendors/ThemeUpdater/Admin.php:33
-msgid ""
-"Updating this theme may lose the customizations you have made directly in "
-"the source code."
+#: includes/Settings/DemoData.php:6969
+msgid "Include sample comments & Maker replies"
 msgstr ""
 
-#: includes/Vendors/ThemeUpdater/Admin.php:34
-#, php-format
-msgid ""
-"<strong>%1$s %2$s</strong> is available. <a href=\"%3$s\" class=\"thickbox\" "
-"title=\"%4s\">Check out what's new</a> or <a href=\"%5$s\"%6$s>update now</"
-"a>."
+#: includes/Settings/DemoData.php:6973
+msgid "Create missing recommended pages (Submit, Top Launches, Browse, Categories, Blog)"
 msgstr ""
 
-#: search.php:20
+#: includes/Settings/DemoData.php:6979
+msgid "Restore Missing Demo Items"
+msgstr ""
+
+#: includes/Settings/DemoData.php:6979
+#: includes/Settings/SetupGuide.php:368
+msgid "Load Demo Data"
+msgstr ""
+
+#: includes/Settings/DemoData.php:6982
+msgid "View Site"
+msgstr ""
+
+#: includes/Settings/DemoData.php:6988
+msgid "Safe cleanup"
+msgstr ""
+
+#: includes/Settings/DemoData.php:6990
+msgid "Every imported listing, blog post, category, tag, comment, and cover image is tagged internally. Removing demo data deletes only Curato sample items and never touches your real content."
+msgstr ""
+
+#: includes/Settings/DemoData.php:6994
+msgid "Remove all Curato demo listings, sample blog posts, demo categories, comments, and demo images? Your real content will not be affected."
+msgstr ""
+
+#: includes/Settings/DemoData.php:6999
+msgid "Remove All Demo Data"
+msgstr ""
+
+#: includes/Settings/DemoData.php:7004
+msgid "No demo content is currently installed."
+msgstr ""
+
+#: includes/Settings/DemoData.php:7012
+msgid "Sample Listings Preview"
+msgstr ""
+
+#: includes/Settings/DemoData.php:7013
+msgid "These products cover all pricing models, categories, and leaderboard tabs."
+msgstr ""
+
+#: includes/Settings/DemoData.php:7017
+msgid "Product"
+msgstr ""
+
+#: includes/Settings/DemoData.php:7018
+#: templates/emails/submission.php:19
+#: templates/sections/submit.php:247
+msgid "Tagline"
+msgstr ""
+
+#: includes/Settings/DemoData.php:7019
+#: templates/emails/submission.php:43
+#: templates/home/directory.php:167
+#: templates/sections/submit.php:337
+msgid "Pricing"
+msgstr ""
+
+#: includes/Settings/DemoData.php:7020
+msgid "Window"
+msgstr ""
+
+#: includes/Settings/Directory.php:395
+msgid "Directory settings saved and URLs refreshed automatically."
+msgstr ""
+
+#: includes/Settings/Directory.php:399
+msgid "One or more directory settings are currently overridden by constants in wp-config.php."
+msgstr ""
+
+#: includes/Settings/Directory.php:402
+msgid "Choose Where Your Listings Live"
+msgstr ""
+
+#: includes/Settings/Directory.php:404
+msgid "Pick an option below — no code or manual permalink flushing needed. Curato updates your URLs automatically when you save."
+msgstr ""
+
+#: includes/Settings/Directory.php:414
+msgid "Use Curato’s Built-in Directory"
+msgstr ""
+
+#: includes/Settings/Directory.php:415
+msgid "Best for new sites. Uses simple built-in listings, categories, and tags."
+msgstr ""
+
+#: includes/Settings/Directory.php:420
+msgid "Connect Existing Listings"
+msgstr ""
+
+#: includes/Settings/Directory.php:423
+msgid "Detected %d existing content type(s) on this site (e.g., from JetEngine or CPT UI). Keep all existing URLs & SEO."
+msgstr ""
+
+#: includes/Settings/Directory.php:425
+msgid "No plugin-created post types detected yet. Activate JetEngine or CPT UI first, or choose Built-in above."
+msgstr ""
+
+#: includes/Settings/Directory.php:432
+msgid "Custom Slugs (Advanced)"
+msgstr ""
+
+#: includes/Settings/Directory.php:433
+msgid "Manually set post type, category, and tag slugs (for example, when replacing a plugin while preserving URLs)."
+msgstr ""
+
+#: includes/Settings/Directory.php:441
+msgid "Existing listings type"
+msgstr ""
+
+#: includes/Settings/Directory.php:446
+msgid "%1$s (%2$d items) — %3$s"
+msgstr ""
+
+#: includes/Settings/Directory.php:450
+msgid "Select the post type created by your plugin (for example, Tools)."
+msgstr ""
+
+#: includes/Settings/Directory.php:454
+msgid "Category taxonomy"
+msgstr ""
+
+#: includes/Settings/Directory.php:457
+msgid "Auto-detect best match"
+msgstr ""
+
+#: includes/Settings/Directory.php:467
+msgid "Tag taxonomy (optional)"
+msgstr ""
+
+#: includes/Settings/Directory.php:470
+msgid "Auto-detect / None"
+msgstr ""
+
+#: includes/Settings/Directory.php:480
+msgid "Website URL field (optional)"
+msgstr ""
+
+#: includes/Settings/Directory.php:482
+msgid "Pick from dropdown or type field name"
+msgstr ""
+
+#: includes/Settings/Directory.php:489
+msgid "Click the box to pick from fields detected on your existing listings (e.g., affiliate or website link)."
+msgstr ""
+
+#: includes/Settings/Directory.php:491
+msgid "Optional custom field name storing each item’s website URL."
+msgstr ""
+
+#: includes/Settings/Directory.php:502
+msgid "Item post type slug"
+msgstr ""
+
+#: includes/Settings/Directory.php:508
+msgid "Category taxonomy slug"
+msgstr ""
+
+#: includes/Settings/Directory.php:514
+msgid "Tag taxonomy slug"
+msgstr ""
+
+#: includes/Settings/Directory.php:520
+msgid "External website meta key"
+msgstr ""
+
+#: includes/Settings/Directory.php:526
+msgid "Managed by another plugin"
+msgstr ""
+
+#: includes/Settings/Directory.php:530
+msgid "Do not register post type/taxonomies in Curato (another plugin already registers them)"
+msgstr ""
+
+#: includes/Settings/Directory.php:545
+msgid "URL Slugs (Permalinks)"
+msgstr ""
+
+#: includes/Settings/Directory.php:547
+msgid "Customize the URL prefix for your listings, categories, and tags without losing any existing posts. Leave blank to use the default slug."
+msgstr ""
+
+#: includes/Settings/Directory.php:552
+msgid "Listing URL Slug"
+msgstr ""
+
+#: includes/Settings/Directory.php:557
+msgid "Example: %s (use \"tool\" or \"tools\" instead of \"resource\")."
+msgstr ""
+
+#: includes/Settings/Directory.php:563
+msgid "Category URL Slug"
+msgstr ""
+
+#: includes/Settings/Directory.php:568
+msgid "Example: %s"
+msgstr ""
+
+#: includes/Settings/Directory.php:574
+msgid "Tag URL Slug"
+msgstr ""
+
+#: includes/Settings/Directory.php:595
+msgid "Sponsored Listing"
+msgstr ""
+
+#: includes/Settings/Directory.php:597
+msgid "Select a listing to pin at the very top of all directory listings and leaderboards with a subtle Sponsored badge. You can also toggle \"Sponsored listing\" on individual items in their Launch Details box."
+msgstr ""
+
+#: includes/Settings/Directory.php:602
+msgid "Pinned Sponsored Tool"
+msgstr ""
+
+#: includes/Settings/Directory.php:606
+msgid "— None —"
+msgstr ""
+
+#: includes/Settings/Directory.php:619
+msgid "Leaderboard Time Tabs"
+msgstr ""
+
+#: includes/Settings/Directory.php:626
+msgid "Hide \"Today\" tab"
+msgstr ""
+
+#: includes/Settings/Directory.php:630
+msgid "Hide \"This Week\" tab"
+msgstr ""
+
+#: includes/Settings/Directory.php:634
+msgid "Hide \"This Month\" tab"
+msgstr ""
+
+#: includes/Settings/Directory.php:638
+msgid "Uncheck any window you want to keep visible. \"All Time\" remains available so your full launch list always displays."
+msgstr ""
+
+#: includes/Settings/Directory.php:646
+msgid "Paid Launch Upgrades (Optional — No WooCommerce Needed)"
+msgstr ""
+
+#: includes/Settings/Directory.php:648
+msgid "Optionally paste Stripe Payment Links (or WooCommerce checkout URLs) to show Featured/Review upgrade cards right after a maker submits a tool. Leave Checkout URLs blank to show only the free Embed Badge & Backlink Verifier."
+msgstr ""
+
+#: includes/Settings/Directory.php:651
+msgid "Tier 1 (e.g. Featured Launch)"
+msgstr ""
+
+#: includes/Settings/Directory.php:651
+msgid "Tier 2 (e.g. In-Depth Review)"
+msgstr ""
+
+#: includes/Settings/Directory.php:659
+msgid "Short summary of what is included..."
+msgstr ""
+
+#: includes/Settings/Directory.php:667
+msgid "Save Directory Settings"
+msgstr ""
+
+#: includes/Settings/Directory.php:728
+#: includes/Settings/Directory.php:735
+msgid "Backlink"
+msgstr ""
+
+#: includes/Settings/Directory.php:760
+#: includes/Settings/Security.php:357
+#: templates/home/directory.php:99
+#: templates/home/partials/explore-card.php:48
+msgid "Verified"
+msgstr ""
+
+#: includes/Settings/Directory.php:762
+#: includes/Settings/Security.php:359
+msgid "Not Verified"
+msgstr ""
+
+#: includes/Settings/Directory.php:772
+msgid "Re-check"
+msgstr ""
+
+#: includes/Settings/Directory.php:772
+msgid "Check Now"
+msgstr ""
+
+#: includes/Settings/Directory.php:775
+msgid "No website URL"
+msgstr ""
+
+#: includes/Settings/Directory.php:779
+msgid "Checked %s ago"
+msgstr ""
+
+#: includes/Settings/Directory.php:797
+msgid "All Backlinks"
+msgstr ""
+
+#: includes/Settings/Directory.php:798
+msgid "Backlink Verified"
+msgstr ""
+
+#: includes/Settings/Directory.php:799
+msgid "Backlink Not Verified"
+msgstr ""
+
+#: includes/Settings/Faker.php:85
+msgid "You need to provide both values for the range!"
+msgstr ""
+
+#: includes/Settings/Faker.php:105
+msgid "Fake counters successfully generated!"
+msgstr ""
+
+#: includes/Settings/Faker.php:129
+msgid "Fake counter generators"
+msgstr ""
+
+#: includes/Settings/Faker.php:132
+msgid "Adds fake values for your upvote or view counters."
+msgstr ""
+
+#: includes/Settings/Faker.php:143
+#: includes/Settings/Faker.php:160
+msgid "Start"
+msgstr ""
+
+#: includes/Settings/Faker.php:144
+#: includes/Settings/Faker.php:161
+msgid "End"
+msgstr ""
+
+#: includes/Settings/Faker.php:145
+#: includes/Settings/Faker.php:162
+msgid "Generate"
+msgstr ""
+
+#: includes/Settings/Faker.php:149
+#: includes/Settings/Faker.php:166
+msgid "Pick a range to generate %1$s from."
+msgstr ""
+
+#: includes/Settings/Faker.php:149
+msgid "upvotes"
+msgstr ""
+
+#: includes/Settings/Faker.php:166
+msgid "views"
+msgstr ""
+
+#: includes/Settings/Security.php:81
+#: includes/Settings/Security.php:193
+msgid "Verify your email address"
+msgstr ""
+
+#: includes/Settings/Security.php:179
+msgid "Security & Signup"
+msgstr ""
+
+#: includes/Settings/Security.php:211
+msgid "Email Verification on Signup (Brevo / SMTP Ready)"
+msgstr ""
+
+#: includes/Settings/Security.php:213
+msgid "Require new users to verify their email address before signing in. Verification emails are sent through WordPress wp_mail(), so your Brevo plugin automatically delivers them."
+msgstr ""
+
+#: includes/Settings/Security.php:218
+msgid "Brevo plugin detected:"
+msgstr ""
+
+#: includes/Settings/Security.php:218
+msgid "Signup verification emails sent via wp_mail() will be routed through Brevo."
+msgstr ""
+
+#: includes/Settings/Security.php:222
+msgid "Tip: Install and activate the Brevo (Sendinblue) WordPress plugin with transactional SMTP enabled so verification emails are delivered reliably."
+msgstr ""
+
+#: includes/Settings/Security.php:231
+msgid "Require Email Verification"
+msgstr ""
+
+#: includes/Settings/Security.php:235
+msgid "Send a verification link on registration and block login until verified"
+msgstr ""
+
+#: includes/Settings/Security.php:237
+msgid "Existing accounts are not affected. Only newly registered users must click the email link to activate login."
+msgstr ""
+
+#: includes/Settings/Security.php:241
+msgid "Verification Email Subject"
+msgstr ""
+
+#: includes/Settings/Security.php:250
+msgid "CAPTCHA Protection (Cloudflare Turnstile / reCAPTCHA)"
+msgstr ""
+
+#: includes/Settings/Security.php:252
+msgid "Protect your registration, login, and submission forms from spam bots using Cloudflare Turnstile or Google reCAPTCHA."
+msgstr ""
+
+#: includes/Settings/Security.php:258
+msgid "Cloudflare Turnstile keys were detected from an installed Turnstile plugin. You can paste them below or leave them managed here."
+msgstr ""
+
+#: includes/Settings/Security.php:265
+msgid "CAPTCHA Provider"
+msgstr ""
+
+#: includes/Settings/Security.php:268
+msgid "Disabled"
+msgstr ""
+
+#: includes/Settings/Security.php:269
+msgid "Cloudflare Turnstile (Recommended)"
+msgstr ""
+
+#: includes/Settings/Security.php:270
+msgid "Google reCAPTCHA (configured in Customizer)"
+msgstr ""
+
+#: includes/Settings/Security.php:275
+msgid "Cloudflare Turnstile Site Key"
+msgstr ""
+
+#: includes/Settings/Security.php:281
+msgid "Find your Site Key and Secret Key in the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">Cloudflare Dashboard → Turnstile</a>."
+msgstr ""
+
+#: includes/Settings/Security.php:289
+msgid "Cloudflare Turnstile Secret Key"
+msgstr ""
+
+#: includes/Settings/Security.php:295
+msgid "Turnstile Widget Theme"
+msgstr ""
+
+#: includes/Settings/Security.php:298
+msgid "Auto (matches user system/browser)"
+msgstr ""
+
+#: includes/Settings/Security.php:305
+msgid "Enable CAPTCHA On"
+msgstr ""
+
+#: includes/Settings/Security.php:310
+msgid "User Registration Form"
+msgstr ""
+
+#: includes/Settings/Security.php:314
+msgid "User Login Form"
+msgstr ""
+
+#: includes/Settings/Security.php:318
+msgid "Tool Submission Form"
+msgstr ""
+
+#: includes/Settings/Security.php:325
+msgid "Save Security & Signup Settings"
+msgstr ""
+
+#: includes/Settings/Security.php:337
+msgid "Email Verified"
+msgstr ""
+
+#: includes/Settings/Security.php:360
+#: includes/Settings/Security.php:365
+msgid "Mark Verified"
+msgstr ""
+
+#: includes/Settings/Security.php:362
+msgid "Admin"
+msgstr ""
+
+#: includes/Settings/Security.php:364
+msgid "Unchecked (Legacy)"
+msgstr ""
+
+#: includes/Settings/Security.php:381
+msgid "Permission denied."
+msgstr ""
+
+#: includes/Settings/Security.php:386
+msgid "Invalid user."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:60
+msgid "Submit a Tool"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:62
+msgid "Dedicated 2-column product submission page (login-only by default). Automatically linked to all Submit buttons."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:72
+msgid "Dedicated Product Hunt-style leaderboard with Today / This Week / This Month / All Time tabs."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:78
+msgid "Browse All"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:80
+msgid "Full searchable, filterable directory listing page."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:85
+#: templates/emails/submission.php:25
+#: templates/home/launch.php:43
+#: templates/sections/collections.php:12
+#: templates/sections/submit.php:75
+#: templates/sections/submit.php:295
+msgid "Categories"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:87
+msgid "Overview page showing all directory categories."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:94
+msgid "Blog archive for articles, guides, and comparisons."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:296
+msgid "Top Launches Leaderboard"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:297
+msgid "Tabbed Today / This Week / This Month / All Time upvote leaderboard."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:301
+msgid "Submit Form"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:302
+msgid "Frontend product submission form (requires login by default)."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:306
+msgid "Directory Counter"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:307
+msgid "Shows total number of published items in your directory."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:316
+msgid "Setup updated successfully!"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:322
+msgid "Demo data ready! Created %1$d new listing(s) and %2$d blog post(s)."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:335
+msgid "Removed %d demo item(s). Your real content was untouched."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:346
+msgid "Want to see Curato filled with sample products?"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:351
+msgid "%1$d demo listing(s), %2$d categories, and %3$d blog post(s) are currently loaded."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:358
+msgid "Import 12 sample products, 6 categories, upvotes, comments, ratings, and 3 blog posts in one click — safely removable anytime."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:372
+msgid "Manage Demo Data"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:372
+msgid "Options"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:380
+msgid "Choose Your Homepage Design"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:381
+msgid "Switch between 3 ready-made homepage layouts in one click (or preview live inside Customizer)."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:384
+msgid "Live Preview in Customizer"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:415
+msgid "Active"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:424
+msgid "View Homepage"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:429
+msgid "Use This Layout"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:439
+msgid "1. Directory & Site Status"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:440
+msgid "Curato works out of the box with zero coding. Use the checklist below to finish setting up your site in minutes."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:446
+msgid "Listings Source"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:450
+msgid "Connected to existing \"%1$s\" listings (category: \"%2$s\")."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:452
+msgid "Using built-in \"%1$s\" listings (category: \"%2$s\")."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:456
+msgid "Tip: We detected %d existing plugin post type(s) on your site."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:460
+msgid "Change"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:466
+msgid "Product Hunt-style Launch Layout"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:469
+msgid "Enabled! Listings show rank, logo, pricing badge, tagline, comment count, and vertical upvote button."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:471
+msgid "Currently using card/grid layout. Switch in one click or customize anytime."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:479
+msgid "Enable Launch View"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:482
+msgid "Customize"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:489
+msgid "Spam Protection Active"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:490
+msgid "Submissions, upvotes, comments, and bookmarks all require signing in by default."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:492
+msgid "Settings"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:498
+msgid "Optional Addons (Members & 5-Star Ratings)"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:502
+msgid "Members: %1$s · Ratings: %2$s"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:503
+#: includes/Settings/SetupGuide.php:504
+msgid "On"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:503
+#: includes/Settings/SetupGuide.php:504
+msgid "Off"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:509
+msgid "Manage Addons"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:517
+msgid "2. Create Essential Pages in One Click"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:518
+msgid "Curato creates pages with the right blocks or templates and assigns them automatically — no shortcodes to paste."
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:525
+msgid "Create %d Missing Page(s)"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:542
+msgid "View"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:543
+#: templates/sections/tile-launch.php:99
+msgid "Edit"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:548
+msgid "Create Page"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:558
+msgid "3. Add Sections to Any Page (Blocks or Shortcodes)"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:560
+msgid "In the WordPress Block Editor, click \"+\" and search for \"Curato\" to add Leaderboards, Submit Forms, or Counters visually. Using Elementor or Classic Editor? Copy a shortcode below:"
+msgstr ""
+
+#: includes/Settings/SetupGuide.php:571
+msgid "Copy"
+msgstr ""
+
+#: includes/Setup.php:65
+msgid "Black"
+msgstr ""
+
+#: includes/Setup.php:70
+msgid "Gray"
+msgstr ""
+
+#: includes/Setup.php:75
+msgid "White"
+msgstr ""
+
+#: includes/Setup.php:88
+msgid "Small"
+msgstr ""
+
+#: includes/Setup.php:98
+msgid "Medium"
+msgstr ""
+
+#: includes/Setup.php:103
+msgid "Large"
+msgstr ""
+
+#: includes/Setup.php:108
+msgid "Huge"
+msgstr ""
+
+#: includes/Setup.php:119
+#: includes/Setup.php:125
+msgid "Resource"
+msgstr ""
+
+#: includes/Setup.php:120
+#: includes/Setup.php:149
+msgid "Collection"
+msgstr ""
+
+#: includes/Setup.php:121
+msgid "Resource Tag"
+msgstr ""
+
+#: includes/Setup.php:135
+msgid "Add New Resource"
+msgstr ""
+
+#: includes/Setup.php:136
+msgid "Edit Resource"
+msgstr ""
+
+#: includes/Setup.php:137
+msgid "New Resource"
+msgstr ""
+
+#: includes/Setup.php:138
+msgid "View Resource"
+msgstr ""
+
+#: includes/Setup.php:139
+msgid "All Resources"
+msgstr ""
+
+#: includes/Setup.php:140
+msgid "Search Resources"
+msgstr ""
+
+#: includes/Setup.php:141
+msgid "No Resources found."
+msgstr ""
+
+#: includes/Setup.php:142
+msgid "No Resources found in trash."
+msgstr ""
+
+#: includes/Setup.php:156
+msgid "Add Collection"
+msgstr ""
+
+#: includes/Setup.php:157
+msgid "New Collection Name"
+msgstr ""
+
+#: includes/Setup.php:158
+msgid "Edit Collection"
+msgstr ""
+
+#: includes/Setup.php:159
+msgid "Update Collection"
+msgstr ""
+
+#: includes/Setup.php:160
+msgid "Parent Collection"
+msgstr ""
+
+#: includes/Setup.php:161
+msgid "Parent Collection:"
+msgstr ""
+
+#: includes/Setup.php:162
+msgid "All Collections"
+msgstr ""
+
+#: includes/Setup.php:163
+msgid "Search Collections"
+msgstr ""
+
+#: includes/Setup.php:168
+msgid "Tag"
+msgstr ""
+
+#: includes/Setup.php:169
+msgid "Tags"
+msgstr ""
+
+#: includes/Setup.php:174
+msgid "Add Tag"
+msgstr ""
+
+#: includes/Setup.php:175
+msgid "New Tag Name"
+msgstr ""
+
+#: includes/Setup.php:176
+msgid "Edit Tag"
+msgstr ""
+
+#: includes/Setup.php:177
+msgid "Update Tag"
+msgstr ""
+
+#: includes/Setup.php:178
+msgid "Parent Tag"
+msgstr ""
+
+#: includes/Setup.php:179
+msgid "Parent Tag:"
+msgstr ""
+
+#: includes/Setup.php:180
+msgid "All Tags"
+msgstr ""
+
+#: includes/Setup.php:181
+msgid "Search Tags"
+msgstr ""
+
+#: search.php:22
 msgid "Search results for:"
 msgstr ""
 
-#: search.php:28
+#: search.php:30
 msgid "Sorry, your search did not match any resources."
 msgstr ""
 
-#: taxonomy.php:38 templates/addons/members/dashboard/bookmarked.php:24
-#: templates/addons/members/dashboard/submitted.php:18
-#: templates/addons/members/dashboard/upvoted.php:24
-#: templates/sections/loop-resource.php:31
+#: taxonomy.php:40
+#: templates/addons/members/dashboard/bookmarked.php:25
+#: templates/addons/members/dashboard/submitted.php:22
+#: templates/addons/members/dashboard/upvoted.php:25
+#: templates/sections/loop-resource.php:41
 msgid "Sorry, there are no resources to display yet."
 msgstr ""
 
 #: templates/addons/members/dashboard.php:21
+#: templates/sections/author.php:166
+#: templates/sections/author.php:183
 msgid "Upvoted"
 msgstr ""
 
@@ -1542,22 +2473,20 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: templates/addons/members/login-form.php:25
+#: templates/addons/members/login-form.php:31
 msgid "Remember me"
 msgstr ""
 
-#: templates/addons/members/login-form.php:30
+#: templates/addons/members/login-form.php:36
 msgid "Forgot your password?"
 msgstr ""
 
-#: templates/addons/members/login-form.php:35
+#: templates/addons/members/login-form.php:41
 msgid "Register an account"
 msgstr ""
 
 #: templates/addons/members/lost-password-form.php:15
-msgid ""
-"Enter your username or email address and we'll send you a link you can use "
-"to pick a new password."
+msgid "Enter your username or email address and we'll send you a link you can use to pick a new password."
 msgstr ""
 
 #: templates/addons/members/profile-form.php:15
@@ -1574,8 +2503,13 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#: templates/addons/members/profile-form.php:27
+#: templates/addons/members/register-form.php:31
+msgid "Website"
+msgstr ""
+
 #: templates/addons/members/profile-form.php:31
-#: templates/emails/submission.php:20 templates/sections/submit.php:47
+#: templates/sections/submit.php:256
 msgid "Description"
 msgstr ""
 
@@ -1583,7 +2517,7 @@ msgstr ""
 msgid "Socials"
 msgstr ""
 
-#: templates/addons/members/profile-form.php:48
+#: templates/addons/members/profile-form.php:49
 msgid "Update"
 msgstr ""
 
@@ -1596,7 +2530,7 @@ msgstr ""
 msgid "Confirm password"
 msgstr ""
 
-#: templates/addons/members/register-form.php:42
+#: templates/addons/members/register-form.php:47
 msgid "Already have an account?"
 msgstr ""
 
@@ -1608,8 +2542,7 @@ msgstr ""
 msgid " Rate"
 msgstr ""
 
-#: templates/addons/ratings/rating-form.php:8
-#, php-format
+#: templates/addons/ratings/rating-form.php:6
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
@@ -1619,17 +2552,243 @@ msgstr[1] ""
 msgid "Title"
 msgstr ""
 
-#: templates/emails/submission.php:14 templates/sections/submit.php:43
-msgid "Website URL"
+#: templates/emails/submission.php:11
+msgid "Selected Plan"
 msgstr ""
 
-#: templates/emails/submission.php:15 templates/sections/entry-resource.php:69
-#: templates/sections/tile-resource.php:64
+#: templates/emails/submission.php:32
+#: templates/sections/entry-resource.php:116
+#: templates/sections/tile-launch.php:104
+#: templates/sections/tile-resource.php:87
 msgid "Visit website"
 msgstr ""
 
-#: templates/emails/submission.php:26
+#: templates/emails/submission.php:42
+#: templates/sections/submit.php:329
+msgid "Founder"
+msgstr ""
+
+#: templates/emails/submission.php:44
+#: templates/sections/submit.php:324
+msgid "Total users"
+msgstr ""
+
+#: templates/emails/submission.php:45
+#: templates/sections/submit.php:350
+msgid "Launched"
+msgstr ""
+
+#: templates/emails/submission.php:51
+msgid "Submitter"
+msgstr ""
+
+#: templates/emails/submission.php:58
+msgid "Short description"
+msgstr ""
+
+#: templates/emails/submission.php:65
+#: templates/sections/submit.php:265
+msgid "Content"
+msgstr ""
+
+#: templates/emails/submission.php:71
 msgid "Review submission"
+msgstr ""
+
+#: templates/home/directory.php:75
+msgid "FEATURED"
+msgstr ""
+
+#: templates/home/directory.php:155
+msgid "Latest Tools"
+msgstr ""
+
+#: templates/home/directory.php:157
+msgid "Latest apps"
+msgstr ""
+
+#: templates/home/directory.php:165
+msgid "Tool"
+msgstr ""
+
+#: templates/home/directory.php:166
+#: templates/sections/entry-resource.php:148
+msgid "Overview"
+msgstr ""
+
+#: templates/home/directory.php:168
+msgid "Score"
+msgstr ""
+
+#: templates/home/directory.php:176
+msgid "—"
+msgstr ""
+
+#: templates/home/directory.php:224
+msgid "Browse by Category"
+msgstr ""
+
+#: templates/home/directory.php:226
+#: templates/home/directory.php:343
+msgid "All categories"
+msgstr ""
+
+#: templates/home/directory.php:246
+msgid "Best by Category"
+msgstr ""
+
+#: templates/home/directory.php:248
+msgid "All rankings"
+msgstr ""
+
+#: templates/home/directory.php:287
+msgid "Best %s"
+msgstr ""
+
+#: templates/home/directory.php:327
+msgid "Explore the Directory"
+msgstr ""
+
+#: templates/home/directory.php:329
+msgid "All tools"
+msgstr ""
+
+#: templates/home/directory.php:338
+msgid "Search tools..."
+msgstr ""
+
+#: templates/home/directory.php:338
+msgid "Search tools"
+msgstr ""
+
+#: templates/home/directory.php:342
+msgid "Filter by category"
+msgstr ""
+
+#: templates/home/directory.php:351
+msgid "Sort tools"
+msgstr ""
+
+#: templates/home/directory.php:352
+msgid "Newest"
+msgstr ""
+
+#: templates/home/directory.php:353
+msgid "Most Upvoted"
+msgstr ""
+
+#: templates/home/directory.php:355
+msgid "Top Rated"
+msgstr ""
+
+#: templates/home/directory.php:357
+#: templates/home/partials/explore-card.php:62
+#: templates/sections/tabs.php:8
+msgid "Featured"
+msgstr ""
+
+#: templates/home/directory.php:386
+msgid "Built a tool?"
+msgstr ""
+
+#: templates/home/directory.php:387
+msgid "Get a dedicated page for your product with screenshots, pricing, and a link to your site."
+msgstr ""
+
+#: templates/home/directory.php:391
+msgid "+ Submit Tool"
+msgstr ""
+
+#: templates/home/editorial.php:74
+#: templates/sections/tile-launch.php:29
+#: templates/sections/tile-launch.php:52
+#: templates/sections/tile-resource.php:50
+#: templates/sections/tile-resource.php:68
+msgid "Sponsored"
+msgstr ""
+
+#: templates/home/editorial.php:76
+msgid "Editor’s Spotlight"
+msgstr ""
+
+#: templates/home/editorial.php:95
+#: templates/sections/entry-resource.php:84
+msgid "Posted by"
+msgstr ""
+
+#: templates/home/editorial.php:95
+#: templates/sections/entry-resource.php:84
+msgid "Built by"
+msgstr ""
+
+#: templates/home/editorial.php:121
+msgid "Read Review"
+msgstr ""
+
+#: templates/home/editorial.php:126
+msgid "Visit Website ↗"
+msgstr ""
+
+#: templates/home/editorial.php:152
+msgid "Top curated picks"
+msgstr ""
+
+#: templates/home/editorial.php:154
+msgid "Browse all tools"
+msgstr ""
+
+#: templates/home/editorial.php:167
+#: templates/home/editorial.php:216
+msgid "PICK"
+msgstr ""
+
+#: templates/home/editorial.php:258
+msgid "Popular categories"
+msgstr ""
+
+#: templates/home/launch.php:5
+msgid "Discover standout launches on %s"
+msgstr ""
+
+#: templates/home/launch.php:28
+msgid "Daily Launch Board"
+msgstr ""
+
+#: templates/home/launch.php:35
+msgid "+ Submit Product"
+msgstr ""
+
+#: templates/home/launch.php:45
+msgid "All Launches"
+msgstr ""
+
+#: templates/home/partials/explore-card.php:73
+msgid "Average rating"
+msgstr ""
+
+#: templates/home/partials/latest-posts.php:30
+msgid "Guides & Insights"
+msgstr ""
+
+#: templates/home/partials/latest-posts.php:33
+msgid "All guides"
+msgstr ""
+
+#: templates/home/partials/latest-posts.php:43
+msgid "Guide"
+msgstr ""
+
+#: templates/home/partials/latest-posts.php:53
+msgid "Featured Guide"
+msgstr ""
+
+#: templates/home/partials/latest-posts.php:60
+#: templates/home/partials/latest-posts.php:82
+msgid "%d min read"
+msgstr ""
+
+#: templates/home/partials/latest-posts.php:62
+msgid "Read guide"
 msgstr ""
 
 #: templates/partials/filters.php:14
@@ -1652,29 +2811,53 @@ msgstr ""
 msgid "Follow"
 msgstr ""
 
-#: templates/partials/page-foot.php:9 templates/partials/page-foot.php:10
+#: templates/partials/page-foot.php:9
 msgid "Curato WordPress Theme"
 msgstr ""
 
-#: templates/partials/page-head.php:30
+#: templates/partials/page-foot.php:10
+msgid "Made with Curato"
+msgstr ""
+
+#: templates/partials/page-head.php:39
+msgid "Search..."
+msgstr ""
+
+#: templates/partials/page-head.php:43
 msgid "Search"
 msgstr ""
 
-#: templates/partials/page-head.php:50
+#: templates/partials/page-head.php:49
+msgid "Saved tools"
+msgstr ""
+
+#: templates/partials/page-head.php:51
+msgid "Saved"
+msgstr ""
+
+#: templates/partials/page-head.php:55
+msgid "Toggle light/dark mode"
+msgstr ""
+
+#: templates/partials/page-head.php:55
+msgid "Toggle theme"
+msgstr ""
+
+#: templates/partials/page-head.php:80
 msgid "Profile"
 msgstr ""
 
-#: templates/partials/page-head.php:54
+#: templates/partials/page-head.php:84
 msgid "Logout"
 msgstr ""
 
-#: templates/partials/page-head.php:83 templates/partials/popup.php:9
-msgid "Close"
+#: templates/partials/page-head.php:93
+#: templates/sections/submit.php:202
+msgid "Sign in"
 msgstr ""
 
-#: templates/partials/popup.php:4 templates/partials/submit-button.php:3
-#: templates/partials/submit-button.php:7 templates/sections/submit.php:74
-msgid "Submit"
+#: templates/partials/page-head.php:115
+msgid "Close"
 msgstr ""
 
 #: templates/partials/search-form.php:3
@@ -1689,11 +2872,19 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
+#: templates/partials/stats/comments.php:3
+#: templates/sections/author.php:170
+#: templates/sections/entry-resource.php:151
+#: templates/sections/tile-launch.php:79
+msgid "Comments"
+msgstr ""
+
 #: templates/partials/stats/count-collections.php:2
 msgid "Sub collections"
 msgstr ""
 
 #: templates/partials/stats/date.php:2
+#: templates/sections/submit.php:90
 msgid "Published"
 msgstr ""
 
@@ -1701,23 +2892,76 @@ msgstr ""
 msgid "Terms"
 msgstr ""
 
-#: templates/partials/toolbox.php:10
+#: templates/partials/submit-button.php:5
+msgid "Submit"
+msgstr ""
+
+#: templates/partials/toolbox.php:9
 msgid "Follow us"
 msgstr ""
 
-#: templates/sections/author.php:14
-#, php-format
-msgid "%s"
+#: templates/sections/author.php:133
+msgid "Joined %s"
 msgstr ""
 
-#: templates/sections/author.php:68
-#, php-format
-msgid "Joined: %s"
+#: templates/sections/author.php:138
+msgid "Social links"
 msgstr ""
 
-#: templates/sections/collections.php:22
-msgid "Sorry, there are no collections to display yet."
+#: templates/sections/author.php:158
+#: templates/sections/author.php:179
+msgid "Products"
 msgstr ""
+
+#: templates/sections/author.php:162
+msgid "Upvotes Received"
+msgstr ""
+
+#: templates/sections/author.php:187
+msgid "Activity"
+msgstr ""
+
+#: templates/sections/author.php:201
+msgid "No products launched yet."
+msgstr ""
+
+#: templates/sections/author.php:204
+msgid "Submit Your First Product"
+msgstr ""
+
+#: templates/sections/author.php:220
+msgid "No upvoted products yet."
+msgstr ""
+
+#: templates/sections/author.php:237
+msgid "Commented on"
+msgstr ""
+
+#: templates/sections/author.php:246
+msgid "No comments or activity yet."
+msgstr ""
+
+#: templates/sections/collections.php:26
+msgid "Browse %1$d categories across %2$d curated tools."
+msgstr ""
+
+#: templates/sections/collections.php:38
+msgid "Filter categories..."
+msgstr ""
+
+#: templates/sections/collections.php:38
+msgid "Filter categories"
+msgstr ""
+
+#: templates/sections/collections.php:45
+msgid "No categories to display yet."
+msgstr ""
+
+#: templates/sections/collections.php:64
+msgid "%d tool"
+msgid_plural "%d tools"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/sections/comment-pagination.php:2
 msgid "Older"
@@ -1727,7 +2971,84 @@ msgstr ""
 msgid "Newer"
 msgstr ""
 
-#: templates/sections/loop-post.php:9 templates/sections/loop-resource.php:20
+#: templates/sections/embed-badge.php:20
+msgid "Embed your badge"
+msgstr ""
+
+#: templates/sections/embed-badge.php:23
+msgid "Show visitors your tool is featured on %s and verify your backlink."
+msgstr ""
+
+#: templates/sections/embed-badge.php:32
+msgid "Backlink verified"
+msgstr ""
+
+#: templates/sections/embed-badge.php:44
+msgid "Copy embed HTML"
+msgstr ""
+
+#: templates/sections/embed-badge.php:51
+msgid "Website URL to verify backlink"
+msgstr ""
+
+#: templates/sections/embed-badge.php:53
+msgid "Verify backlink →"
+msgstr ""
+
+#: templates/sections/entry-post.php:39
+msgid "Share this article"
+msgstr ""
+
+#: templates/sections/entry-post.php:40
+msgid "Share on X"
+msgstr ""
+
+#: templates/sections/entry-post.php:43
+msgid "Share on LinkedIn"
+msgstr ""
+
+#: templates/sections/entry-post.php:46
+msgid "Copy link"
+msgstr ""
+
+#: templates/sections/entry-resource.php:147
+msgid "Product sections"
+msgstr ""
+
+#: templates/sections/entry-resource.php:197
+#: templates/sections/entry-resource.php:239
+msgid "Launched in %s"
+msgstr ""
+
+#: templates/sections/entry-resource.php:197
+msgid "Support this product"
+msgstr ""
+
+#: templates/sections/entry-resource.php:213
+#: templates/sections/submit.php:132
+msgid "Edit Listing"
+msgstr ""
+
+#: templates/sections/entry-resource.php:225
+msgid "Product Info"
+msgstr ""
+
+#: templates/sections/entry-resource.php:253
+msgid "%s users"
+msgstr ""
+
+#: templates/sections/entry-resource.php:262
+msgid "%s views"
+msgstr ""
+
+#: templates/sections/entry-resource.php:297
+#: templates/sections/excerpt-post.php:19
+#: templates/sections/tile-post.php:39
+msgid "Read more"
+msgstr ""
+
+#: templates/sections/loop-post.php:9
+#: templates/sections/loop-resource.php:30
 msgid "Related"
 msgstr ""
 
@@ -1736,17 +3057,19 @@ msgid "Latest Posts"
 msgstr ""
 
 #: templates/sections/loop-post.php:18
-#, php-format
 msgid "%s Category"
 msgstr ""
 
 #: templates/sections/loop-post.php:21
-#, php-format
 msgid "%s Tag"
 msgstr ""
 
 #: templates/sections/loop-post.php:39
 msgid "Sorry, there are no posts to display yet."
+msgstr ""
+
+#: templates/sections/loop-resource.php:20
+msgid "Submitted Products"
 msgstr ""
 
 #: templates/sections/pagination.php:15
@@ -1758,24 +3081,313 @@ msgid "Previous"
 msgstr ""
 
 #: templates/sections/pagination.php:31
-#, php-format
 msgid "Page %d of %d"
 msgstr ""
 
-#: templates/sections/submit.php:20
-msgid "Resource name"
+#: templates/sections/submit.php:10
+msgid "Submit your product to get discovered by builders, collect upvotes, and boost visibility across the directory."
+msgstr ""
+
+#: templates/sections/submit.php:51
+msgid "Edit \"%s\""
 msgstr ""
 
 #: templates/sections/submit.php:52
+msgid "Update your listing details, links, categories, or preview image below."
+msgstr ""
+
+#: templates/sections/submit.php:55
+#: templates/sections/tile-launch.php:98
+msgid "Edit listing"
+msgstr ""
+
+#: templates/sections/submit.php:73
+msgid "Published listings"
+msgstr ""
+
+#: templates/sections/submit.php:90
+msgid "Pending Review"
+msgstr ""
+
+#: templates/sections/submit.php:93
+msgid "Featured Launch"
+msgstr ""
+
+#: templates/sections/submit.php:95
+msgid "Priority editorial review, Featured badge, and homepage spotlight visibility."
+msgstr ""
+
+#: templates/sections/submit.php:97
+msgid "In-Depth Review + Blog Feature"
+msgstr ""
+
+#: templates/sections/submit.php:99
+msgid "Everything in Featured Launch plus a dedicated review article and pinned category placement."
+msgstr ""
+
+#: templates/sections/submit.php:121
+msgid "Finish your listing."
+msgstr ""
+
+#: templates/sections/submit.php:123
+msgid "Your tool has been submitted. Grab your embed badge below to verify your backlink or manage your listing anytime."
+msgstr ""
+
+#: templates/sections/submit.php:127
+msgid "Status: %s"
+msgstr ""
+
+#: templates/sections/submit.php:145
+#: templates/sections/submit.php:156
+msgid "Get %s →"
+msgstr ""
+
+#: templates/sections/submit.php:166
+msgid "Prefer a free listing?"
+msgstr ""
+
+#: templates/sections/submit.php:167
+msgid "Keep a link to %s on your website and verify your backlink below."
+msgstr ""
+
+#: templates/sections/submit.php:199
+msgid "Sign in to edit your listing"
+msgstr ""
+
+#: templates/sections/submit.php:199
+msgid "Sign in to submit your product"
+msgstr ""
+
+#: templates/sections/submit.php:200
+msgid "Creating a free account takes seconds and helps keep the directory free of spam."
+msgstr ""
+
+#: templates/sections/submit.php:204
+msgid "Create account"
+msgstr ""
+
+#: templates/sections/submit.php:210
+msgid "Permission required"
+msgstr ""
+
+#: templates/sections/submit.php:211
+msgid "You can only edit listings that you submitted."
+msgstr ""
+
+#: templates/sections/submit.php:213
+msgid "Back to directory"
+msgstr ""
+
+#: templates/sections/submit.php:234
+msgid "Tool name"
+msgstr ""
+
+#: templates/sections/submit.php:235
+msgid "PostHog"
+msgstr ""
+
+#: templates/sections/submit.php:240
+msgid "https://example.com"
+msgstr ""
+
+#: templates/sections/submit.php:248
+msgid "70-80 chars"
+msgstr ""
+
+#: templates/sections/submit.php:250
+msgid "The product OS for developers"
+msgstr ""
+
+#: templates/sections/submit.php:257
+msgid "140-160 chars"
+msgstr ""
+
+#: templates/sections/submit.php:259
+msgid "A short summary of what your tool does and who it’s for."
+msgstr ""
+
+#: templates/sections/submit.php:266
+msgid "Optional"
+msgstr ""
+
+#: templates/sections/submit.php:269
+msgid "Formatting toolbar"
+msgstr ""
+
+#: templates/sections/submit.php:270
+msgid "Bold"
+msgstr ""
+
+#: templates/sections/submit.php:271
+msgid "Italic"
+msgstr ""
+
+#: templates/sections/submit.php:272
+msgid "Strikethrough"
+msgstr ""
+
+#: templates/sections/submit.php:274
+msgid "Heading 2"
+msgstr ""
+
+#: templates/sections/submit.php:275
+msgid "Heading 3"
+msgstr ""
+
+#: templates/sections/submit.php:276
+msgid "Heading 4"
+msgstr ""
+
+#: templates/sections/submit.php:278
+msgid "Bullet list"
+msgstr ""
+
+#: templates/sections/submit.php:279
+msgid "Numbered list"
+msgstr ""
+
+#: templates/sections/submit.php:280
+msgid "Quote"
+msgstr ""
+
+#: templates/sections/submit.php:281
+msgid "Insert link"
+msgstr ""
+
+#: templates/sections/submit.php:282
+msgid "Divider"
+msgstr ""
+
+#: templates/sections/submit.php:284
+msgid "Undo"
+msgstr ""
+
+#: templates/sections/submit.php:285
+msgid "Redo"
+msgstr ""
+
+#: templates/sections/submit.php:287
+msgid "Describe key features, use cases, integrations, and what makes your tool stand out..."
+msgstr ""
+
+#: templates/sections/submit.php:296
+msgid "Up to 3"
+msgstr ""
+
+#: templates/sections/submit.php:301
+msgid "Select"
+msgstr ""
+
+#: templates/sections/submit.php:314
+msgid "No categories found yet."
+msgstr ""
+
+#: templates/sections/submit.php:325
+msgid "1000"
+msgstr ""
+
+#: templates/sections/submit.php:330
+msgid "James Hawkins"
+msgstr ""
+
+#: templates/sections/submit.php:340
+msgid "Select pricing"
+msgstr ""
+
+#: templates/sections/submit.php:351
+msgid "2024"
+msgstr ""
+
+#: templates/sections/submit.php:359
 msgid "Your name"
 msgstr ""
 
-#: templates/sections/submit.php:56
+#: templates/sections/submit.php:364
 msgid "Your email"
 msgstr ""
 
-#: templates/sections/tabs.php:8
-msgid "Featured"
+#: templates/sections/submit.php:373
+msgid "Product Preview Image"
+msgstr ""
+
+#: templates/sections/submit.php:375
+msgid "Leave unchanged to keep your current image"
+msgstr ""
+
+#: templates/sections/submit.php:375
+msgid "Optional — auto-fetched if left on OG mode"
+msgstr ""
+
+#: templates/sections/submit.php:386
+msgid "Re-fetch Open Graph image from Website URL on save"
+msgstr ""
+
+#: templates/sections/submit.php:393
+msgid "Auto-fetch OG Image"
+msgstr ""
+
+#: templates/sections/submit.php:396
+msgid "Upload Image"
+msgstr ""
+
+#: templates/sections/submit.php:403
+msgid "We will automatically grab the Open Graph preview image from your Website URL on submit."
+msgstr ""
+
+#: templates/sections/submit.php:406
+msgid "Fetch OG Preview"
+msgstr ""
+
+#: templates/sections/submit.php:411
+msgid "Open Graph preview"
+msgstr ""
+
+#: templates/sections/submit.php:418
+msgid "Choose an image file"
+msgstr ""
+
+#: templates/sections/submit.php:419
+msgid "PNG, JPG, WebP or GIF up to 5 MB (16:10 or 1200×630 recommended)"
+msgstr ""
+
+#: templates/sections/submit.php:422
+msgid "Uploaded preview"
+msgstr ""
+
+#: templates/sections/submit.php:423
+msgid "Remove"
+msgstr ""
+
+#: templates/sections/submit.php:443
+msgid "Save Changes"
+msgstr ""
+
+#: templates/sections/submit.php:443
+msgid "Submit Tool"
+msgstr ""
+
+#: templates/sections/submit.php:484
+msgid "What happens next"
+msgstr ""
+
+#: templates/sections/submit.php:489
+msgid "Add your URL and details — we auto-fetch your preview image."
+msgstr ""
+
+#: templates/sections/submit.php:493
+msgid "We review it"
+msgstr ""
+
+#: templates/sections/submit.php:494
+msgid "We verify each submission to keep the directory spam-free."
+msgstr ""
+
+#: templates/sections/submit.php:498
+msgid "It goes live"
+msgstr ""
+
+#: templates/sections/submit.php:499
+msgid "An SEO-friendly launch page is created for your product."
 msgstr ""
 
 #: templates/sections/tabs.php:27
@@ -1786,58 +3398,14 @@ msgstr ""
 msgid "Popular"
 msgstr ""
 
-#: templates/sections/tile-collection.php:63
+#: templates/sections/tile-collection.php:64
 msgid "View this collection"
 msgstr ""
 
-#. Theme Name of the plugin/theme
-msgid "Curato"
+#: templates/sections/tile-launch.php:31
+msgid "Rank %d"
 msgstr ""
 
-#. Theme URI of the plugin/theme
-msgid "https://github.com/rithvikpodduturi/Curato"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid ""
-"Curato WordPress Theme makes it ridiculously easy to make a content "
-"curation website for marketing, authority or just for fun. No coding skills "
-"required. It’s clean, modern and highly customizable. Utilizing world class "
-"code and is built for speed. All of our customers and their users love it!"
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "Rithvik Podduturi"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://rithvik.me"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Listing - Blog"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Listing - Resources"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Layout - Full Width"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Layout - Wide Width"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Layout - Narrow Width"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Listing - Collections"
-msgstr ""
-
-#. Template Name of the plugin/theme
-msgid "Layout - Normal Width"
+#: templates/sections/tile-launch.php:86
+msgid "Rating"
 msgstr ""

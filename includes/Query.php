@@ -192,7 +192,7 @@ class Query
             $tax_query[] = [
                 'taxonomy'          => Helpers::get_tag_taxonomy(),
                 'field'             => 'slug',
-                'terms'             => $_GET['tag'],
+                'terms'             => sanitize_title(wp_unslash($_GET['tag'])),
             ];
         }
 

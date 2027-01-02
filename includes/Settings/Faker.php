@@ -55,12 +55,24 @@ class Faker extends Settings
      */
     public function action()
     {
+        if (!isset($_POST[THEME_SLUG . '_generator_upvote']) && !isset($_POST[THEME_SLUG . '_generator_view'])) {
+            return;
+        }
+
+        if (!current_user_can('edit_theme_options')) {
+            return;
+        }
+
+        if (empty($_POST['curato_faker_nonce']) || !wp_verify_nonce(wp_unslash($_POST['curato_faker_nonce']), 'curato_faker_action')) {
+            return;
+        }
+
         if (isset($_POST[THEME_SLUG . '_generator_upvote'])) {
-            self::generate('upvote', (int) $_POST[THEME_SLUG . '_generator_upvote_start'], (int) $_POST[THEME_SLUG . '_generator_upvote_end'], [\Curato\Helpers::get_resource_post_type()]);
+            self::generate('upvote', absint($_POST[THEME_SLUG . '_generator_upvote_start'] ?? 0), absint($_POST[THEME_SLUG . '_generator_upvote_end'] ?? 0), [\Curato\Helpers::get_resource_post_type()]);
         }
 
         if (isset($_POST[THEME_SLUG . '_generator_view'])) {
-            self::generate('post_view', (int) $_POST[THEME_SLUG . '_generator_view_start'], (int) $_POST[THEME_SLUG . '_generator_view_end'], ['post', \Curato\Helpers::get_resource_post_type()]);
+            self::generate('post_view', absint($_POST[THEME_SLUG . '_generator_view_start'] ?? 0), absint($_POST[THEME_SLUG . '_generator_view_end'] ?? 0), ['post', \Curato\Helpers::get_resource_post_type()]);
         }
     }
 
@@ -127,6 +139,7 @@ class Faker extends Settings
 
                     <td>
                         <form method="post" action="">
+                            <?php wp_nonce_field('curato_faker_action', 'curato_faker_nonce'); ?>
                             <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote_start'); ?>" value="" min="0" placeholder="<?php esc_attr_e('Start', 'curato'); ?>" />
                             <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote_end'); ?>" value="" min="0" placeholder="<?php esc_attr_e('End', 'curato'); ?>" />
                             <button type="submit" class="button-primary" name="<?php echo esc_attr(THEME_SLUG . '_generator_upvote'); ?>"><?php esc_html_e('Generate', 'curato'); ?></button>
@@ -143,6 +156,7 @@ class Faker extends Settings
 
                     <td>
                         <form method="post" action="">
+                            <?php wp_nonce_field('curato_faker_action', 'curato_faker_nonce'); ?>
                             <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_view_start'); ?>" value="" min="0" placeholder="<?php esc_attr_e('Start', 'curato'); ?>" />
                             <input type="number" class="small-text" name="<?php echo esc_attr(THEME_SLUG . '_generator_view_end'); ?>" value="" min="0" placeholder="<?php esc_attr_e('End', 'curato'); ?>" />
                             <button type="submit" class="button-primary" name="<?php echo esc_attr(THEME_SLUG . '_generator_view'); ?>"><?php esc_html_e('Generate', 'curato'); ?></button>

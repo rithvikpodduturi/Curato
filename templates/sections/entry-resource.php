@@ -307,27 +307,28 @@ $launch_upvotes = new Curato\Extensions\Upvotes(get_the_ID());
     </div>
 <?php endif; ?>
 
-<script type="application/ld+json">
-{
-    "@context": "http://schema.org/",
-    "@type": "<?php echo $ratings_enabled ? 'Product' : 'WebPage'; ?>",
-    "name": "<?php echo esc_attr(strip_tags(get_the_title())); ?>",
-    "description": "<?php echo esc_attr(strip_tags(get_the_excerpt())); ?>",
-    "image": {
-        "@type": "ImageObject",
-        "url": "<?php the_post_thumbnail_url('thumbnail'); ?>",
-        "width": <?php echo get_option('thumbnail_size_w'); ?>,
-        "height": <?php echo get_option('thumbnail_size_h'); ?>
-    },
-    "mainEntityOfPage": "<?php the_permalink(); ?>"
-
-    <?php if ($ratings_enabled) : ?>
-        , "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "<?php echo $ratings['average']; ?>",
-            "reviewCount": "<?php echo $ratings['count']; ?>",
-            "bestRating": "<?php echo Curato\Addons\Ratings\Ratings::$max_rating; ?>"
-        }
-    <?php endif; ?>
+<?php if (Curato\Helpers::should_output_schema()) :
+$resource_schema = [
+    '@context'         => 'https://schema.org',
+    '@type'            => $ratings_enabled ? 'Product' : 'WebPage',
+    'name'             => wp_strip_all_tags(get_the_title()),
+    'description'      => wp_strip_all_tags(get_the_excerpt()),
+    'image'            => [
+        '@type'  => 'ImageObject',
+        'url'    => get_the_post_thumbnail_url(get_the_ID(), 'thumbnail') ?: '',
+        'width'  => (int) get_option('thumbnail_size_w'),
+        'height' => (int) get_option('thumbnail_size_h'),
+    ],
+    'mainEntityOfPage' => get_permalink(),
+];
+if ($ratings_enabled && !empty($ratings['count']) && (int) $ratings['count'] > 0) {
+    $resource_schema['aggregateRating'] = [
+        '@type'       => 'AggregateRating',
+        'ratingValue' => (float) $ratings['average'],
+        'reviewCount' => (int) $ratings['count'],
+        'bestRating'  => (int) Curato\Addons\Ratings\Ratings::$max_rating,
+    ];
 }
-</script>
+?>
+<script type="application/ld+json"><?php echo wp_json_encode($resource_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+<?php endif; ?>

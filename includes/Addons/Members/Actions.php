@@ -180,37 +180,45 @@ class Actions
     public function do_update_user()
     {
         if ('POST' == $_SERVER['REQUEST_METHOD'] && isset($_POST['action']) && $_POST['action'] == 'curato_update_user') {
-            if (isset($_POST['user_id'])) {
-                $redirect_url = Helpers::get_page_permalink('profile');
-                $user_socials = wp_get_user_contact_methods();
-
-                $user_id     = sanitize_text_field($_POST['user_id']);
-                $email       = sanitize_text_field(wp_unslash($_POST['email']));
-                $first_name  = sanitize_text_field($_POST['first_name']);
-                $last_name   = sanitize_text_field($_POST['last_name']);
-                $url         = sanitize_text_field($_POST['url']);
-                $description = sanitize_text_field($_POST['description']);
-
-                $result = $this->update_user($user_id, $email, $first_name, $last_name, $url, $description);
-
-                if (is_wp_error($result)) {
-                    $errors = join(',', $result->get_error_codes());
-                    $redirect_url = add_query_arg('errors', $errors, $redirect_url);
-                } else {
-                    foreach ($user_socials as $social_key => $social_value) {
-                        if (isset($_POST[$social_key])) {
-                            update_user_meta($user_id, $social_key, sanitize_text_field($_POST[$social_key]));
-                        }
-                    }
-
-                    $redirect_url = add_query_arg('profile_updated', true, $redirect_url);
-                }
-
-                wp_safe_redirect($redirect_url);
-                exit;
+            if (!is_user_logged_in()) {
+                wp_die(esc_html__('You must be signed in to update your profile.', 'curato'), 403);
             }
 
-            exit(__('Invalid request.', 'curato'));
+            if (empty($_POST['curato_update_user_nonce']) || !wp_verify_nonce(wp_unslash($_POST['curato_update_user_nonce']), 'curato_update_user')) {
+                wp_die(esc_html__('Security check failed. Please refresh and try again.', 'curato'), 403);
+            }
+
+            $user_id = isset($_POST['user_id']) ? absint($_POST['user_id']) : get_current_user_id();
+            if (!$user_id || ($user_id !== get_current_user_id() && !current_user_can('edit_user', $user_id))) {
+                wp_die(esc_html__('You are not allowed to edit this profile.', 'curato'), 403);
+            }
+
+            $redirect_url = Helpers::get_page_permalink('profile');
+            $user_socials = wp_get_user_contact_methods();
+
+            $email       = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+            $first_name  = isset($_POST['first_name']) ? sanitize_text_field(wp_unslash($_POST['first_name'])) : '';
+            $last_name   = isset($_POST['last_name']) ? sanitize_text_field(wp_unslash($_POST['last_name'])) : '';
+            $url         = isset($_POST['url']) ? esc_url_raw(wp_unslash($_POST['url'])) : '';
+            $description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+
+            $result = $this->update_user($user_id, $email, $first_name, $last_name, $url, $description);
+
+            if (is_wp_error($result)) {
+                $errors = join(',', $result->get_error_codes());
+                $redirect_url = add_query_arg('errors', $errors, $redirect_url);
+            } else {
+                foreach ($user_socials as $social_key => $social_value) {
+                    if (isset($_POST[$social_key])) {
+                        update_user_meta($user_id, $social_key, sanitize_text_field(wp_unslash($_POST[$social_key])));
+                    }
+                }
+
+                $redirect_url = add_query_arg('profile_updated', true, $redirect_url);
+            }
+
+            wp_safe_redirect($redirect_url);
+            exit;
         }
     }
 

@@ -62,7 +62,7 @@ class Misc
      */
     public static function add_og_tags()
     {
-        if (Helpers::get_theme_option('disable_og')) {
+        if (Helpers::get_theme_option('disable_og') || Helpers::has_seo_plugin()) {
             return;
         }
 
@@ -76,12 +76,12 @@ class Misc
 
             <!-- / FB Open Graph -->
             <meta property="og:type" content="website">
-            <meta property="og:site_name" content="<?php bloginfo('name'); ?>">
+            <meta property="og:site_name" content="<?php echo esc_attr(get_bloginfo('name')); ?>">
             <meta property="og:url" content="<?php echo esc_url(home_url('/')); ?>">
-            <meta property="og:title" content="<?php bloginfo('name'); ?>">
-            <meta property="og:description" content="<?php bloginfo('description'); ?>">
+            <meta property="og:title" content="<?php echo esc_attr(get_bloginfo('name')); ?>">
+            <meta property="og:description" content="<?php echo esc_attr(get_bloginfo('description')); ?>">
             <?php if (!empty($site_image)) : ?>
-                <meta property="og:image" content="<?php echo $site_image; ?>">
+                <meta property="og:image" content="<?php echo esc_url($site_image); ?>">
                 <meta property="og:image:width" content="1200">
                 <meta property="og:image:height" content="630">
             <?php endif; ?>
@@ -102,13 +102,13 @@ class Misc
 
             <!-- / FB Open Graph -->
             <meta property="og:type" content="article">
-            <meta property="og:url" content="<?php the_permalink(); ?>">
-            <meta property="og:title" content="<?php echo Helpers::get_og_title(); ?>">
-            <meta property="og:description" content="<?php echo Helpers::get_meta_description(); ?>">
-            <meta property="og:image" content="<?php echo isset($image) ? $image : $site_image; ?>">
+            <meta property="og:url" content="<?php echo esc_url(get_permalink()); ?>">
+            <meta property="og:title" content="<?php echo esc_attr(Helpers::get_og_title()); ?>">
+            <meta property="og:description" content="<?php echo esc_attr(Helpers::get_meta_description()); ?>">
+            <meta property="og:image" content="<?php echo esc_url(isset($image) ? $image : $site_image); ?>">
             <meta property="og:image:width" content="1200">
             <meta property="og:image:height" content="630">
-            <meta property="og:site_name" content="<?php bloginfo('name'); ?>">
+            <meta property="og:site_name" content="<?php echo esc_attr(get_bloginfo('name')); ?>">
 
 <?php
         }

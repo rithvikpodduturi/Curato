@@ -87,7 +87,7 @@ $sharing_on   = Curato\Helpers::is_feature_enabled('sharing', 'post');
     </div>
 </article>
 
-<?php
+<?php if (Curato\Helpers::should_output_schema()) :
 $schema = [
     '@context' => 'https://schema.org',
     '@type'    => 'BlogPosting',
@@ -118,3 +118,4 @@ $schema = [
 ];
 ?>
 <script type="application/ld+json"><?php echo wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+<?php endif; ?>

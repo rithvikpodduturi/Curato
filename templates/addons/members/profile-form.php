@@ -43,7 +43,8 @@
 
         <div class="c-form__field c-form__field--wide c-form__field--cta">
             <input type="hidden" name="action" value="curato_update_user" />
-            <input type="hidden" name="user_id" value="<?php echo $userdata->ID; ?>">
+            <input type="hidden" name="user_id" value="<?php echo (int) $userdata->ID; ?>">
+            <?php wp_nonce_field('curato_update_user', 'curato_update_user_nonce'); ?>
 
             <button type="submit" class="c-button c-button--primary-outline"><?php esc_html_e('Update', 'curato'); ?></button>
         </div>
