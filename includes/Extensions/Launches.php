@@ -205,18 +205,26 @@ class Launches
      */
     public static function get_leaderboard_periods()
     {
-        if (get_option('curato_disable_leaderboard_periods') || \Curato\Helpers::get_theme_option('disable_leaderboard_periods')) {
-            return apply_filters('curato_leaderboard_periods', [
-                'all' => __('All Time', 'curato'),
-            ]);
-        }
+        $legacy_all = (bool) get_option('curato_disable_leaderboard_periods') || (bool) \Curato\Helpers::get_theme_option('disable_leaderboard_periods');
 
-        return apply_filters('curato_leaderboard_periods', [
+        $periods = [
             'today' => __('Today', 'curato'),
             'week'  => __('This Week', 'curato'),
             'month' => __('This Month', 'curato'),
             'all'   => __('All Time', 'curato'),
-        ]);
+        ];
+
+        if ($legacy_all || get_option('curato_hide_leaderboard_today') || \Curato\Helpers::get_theme_option('hide_leaderboard_today')) {
+            unset($periods['today']);
+        }
+        if ($legacy_all || get_option('curato_hide_leaderboard_week') || \Curato\Helpers::get_theme_option('hide_leaderboard_week')) {
+            unset($periods['week']);
+        }
+        if ($legacy_all || get_option('curato_hide_leaderboard_month') || \Curato\Helpers::get_theme_option('hide_leaderboard_month')) {
+            unset($periods['month']);
+        }
+
+        return apply_filters('curato_leaderboard_periods', $periods);
     }
 
     /**

@@ -452,9 +452,21 @@ class Customizer
                         ],
                     ],
                     [
-                        'name'        => 'disable_leaderboard_periods',
+                        'name'        => 'hide_leaderboard_today',
                         'type'        => 'checkbox',
-                        'label'       => esc_html__('Hide Today / This Week / This Month tabs (Show All Time only)', 'curato'),
+                        'label'       => esc_html__('Hide "Today" leaderboard tab', 'curato'),
+                        'default'     => false,
+                    ],
+                    [
+                        'name'        => 'hide_leaderboard_week',
+                        'type'        => 'checkbox',
+                        'label'       => esc_html__('Hide "This Week" leaderboard tab', 'curato'),
+                        'default'     => false,
+                    ],
+                    [
+                        'name'        => 'hide_leaderboard_month',
+                        'type'        => 'checkbox',
+                        'label'       => esc_html__('Hide "This Month" leaderboard tab', 'curato'),
                         'default'     => false,
                     ],
                     [

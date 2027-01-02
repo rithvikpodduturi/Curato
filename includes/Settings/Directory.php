@@ -122,11 +122,13 @@ class Directory extends Settings
             'default'           => 0,
         ]);
 
-        register_setting($this->option_group, 'curato_disable_leaderboard_periods', [
-            'type'              => 'boolean',
-            'sanitize_callback' => 'rest_sanitize_boolean',
-            'default'           => false,
-        ]);
+        foreach (['curato_disable_leaderboard_periods', 'curato_hide_leaderboard_today', 'curato_hide_leaderboard_week', 'curato_hide_leaderboard_month'] as $tab_opt) {
+            register_setting($this->option_group, $tab_opt, [
+                'type'              => 'boolean',
+                'sanitize_callback' => 'rest_sanitize_boolean',
+                'default'           => false,
+            ]);
+        }
     }
 
     /**
@@ -617,12 +619,23 @@ class Directory extends Settings
                                 <?php esc_html_e('Leaderboard Time Tabs', 'curato'); ?>
                             </th>
                             <td>
-                                <label>
-                                    <input type="checkbox" name="curato_disable_leaderboard_periods" value="1" <?php checked((bool) get_option('curato_disable_leaderboard_periods', false)); ?> />
-                                    <?php esc_html_e('Hide Today / This Week / This Month tabs (show all launches)', 'curato'); ?>
-                                </label>
+                                <?php $legacy_hide_all = (bool) get_option('curato_disable_leaderboard_periods', false); ?>
+                                <fieldset>
+                                    <label style="display:block;margin-bottom:6px;">
+                                        <input type="checkbox" name="curato_hide_leaderboard_today" value="1" <?php checked($legacy_hide_all || (bool) get_option('curato_hide_leaderboard_today', false)); ?> />
+                                        <?php esc_html_e('Hide "Today" tab', 'curato'); ?>
+                                    </label>
+                                    <label style="display:block;margin-bottom:6px;">
+                                        <input type="checkbox" name="curato_hide_leaderboard_week" value="1" <?php checked($legacy_hide_all || (bool) get_option('curato_hide_leaderboard_week', false)); ?> />
+                                        <?php esc_html_e('Hide "This Week" tab', 'curato'); ?>
+                                    </label>
+                                    <label style="display:block;margin-bottom:6px;">
+                                        <input type="checkbox" name="curato_hide_leaderboard_month" value="1" <?php checked($legacy_hide_all || (bool) get_option('curato_hide_leaderboard_month', false)); ?> />
+                                        <?php esc_html_e('Hide "This Month" tab', 'curato'); ?>
+                                    </label>
+                                </fieldset>
                                 <p class="description">
-                                    <?php esc_html_e('Recommended for growing directories without daily submissions so the homepage always displays your full launch list.', 'curato'); ?>
+                                    <?php esc_html_e('Uncheck any window you want to keep visible. "All Time" remains available so your full launch list always displays.', 'curato'); ?>
                                 </p>
                             </td>
                         </tr>
