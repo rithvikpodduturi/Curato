@@ -28,6 +28,8 @@ class Actions
         // Login CAPTCHA & Email Verification gates
         add_filter('authenticate', [$this, 'verify_login_security'], 30, 3);
         add_action('init', [$this, 'handle_email_verification']);
+        add_action('admin_post_curato_verify_email', [$this, 'handle_email_verification']);
+        add_action('admin_post_nopriv_curato_verify_email', [$this, 'handle_email_verification']);
 
         // Custom user account handles
         add_action('wp_loaded', [$this, 'do_update_user']);
@@ -251,14 +253,14 @@ class Actions
 
         if (get_option('curato_require_email_verification')) {
             $token = wp_generate_password(32, false, false);
-            $pending_key = 'curato_pending_signup_' . hash('sha256', $token);
+            $pending_key = 'curato_pending_' . substr(hash('sha256', $token), 0, 32);
 
-            set_transient($pending_key, [
+            update_option($pending_key, [
                 'username'      => $username,
                 'email'         => $email,
                 'password_hash' => wp_hash_password($password),
                 'created_at'    => time(),
-            ], DAY_IN_SECONDS);
+            ], false);
 
             $this->send_pending_verification_email($username, $email, $token);
 
@@ -291,9 +293,9 @@ class Actions
         }
 
         $verify_url = add_query_arg([
-            'curato_verify_email' => '1',
-            'token'               => $token,
-        ], home_url('/'));
+            'action' => 'curato_verify_email',
+            'token'  => $token,
+        ], admin_url('admin-post.php'));
 
         $site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
         $subject   = get_option('curato_verification_email_subject', '');
@@ -322,7 +324,10 @@ class Actions
      */
     public function handle_email_verification()
     {
-        if (empty($_GET['curato_verify_email'])) {
+        $is_verify_request = !empty($_GET['curato_verify_email'])
+            || (isset($_REQUEST['action']) && $_REQUEST['action'] === 'curato_verify_email');
+
+        if (!$is_verify_request) {
             return;
         }
 
@@ -338,23 +343,38 @@ class Actions
         $login_url = Helpers::get_page_id('login') ? Helpers::get_page_permalink('login') : wp_login_url();
 
         if ($token === '') {
-            wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+            wp_safe_redirect(add_query_arg(['errors' => 'invalid_verification_link', 'nc' => time()], $login_url));
             exit;
         }
 
         // New pending-signup flow: create the WordPress user only after email verification
         if ($user_id === 0) {
-            $pending_key = 'curato_pending_signup_' . hash('sha256', $token);
-            $pending     = get_transient($pending_key);
+            $pending_key = 'curato_pending_' . substr(hash('sha256', $token), 0, 32);
+            $pending     = get_option($pending_key, null);
+
+            // Backwards-compatible fallback if stored as transient in v2.15.4
+            $legacy_transient_key = 'curato_pending_signup_' . hash('sha256', $token);
+            if (!is_array($pending)) {
+                $pending = get_transient($legacy_transient_key);
+            }
 
             if (!is_array($pending) || empty($pending['username']) || empty($pending['email']) || empty($pending['password_hash'])) {
-                wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+                wp_safe_redirect(add_query_arg(['errors' => 'invalid_verification_link', 'nc' => time()], $login_url));
+                exit;
+            }
+
+            // Expire links older than 24 hours
+            if (!empty($pending['created_at']) && (time() - (int) $pending['created_at']) > DAY_IN_SECONDS) {
+                delete_option($pending_key);
+                delete_transient($legacy_transient_key);
+                wp_safe_redirect(add_query_arg(['errors' => 'invalid_verification_link', 'nc' => time()], $login_url));
                 exit;
             }
 
             if (email_exists($pending['email']) || username_exists($pending['username'])) {
-                delete_transient($pending_key);
-                wp_safe_redirect(add_query_arg('email_verified', '1', $login_url));
+                delete_option($pending_key);
+                delete_transient($legacy_transient_key);
+                wp_safe_redirect(add_query_arg(['email_verified' => '1', 'nc' => time()], $login_url));
                 exit;
             }
 
@@ -365,7 +385,7 @@ class Actions
             ]);
 
             if (is_wp_error($created_user_id)) {
-                wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+                wp_safe_redirect(add_query_arg(['errors' => 'invalid_verification_link', 'nc' => time()], $login_url));
                 exit;
             }
 
@@ -378,18 +398,19 @@ class Actions
             clean_user_cache($created_user_id);
 
             update_user_meta($created_user_id, '_curato_email_verified', '1');
-            delete_transient($pending_key);
+            delete_option($pending_key);
+            delete_transient($legacy_transient_key);
 
             do_action('curato_user_email_verified', $created_user_id);
 
-            wp_safe_redirect(add_query_arg('email_verified', '1', $login_url));
+            wp_safe_redirect(add_query_arg(['email_verified' => '1', 'nc' => time()], $login_url));
             exit;
         }
 
         // Legacy flow for existing unverified user accounts
         $stored_hash = get_user_meta($user_id, '_curato_email_verify_token', true);
         if (empty($stored_hash) || !wp_check_password($token, $stored_hash, $user_id)) {
-            wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+            wp_safe_redirect(add_query_arg(['errors' => 'invalid_verification_link', 'nc' => time()], $login_url));
             exit;
         }
 
@@ -398,7 +419,7 @@ class Actions
 
         do_action('curato_user_email_verified', $user_id);
 
-        wp_safe_redirect(add_query_arg('email_verified', '1', $login_url));
+        wp_safe_redirect(add_query_arg(['email_verified' => '1', 'nc' => time()], $login_url));
         exit;
     }
 
