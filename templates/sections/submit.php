@@ -432,7 +432,7 @@ endif;
                         </label>
                     <?php endif; ?>
 
-                    <?php if (Curato\Helpers::is_captcha_enabled_for('submit') && !is_user_logged_in()) : ?>
+                    <?php if (!$is_edit && Curato\Helpers::is_captcha_enabled_for('submit')) : ?>
                         <div class="c-submit-form__field">
                             <?php Curato\Helpers::render_captcha_widget('submit-recaptcha'); ?>
                         </div>

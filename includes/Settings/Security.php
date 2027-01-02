@@ -56,6 +56,12 @@ class Security extends Settings
     {
         add_action('admin_init', [$this, 'register_options']);
         add_filter('curato_settings_tabs', [$this, 'add_settings_tab'], 15);
+
+        // Email verification status column on WP Admin -> Users
+        add_filter('manage_users_columns', [$this, 'add_users_verified_column']);
+        add_filter('manage_users_custom_column', [$this, 'render_users_verified_column'], 10, 3);
+        add_action('admin_footer-users.php', [$this, 'render_users_verified_scripts']);
+        add_action('wp_ajax_curato_admin_verify_user', [$this, 'ajax_admin_verify_user']);
     }
 
     /**
@@ -309,7 +315,7 @@ class Security extends Settings
                                 </label>
                                 <label style="display:block;">
                                     <input type="checkbox" name="curato_captcha_on_submit" value="1" <?php checked($on_submit); ?>>
-                                    <?php esc_html_e('Guest Tool Submission Form', 'curato'); ?>
+                                    <?php esc_html_e('Tool Submission Form', 'curato'); ?>
                                 </label>
                             </fieldset>
                         </td>
@@ -321,5 +327,122 @@ class Security extends Settings
         </div>
         <?php
         return ob_get_clean();
+    }
+
+    /**
+     * Add Email Verified column to WP Admin -> Users table
+     */
+    public function add_users_verified_column($columns)
+    {
+        $columns['curato_email_verified'] = esc_html__('Email Verified', 'curato');
+        return $columns;
+    }
+
+    /**
+     * Render Email Verified status badge in WP Admin -> Users table
+     */
+    public function render_users_verified_column($output, $column_name, $user_id)
+    {
+        if ($column_name !== 'curato_email_verified') {
+            return $output;
+        }
+
+        $verified = get_user_meta($user_id, '_curato_email_verified', true);
+        $is_admin = user_can($user_id, 'manage_options');
+        $nonce    = wp_create_nonce('curato_admin_verify_user');
+
+        $html = '<div class="curato-user-verify" data-user-id="' . (int) $user_id . '" data-nonce="' . esc_attr($nonce) . '">';
+
+        if ($verified === '1') {
+            $html .= '<span class="curato-user-verify__badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#dcfce7;color:#166534;">&#10003; ' . esc_html__('Verified', 'curato') . '</span>';
+        } elseif ($verified === '0') {
+            $html .= '<span class="curato-user-verify__badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#fee2e2;color:#991b1b;">' . esc_html__('Not Verified', 'curato') . '</span>';
+            $html .= '<div style="margin-top:4px;"><button type="button" class="button button-small curato-verify-user-btn">' . esc_html__('Mark Verified', 'curato') . '</button></div>';
+        } elseif ($is_admin) {
+            $html .= '<span class="curato-user-verify__badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#dcfce7;color:#166534;">&#10003; ' . esc_html__('Admin', 'curato') . '</span>';
+        } else {
+            $html .= '<span class="curato-user-verify__badge" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#f3f4f6;color:#4b5563;">' . esc_html__('Unchecked (Legacy)', 'curato') . '</span>';
+            $html .= '<div style="margin-top:4px;"><button type="button" class="button button-small curato-verify-user-btn">' . esc_html__('Mark Verified', 'curato') . '</button></div>';
+        }
+
+        $html .= '</div>';
+
+        return $html;
+    }
+
+    /**
+     * AJAX handler to manually mark a user's email as verified from WP Admin -> Users
+     */
+    public function ajax_admin_verify_user()
+    {
+        check_ajax_referer('curato_admin_verify_user', 'nonce');
+
+        if (!current_user_can('edit_users')) {
+            wp_send_json_error(__('Permission denied.', 'curato'));
+        }
+
+        $user_id = isset($_POST['user_id']) ? absint($_POST['user_id']) : 0;
+        if (!$user_id || !get_userdata($user_id)) {
+            wp_send_json_error(__('Invalid user.', 'curato'));
+        }
+
+        update_user_meta($user_id, '_curato_email_verified', '1');
+        delete_user_meta($user_id, '_curato_email_verify_token');
+
+        wp_send_json_success(['verified' => true]);
+    }
+
+    /**
+     * Inline AJAX script for Mark Verified button on WP Admin -> Users
+     */
+    public function render_users_verified_scripts()
+    {
+        ?>
+        <script>
+            (function () {
+                document.addEventListener('click', function (e) {
+                    const btn = e.target.closest('.curato-verify-user-btn');
+                    if (!btn) return;
+
+                    const wrap = btn.closest('.curato-user-verify');
+                    if (!wrap) return;
+
+                    btn.disabled = true;
+                    btn.textContent = 'Saving...';
+
+                    const body = new URLSearchParams();
+                    body.append('action', 'curato_admin_verify_user');
+                    body.append('user_id', wrap.dataset.userId);
+                    body.append('nonce', wrap.dataset.nonce);
+
+                    fetch(ajaxurl, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: body.toString()
+                    })
+                    .then(function (r) { return r.json(); })
+                    .then(function (res) {
+                        if (res && res.success) {
+                            const badge = wrap.querySelector('.curato-user-verify__badge');
+                            if (badge) {
+                                badge.style.background = '#dcfce7';
+                                badge.style.color = '#166534';
+                                badge.innerHTML = '&#10003; Verified';
+                            }
+                            btn.parentElement.remove();
+                        } else {
+                            btn.disabled = false;
+                            btn.textContent = 'Mark Verified';
+                        }
+                    })
+                    .catch(function () {
+                        btn.disabled = false;
+                        btn.textContent = 'Mark Verified';
+                    });
+                });
+            })();
+        </script>
+        <?php
     }
 }

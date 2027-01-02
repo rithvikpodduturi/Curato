@@ -63,10 +63,13 @@ class Submissions
             throw new \Exception(esc_html__('Please sign in to submit a resource.', 'curato'));
         }
 
-        $captcha_token = $this->data['cf-turnstile-response'] ?? ($this->data['g-recaptcha-response'] ?? '');
-        if (!Helpers::verify_captcha($captcha_token, 'submit')) {
-            throw new \Exception(esc_html__('Please verify that you are not a robot.', 'curato'));
-            return false;
+        $is_edit = !empty($this->data['post_id']) && absint($this->data['post_id']) > 0;
+        if (!$is_edit) {
+            $captcha_token = $this->data['cf-turnstile-response'] ?? ($this->data['g-recaptcha-response'] ?? '');
+            if (!Helpers::verify_captcha($captcha_token, 'submit')) {
+                throw new \Exception(esc_html__('Please verify that you are not a robot.', 'curato'));
+                return false;
+            }
         }
 
         foreach (apply_filters('curato_submission_required_fields', $this->required) as $field) {

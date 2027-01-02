@@ -516,10 +516,6 @@ class Helpers
     {
         $config = self::get_captcha_config();
 
-        if ($context === 'submit' && is_user_logged_in()) {
-            return true;
-        }
-
         if (!self::is_captcha_enabled_for($context)) {
             return true;
         }
