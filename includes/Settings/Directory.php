@@ -121,6 +121,12 @@ class Directory extends Settings
             'sanitize_callback' => 'absint',
             'default'           => 0,
         ]);
+
+        register_setting($this->option_group, 'curato_disable_leaderboard_periods', [
+            'type'              => 'boolean',
+            'sanitize_callback' => 'rest_sanitize_boolean',
+            'default'           => false,
+        ]);
     }
 
     /**
@@ -604,6 +610,20 @@ class Directory extends Settings
                                         <?php endforeach; ?>
                                     <?php endif; ?>
                                 </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <?php esc_html_e('Leaderboard Time Tabs', 'curato'); ?>
+                            </th>
+                            <td>
+                                <label>
+                                    <input type="checkbox" name="curato_disable_leaderboard_periods" value="1" <?php checked((bool) get_option('curato_disable_leaderboard_periods', false)); ?> />
+                                    <?php esc_html_e('Hide Today / This Week / This Month tabs (show all launches)', 'curato'); ?>
+                                </label>
+                                <p class="description">
+                                    <?php esc_html_e('Recommended for growing directories without daily submissions so the homepage always displays your full launch list.', 'curato'); ?>
+                                </p>
                             </td>
                         </tr>
                     </table>

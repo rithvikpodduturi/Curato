@@ -205,6 +205,12 @@ class Launches
      */
     public static function get_leaderboard_periods()
     {
+        if (get_option('curato_disable_leaderboard_periods') || \Curato\Helpers::get_theme_option('disable_leaderboard_periods')) {
+            return apply_filters('curato_leaderboard_periods', [
+                'all' => __('All Time', 'curato'),
+            ]);
+        }
+
         return apply_filters('curato_leaderboard_periods', [
             'today' => __('Today', 'curato'),
             'week'  => __('This Week', 'curato'),

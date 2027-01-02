@@ -38,22 +38,8 @@ $spotlight_id = $spotlight_query->have_posts() ? $spotlight_query->posts[0]->ID 
 $picks_query = Curato\Query::get_resources([
     'posts_per_page' => 5,
     'post__not_in'   => $spotlight_id ? [$spotlight_id] : [],
-    'meta_query'     => [
-        'relation' => 'OR',
-        'has_upvotes' => [
-            'key'     => Curato\Extensions\Upvotes::$db_key_count,
-            'compare' => 'EXISTS',
-            'type'    => 'NUMERIC',
-        ],
-        'no_upvotes' => [
-            'key'     => Curato\Extensions\Upvotes::$db_key_count,
-            'compare' => 'NOT EXISTS',
-        ],
-    ],
-    'orderby' => [
-        'has_upvotes' => 'DESC',
-        'date'        => 'DESC',
-    ],
+    'orderby'        => 'date',
+    'order'          => 'DESC',
 ]);
 
 $categories = get_terms([

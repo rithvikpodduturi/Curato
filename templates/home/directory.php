@@ -141,22 +141,8 @@ $explore_query    = Curato\Query::get_resources([
     'posts_per_page' => $explore_per_page,
     'paged'          => 1,
     'no_found_rows'  => false,
-    'meta_query'     => [
-        'relation' => 'OR',
-        'has_upvotes' => [
-            'key'     => Curato\Extensions\Upvotes::$db_key_count,
-            'compare' => 'EXISTS',
-            'type'    => 'NUMERIC',
-        ],
-        'no_upvotes' => [
-            'key'     => Curato\Extensions\Upvotes::$db_key_count,
-            'compare' => 'NOT EXISTS',
-        ],
-    ],
-    'orderby' => [
-        'has_upvotes' => 'DESC',
-        'date'        => 'DESC',
-    ],
+    'orderby'        => 'date',
+    'order'          => 'DESC',
 ]);
 $explore_total = (int) $explore_query->found_posts;
 $explore_pages = max(1, (int) $explore_query->max_num_pages);
@@ -363,12 +349,12 @@ $explore_pages = max(1, (int) $explore_query->max_num_pages);
                     </select>
 
                     <select class="c-explore-bar__select" data-explore-sort aria-label="<?php esc_attr_e('Sort tools', 'curato'); ?>">
+                        <option value="newest" selected><?php esc_html_e('Newest', 'curato'); ?></option>
                         <option value="upvoted"><?php esc_html_e('Most Upvoted', 'curato'); ?></option>
                         <?php if (Curato\Helpers::is_addon_enabled('ratings')) : ?>
                             <option value="rated"><?php esc_html_e('Top Rated', 'curato'); ?></option>
                         <?php endif; ?>
                         <option value="featured"><?php esc_html_e('Featured', 'curato'); ?></option>
-                        <option value="newest"><?php esc_html_e('Newest', 'curato'); ?></option>
                     </select>
 
                     <span class="c-explore-bar__count" data-explore-summary>

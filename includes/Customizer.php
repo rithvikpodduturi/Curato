@@ -452,6 +452,12 @@ class Customizer
                         ],
                     ],
                     [
+                        'name'        => 'disable_leaderboard_periods',
+                        'type'        => 'checkbox',
+                        'label'       => esc_html__('Hide Today / This Week / This Month tabs (Show All Time only)', 'curato'),
+                        'default'     => false,
+                    ],
+                    [
                         'name'        => 'leaderboard_limit',
                         'type'        => 'number',
                         'label'       => esc_html__('Leaderboard items per tab', 'curato'),

@@ -144,7 +144,7 @@ class Actions
     {
         $search   = isset($_REQUEST['search']) ? sanitize_text_field(wp_unslash($_REQUEST['search'])) : '';
         $category = isset($_REQUEST['category']) ? sanitize_title(wp_unslash($_REQUEST['category'])) : '';
-        $sort     = isset($_REQUEST['sort']) ? sanitize_key(wp_unslash($_REQUEST['sort'])) : 'upvoted';
+        $sort     = isset($_REQUEST['sort']) ? sanitize_key(wp_unslash($_REQUEST['sort'])) : 'newest';
         $paged    = isset($_REQUEST['paged']) ? max(1, absint($_REQUEST['paged'])) : 1;
         $per_page = isset($_REQUEST['per_page']) ? min(24, max(3, absint($_REQUEST['per_page']))) : 9;
 

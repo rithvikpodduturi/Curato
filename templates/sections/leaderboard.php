@@ -43,13 +43,15 @@ $is_embedded = !empty($embedded);
                     <h2 class="c-leaderboard__title"><?php echo esc_html($section_title); ?></h2>
                 <?php endif; ?>
 
-                <div class="c-leaderboard__tabs c-tabs__title">
-                    <?php foreach ($available_periods as $key) : ?>
-                        <a href="#<?php echo esc_attr($instance_id . '-' . $key); ?>" class="c-leaderboard__tab c-heading__link<?php echo ($key === $active_period) ? ' is-active' : ''; ?>" data-tabs-toggle role="tab">
-                            <?php echo esc_html($periods[$key]); ?>
-                        </a>
-                    <?php endforeach; ?>
-                </div>
+                <?php if (count($available_periods) > 1) : ?>
+                    <div class="c-leaderboard__tabs c-tabs__title">
+                        <?php foreach ($available_periods as $key) : ?>
+                            <a href="#<?php echo esc_attr($instance_id . '-' . $key); ?>" class="c-leaderboard__tab c-heading__link<?php echo ($key === $active_period) ? ' is-active' : ''; ?>" data-tabs-toggle role="tab">
+                                <?php echo esc_html($periods[$key]); ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
             </div>
 
             <?php $sponsored_ids = Curato\Extensions\Launches::get_sponsored_ids(); ?>
