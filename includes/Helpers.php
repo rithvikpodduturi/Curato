@@ -413,11 +413,23 @@ class Helpers
             $provider = 'recaptcha';
         }
 
+        // Auto-detect existing Cloudflare Turnstile plugin keys if Curato's provider hasn't been configured yet
+        if ($provider === '' && get_option('cfturnstile_key', '') !== '' && get_option('cfturnstile_secret', '') !== '') {
+            $provider = 'turnstile';
+        }
+
         if ($provider === 'turnstile') {
+            $site_key   = (string) get_option('curato_turnstile_site_key', '');
+            $secret_key = (string) get_option('curato_turnstile_secret_key', '');
+            if ($site_key === '' && $secret_key === '') {
+                $site_key   = (string) get_option('cfturnstile_key', '');
+                $secret_key = (string) get_option('cfturnstile_secret', '');
+            }
+
             return [
                 'provider'    => 'turnstile',
-                'site_key'    => (string) get_option('curato_turnstile_site_key', ''),
-                'secret_key'  => (string) get_option('curato_turnstile_secret_key', ''),
+                'site_key'    => $site_key,
+                'secret_key'  => $secret_key,
                 'theme'       => (string) get_option('curato_turnstile_theme', 'auto'),
                 'on_register' => (bool) get_option('curato_captcha_on_register', true),
                 'on_login'    => (bool) get_option('curato_captcha_on_login', false),

@@ -47,6 +47,9 @@ class Actions
             if (!get_option('users_can_register')) {
                 // Registration closed, display error
                 $redirect_url = add_query_arg('errors', 'closed', $redirect_url);
+            } elseif (!empty($_POST['curato_website_hp'])) {
+                // Honeypot triggered by bot
+                $redirect_url = add_query_arg('errors', 'captcha', $redirect_url);
             } elseif (!$this->verify_recaptcha()) {
                 // Captcha check failed, display error
                 $redirect_url = add_query_arg('errors', 'captcha', $redirect_url);
@@ -246,6 +249,22 @@ class Actions
             return $errors;
         }
 
+        if (get_option('curato_require_email_verification')) {
+            $token = wp_generate_password(32, false, false);
+            $pending_key = 'curato_pending_signup_' . hash('sha256', $token);
+
+            set_transient($pending_key, [
+                'username'      => $username,
+                'email'         => $email,
+                'password_hash' => wp_hash_password($password),
+                'created_at'    => time(),
+            ], DAY_IN_SECONDS);
+
+            $this->send_pending_verification_email($username, $email, $token);
+
+            return true;
+        }
+
         $user_data = [
             'user_email'    => $email,
             'user_login'    => $username,
@@ -254,36 +273,27 @@ class Actions
 
         $user_id = wp_insert_user($user_data);
 
-        if (!is_wp_error($user_id) && get_option('curato_require_email_verification')) {
-            update_user_meta($user_id, '_curato_email_verified', '0');
-            $this->send_verification_email($user_id);
-        }
-
         return $user_id;
     }
 
     /**
-     * Send email verification link to a newly registered user via wp_mail() (Brevo/SMTP compatible).
+     * Send email verification link to a pending signup via wp_mail() (Brevo/SMTP compatible).
      *
-     * @param int $user_id
+     * @param string $username
+     * @param string $email
+     * @param string $token
      * @return bool
      */
-    private function send_verification_email($user_id)
+    private function send_pending_verification_email($username, $email, $token)
     {
-        $user = get_userdata($user_id);
-        if (!$user || empty($user->user_email)) {
+        if (empty($email)) {
             return false;
         }
 
-        $token = wp_generate_password(32, false, false);
-        update_user_meta($user_id, '_curato_email_verify_token', wp_hash_password($token));
-        update_user_meta($user_id, '_curato_email_verify_sent', time());
-
         $verify_url = add_query_arg([
             'curato_verify_email' => '1',
-            'user'                => $user_id,
-            'token'               => rawurlencode($token),
-        ], Helpers::get_page_permalink('login'));
+            'token'               => $token,
+        ], home_url('/'));
 
         $site_name = wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
         $subject   = get_option('curato_verification_email_subject', '');
@@ -293,7 +303,7 @@ class Actions
 
         $message = sprintf(
             "<p>%s</p><p>%s</p><p><a href=\"%s\" style=\"display:inline-block;padding:12px 22px;background:#ff6154;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;\">%s</a></p><p>%s<br><a href=\"%s\">%s</a></p>",
-            sprintf(esc_html__('Hi %s,', 'curato'), esc_html($user->user_login)),
+            sprintf(esc_html__('Hi %s,', 'curato'), esc_html($username)),
             sprintf(esc_html__('Thanks for signing up on %s! Please confirm your email address to activate your account:', 'curato'), esc_html($site_name)),
             esc_url($verify_url),
             esc_html__('Verify Email Address', 'curato'),
@@ -304,7 +314,7 @@ class Actions
 
         $headers = ['Content-Type: text/html; charset=UTF-8'];
 
-        return wp_mail($user->user_email, $subject, $message, $headers);
+        return wp_mail($email, $subject, $message, $headers);
     }
 
     /**
@@ -316,15 +326,67 @@ class Actions
             return;
         }
 
-        $user_id = isset($_GET['user']) ? absint($_GET['user']) : 0;
-        $token   = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
-        $login_url = Helpers::get_page_permalink('login');
+        // Do not let email security/link-prefetch HEAD requests consume the verification token
+        if (!empty($_SERVER['REQUEST_METHOD']) && strtoupper($_SERVER['REQUEST_METHOD']) === 'HEAD') {
+            return;
+        }
 
-        if (!$user_id || $token === '') {
+        nocache_headers();
+
+        $user_id   = isset($_GET['user']) ? absint($_GET['user']) : 0;
+        $token     = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+        $login_url = Helpers::get_page_id('login') ? Helpers::get_page_permalink('login') : wp_login_url();
+
+        if ($token === '') {
             wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
             exit;
         }
 
+        // New pending-signup flow: create the WordPress user only after email verification
+        if ($user_id === 0) {
+            $pending_key = 'curato_pending_signup_' . hash('sha256', $token);
+            $pending     = get_transient($pending_key);
+
+            if (!is_array($pending) || empty($pending['username']) || empty($pending['email']) || empty($pending['password_hash'])) {
+                wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+                exit;
+            }
+
+            if (email_exists($pending['email']) || username_exists($pending['username'])) {
+                delete_transient($pending_key);
+                wp_safe_redirect(add_query_arg('email_verified', '1', $login_url));
+                exit;
+            }
+
+            $created_user_id = wp_insert_user([
+                'user_login' => $pending['username'],
+                'user_email' => $pending['email'],
+                'user_pass'  => wp_generate_password(24, true, true),
+            ]);
+
+            if (is_wp_error($created_user_id)) {
+                wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));
+                exit;
+            }
+
+            global $wpdb;
+            $wpdb->update(
+                $wpdb->users,
+                ['user_pass' => $pending['password_hash']],
+                ['ID' => $created_user_id]
+            );
+            clean_user_cache($created_user_id);
+
+            update_user_meta($created_user_id, '_curato_email_verified', '1');
+            delete_transient($pending_key);
+
+            do_action('curato_user_email_verified', $created_user_id);
+
+            wp_safe_redirect(add_query_arg('email_verified', '1', $login_url));
+            exit;
+        }
+
+        // Legacy flow for existing unverified user accounts
         $stored_hash = get_user_meta($user_id, '_curato_email_verify_token', true);
         if (empty($stored_hash) || !wp_check_password($token, $stored_hash, $user_id)) {
             wp_safe_redirect(add_query_arg('errors', 'invalid_verification_link', $login_url));

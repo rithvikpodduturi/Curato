@@ -27,6 +27,11 @@
             <input type="password" name="password2" id="pass2" placeholder="<?php esc_attr_e('Confirm password', 'curato'); ?>*" required minlength="6" data-parsley-equalto="#pass1" class="c-form__input">
         </div>
 
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="curato_website_hp"><?php esc_html_e('Website', 'curato'); ?></label>
+            <input type="text" name="curato_website_hp" id="curato_website_hp" value="" tabindex="-1" autocomplete="off">
+        </div>
+
         <?php if (Curato\Helpers::is_captcha_enabled_for('register')) : ?>
             <div class="c-form__field c-form__field--wide">
                 <?php Curato\Helpers::render_captcha_widget('register-recaptcha'); ?>
