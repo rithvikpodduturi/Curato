@@ -754,12 +754,22 @@ class Directory extends Settings
         $checked_at   = (int) get_post_meta($post_id, '_curato_backlink_checked_at', true);
         $nonce        = wp_create_nonce('curato_verify_backlink');
 
+        $link_status = (string) get_post_meta($post_id, \Curato\Extensions\Ops::META_LINK_STATUS, true);
+        $link_code   = (int) get_post_meta($post_id, \Curato\Extensions\Ops::META_LINK_CODE, true);
+
         echo '<div class="curato-admin-backlink" data-post-id="' . (int) $post_id . '" data-nonce="' . esc_attr($nonce) . '" data-url="' . esc_attr($target_url) . '">';
 
         if ($is_verified) {
             echo '<span class="curato-admin-backlink__badge is-verified" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#dcfce7;color:#166534;">&#10003; ' . esc_html__('Verified', 'curato') . '</span>';
         } else {
             echo '<span class="curato-admin-backlink__badge is-unverified" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#fef3c7;color:#92400e;">' . esc_html__('Not Verified', 'curato') . '</span>';
+        }
+
+        if ($link_status === 'dead') {
+            $dead_label = $link_code > 0
+                ? sprintf(__('Dead (%d)', 'curato'), $link_code)
+                : __('Offline', 'curato');
+            echo ' <span style="display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:600;background:#fee2e2;color:#991b1b;">&#9888; ' . esc_html($dead_label) . '</span>';
         }
 
         if ($target_url !== '') {
@@ -797,6 +807,7 @@ class Directory extends Settings
             <option value=""><?php esc_html_e('All Backlinks', 'curato'); ?></option>
             <option value="verified" <?php selected($selected, 'verified'); ?>><?php esc_html_e('Backlink Verified', 'curato'); ?></option>
             <option value="unverified" <?php selected($selected, 'unverified'); ?>><?php esc_html_e('Backlink Not Verified', 'curato'); ?></option>
+            <option value="dead_links" <?php selected($selected, 'dead_links'); ?>><?php esc_html_e('Dead / Offline Links', 'curato'); ?></option>
         </select>
         <?php
     }
@@ -830,6 +841,12 @@ class Directory extends Settings
             $meta_query[] = [
                 'key'   => '_curato_backlink_verified',
                 'value' => '1',
+            ];
+            $query->set('meta_query', $meta_query);
+        } elseif ($status === 'dead_links') {
+            $meta_query[] = [
+                'key'   => \Curato\Extensions\Ops::META_LINK_STATUS,
+                'value' => 'dead',
             ];
             $query->set('meta_query', $meta_query);
         } elseif ($status === 'unverified') {

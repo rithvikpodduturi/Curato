@@ -1218,4 +1218,107 @@ class Helpers
     {
         return (bool) apply_filters('curato_output_schema', !self::has_seo_plugin());
     }
+
+    /**
+     * Fetch title, description, and Open Graph image from a URL in a single HTTP request.
+     *
+     * @param string $url
+     * @return array{title:string,description:string,image:string}
+     */
+    public static function fetch_og_metadata($url)
+    {
+        $result = [
+            'title'       => '',
+            'description' => '',
+            'image'       => '',
+        ];
+
+        $url = esc_url_raw(trim((string) $url));
+        if ($url === '' || !wp_http_validate_url($url)) {
+            return $result;
+        }
+
+        $response = wp_remote_get($url, [
+            'timeout'     => 10,
+            'redirection' => 5,
+            'user-agent'  => 'Mozilla/5.0 (compatible; CuratoDirectory/1.0; +' . home_url('/') . ')',
+        ]);
+
+        if (is_wp_error($response) || wp_remote_retrieve_response_code($response) >= 400) {
+            return $result;
+        }
+
+        $html = wp_remote_retrieve_body($response);
+        if (!is_string($html) || $html === '') {
+            return $result;
+        }
+
+        $head_end = stripos($html, '</head>');
+        $snippet  = $head_end !== false ? substr($html, 0, $head_end + 7) : substr($html, 0, 32768);
+
+        $candidates = [];
+        if (preg_match_all('/<meta\s+[^>]*>/i', $snippet, $tags)) {
+            foreach ($tags[0] as $tag) {
+                $key = '';
+                $val = '';
+                if (preg_match('/(?:property|name)\s*=\s*["\']([^"\']+)["\']/i', $tag, $km)) {
+                    $key = strtolower(trim($km[1]));
+                }
+                if (preg_match('/content\s*=\s*["\']([^"\']+)["\']/i', $tag, $vm)) {
+                    $val = trim(html_entity_decode($vm[1], ENT_QUOTES, 'UTF-8'));
+                }
+                if ($key !== '' && $val !== '') {
+                    $candidates[$key] = $val;
+                }
+            }
+        }
+
+        foreach (['og:title', 'twitter:title'] as $k) {
+            if (!empty($candidates[$k])) {
+                $result['title'] = $candidates[$k];
+                break;
+            }
+        }
+        if ($result['title'] === '' && preg_match('/<title[^>]*>(.*?)<\/title>/is', $snippet, $tm)) {
+            $result['title'] = trim(html_entity_decode(wp_strip_all_tags($tm[1]), ENT_QUOTES, 'UTF-8'));
+        }
+
+        foreach (['og:description', 'twitter:description', 'description'] as $k) {
+            if (!empty($candidates[$k])) {
+                $result['description'] = $candidates[$k];
+                break;
+            }
+        }
+
+        $image_url = '';
+        foreach (['og:image:secure_url', 'og:image', 'twitter:image:src', 'twitter:image'] as $k) {
+            if (!empty($candidates[$k])) {
+                $image_url = $candidates[$k];
+                break;
+            }
+        }
+
+        if ($image_url !== '') {
+            $parsed = wp_parse_url($url);
+            $scheme = $parsed['scheme'] ?? 'https';
+            $host   = $parsed['host'] ?? '';
+
+            if (strpos($image_url, '//') === 0) {
+                $image_url = $scheme . ':' . $image_url;
+            } elseif (strpos($image_url, '/') === 0 && $host !== '') {
+                $port      = !empty($parsed['port']) ? ':' . $parsed['port'] : '';
+                $image_url = $scheme . '://' . $host . $port . $image_url;
+            } elseif (!preg_match('#^https?://#i', $image_url) && $host !== '') {
+                $base_path = isset($parsed['path']) ? rtrim(dirname($parsed['path']), '/') . '/' : '/';
+                $image_url = $scheme . '://' . $host . $base_path . ltrim($image_url, './');
+            }
+
+            $image_url = esc_url_raw($image_url);
+            if (wp_http_validate_url($image_url)) {
+                $result['image'] = $image_url;
+            }
+        }
+
+        return $result;
+    }
 }

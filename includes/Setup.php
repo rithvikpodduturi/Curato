@@ -231,6 +231,7 @@ class Setup
         new Extensions\Launches();
         new Extensions\Claims();
         new Extensions\Ads();
+        new Extensions\Ops();
 
         new Config\Admin();
         new Config\Assets();

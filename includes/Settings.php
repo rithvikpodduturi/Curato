@@ -9,6 +9,7 @@ use Curato\Settings\DemoData;
 use Curato\Settings\SetupGuide;
 use Curato\Settings\Security;
 use Curato\Settings\Monetization;
+use Curato\Settings\Automation;
 
 /**
  * Custom settings pages for the theme
@@ -38,6 +39,7 @@ class Settings
         Directory::get_instance()->init();
         Security::get_instance()->init();
         Monetization::get_instance()->init();
+        Automation::get_instance()->init();
         Faker::get_instance()->init();
         Addons::get_instance()->init();
     }

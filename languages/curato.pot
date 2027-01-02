@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Curato\n"
 "Report-Msgid-Bugs-To: https://github.com/rithvikpodduturi/Curato/issues\n"
-"POT-Creation-Date: 2027-01-02 09:16+0000\n"
+"POT-Creation-Date: 2027-01-02 10:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -168,39 +168,39 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:173
+#: includes/Addons/Members/Actions.php:170
 msgid "Invalid request."
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:184
+#: includes/Addons/Members/Actions.php:181
 msgid "You must be signed in to update your profile."
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:188
+#: includes/Addons/Members/Actions.php:185
 msgid "Security check failed. Please refresh and try again."
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:193
+#: includes/Addons/Members/Actions.php:190
 msgid "You are not allowed to edit this profile."
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:311
+#: includes/Addons/Members/Actions.php:308
 msgid "Verify your email address on %s"
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:316
+#: includes/Addons/Members/Actions.php:313
 msgid "Hi %s,"
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:317
+#: includes/Addons/Members/Actions.php:314
 msgid "Thanks for signing up on %s! Please confirm your email address to activate your account:"
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:319
+#: includes/Addons/Members/Actions.php:316
 msgid "Verify Email Address"
 msgstr ""
 
-#: includes/Addons/Members/Actions.php:320
+#: includes/Addons/Members/Actions.php:317
 msgid "If the button above does not work, copy and paste this link into your browser:"
 msgstr ""
 
@@ -1350,7 +1350,7 @@ msgid "None"
 msgstr ""
 
 #: includes/Extensions/Launches.php:56
-#: includes/Extensions/Launches.php:476
+#: includes/Extensions/Launches.php:477
 msgid "Free"
 msgstr ""
 
@@ -1370,103 +1370,134 @@ msgstr ""
 msgid "Open Source"
 msgstr ""
 
-#: includes/Extensions/Launches.php:373
+#: includes/Extensions/Launches.php:374
 msgid "Launch Details"
 msgstr ""
 
-#: includes/Extensions/Launches.php:402
+#: includes/Extensions/Launches.php:403
 msgid "One-line tagline"
 msgstr ""
 
-#: includes/Extensions/Launches.php:404
+#: includes/Extensions/Launches.php:405
 msgid "e.g., AI session replay and debugging for dev teams"
 msgstr ""
 
-#: includes/Extensions/Launches.php:405
+#: includes/Extensions/Launches.php:406
 msgid "Shown in launch feed rows and below the title on single pages. Falls back to the excerpt if empty."
 msgstr ""
 
-#: includes/Extensions/Launches.php:409
+#: includes/Extensions/Launches.php:410
 msgid "Pricing model"
 msgstr ""
 
-#: includes/Extensions/Launches.php:419
+#: includes/Extensions/Launches.php:420
 #: templates/emails/submission.php:31
 #: templates/sections/submit.php:239
 msgid "Website URL"
 msgstr ""
 
-#: includes/Extensions/Launches.php:422
+#: includes/Extensions/Launches.php:423
 msgid "Primary launch URL used when no ACF links repeater or external meta key is set."
 msgstr ""
 
-#: includes/Extensions/Launches.php:426
+#: includes/Extensions/Launches.php:427
 msgid "Maker account"
 msgstr ""
 
-#: includes/Extensions/Launches.php:429
+#: includes/Extensions/Launches.php:430
 msgid "— None (use post author or custom name) —"
 msgstr ""
 
-#: includes/Extensions/Launches.php:434
+#: includes/Extensions/Launches.php:435
 msgid "Replies from this user (or the post author) display a Maker badge in comments."
 msgstr ""
 
-#: includes/Extensions/Launches.php:438
+#: includes/Extensions/Launches.php:439
 msgid "Maker name (optional)"
 msgstr ""
 
-#: includes/Extensions/Launches.php:440
+#: includes/Extensions/Launches.php:441
 msgid "Overrides linked account name or works standalone"
 msgstr ""
 
-#: includes/Extensions/Launches.php:444
+#: includes/Extensions/Launches.php:445
 msgid "Maker URL (optional)"
 msgstr ""
 
-#: includes/Extensions/Launches.php:450
+#: includes/Extensions/Launches.php:451
 #: templates/sections/entry-resource.php:103
 msgid "Verified maker"
 msgstr ""
 
-#: includes/Extensions/Launches.php:454
+#: includes/Extensions/Launches.php:455
 msgid "Show verified badge next to Maker attribution"
 msgstr ""
 
-#: includes/Extensions/Launches.php:459
+#: includes/Extensions/Launches.php:460
 msgid "Total users (optional)"
 msgstr ""
 
-#: includes/Extensions/Launches.php:465
+#: includes/Extensions/Launches.php:466
 msgid "Launched year (optional)"
 msgstr ""
 
-#: includes/Extensions/Launches.php:471
+#: includes/Extensions/Launches.php:472
 msgid "Submission plan"
 msgstr ""
 
-#: includes/Extensions/Launches.php:475
+#: includes/Extensions/Launches.php:476
 msgid "— Not set —"
 msgstr ""
 
-#: includes/Extensions/Launches.php:477
+#: includes/Extensions/Launches.php:478
 msgid "Premium"
 msgstr ""
 
-#: includes/Extensions/Launches.php:482
+#: includes/Extensions/Launches.php:483
 msgid "Featured on homepage"
 msgstr ""
 
-#: includes/Extensions/Launches.php:487
+#: includes/Extensions/Launches.php:488
 msgid "Highlight this listing in Featured & Spotlight sections"
 msgstr ""
 
-#: includes/Extensions/Launches.php:492
+#: includes/Extensions/Launches.php:493
 msgid "Sponsored listing"
 msgstr ""
 
-#: includes/Extensions/Launches.php:497
+#: includes/Extensions/Launches.php:498
 msgid "Pin this listing at the very top of all listings with a Sponsored badge"
+msgstr ""
+
+#: includes/Extensions/Ops.php:152
+msgid "Backlink removed on \"%1$s\" (%2$s). Action: %3$s."
+msgstr ""
+
+#: includes/Extensions/Ops.php:170
+msgid "[%s] Backlink Monitor Alert: %d listing(s) removed badge"
+msgstr ""
+
+#: includes/Extensions/Ops.php:171
+msgid "The following listings no longer link back to your directory:"
+msgstr ""
+
+#: includes/Extensions/Ops.php:175
+msgid "Review Listings in WP Admin"
+msgstr ""
+
+#: includes/Extensions/Ops.php:264
+msgid "Dead/offline URL on \"%1$s\" (%2$s) — HTTP %3$d"
+msgstr ""
+
+#: includes/Extensions/Ops.php:291
+#: includes/Extensions/Ops.php:305
+#: includes/Extensions/Ops.php:319
+#: includes/Settings/Security.php:381
+msgid "Permission denied."
+msgstr ""
+
+#: includes/Extensions/Ops.php:332
+msgid "Invalid batch payload."
 msgstr ""
 
 #: includes/Extensions/Submissions.php:80
@@ -1594,6 +1625,161 @@ msgstr ""
 
 #: includes/Settings/Addons.php:125
 msgid "Enable %s Addon"
+msgstr ""
+
+#: includes/Settings/Automation.php:77
+msgid "Automation & Import"
+msgstr ""
+
+#: includes/Settings/Automation.php:118
+msgid "1. Scheduled Backlink Monitor (WP-Cron)"
+msgstr ""
+
+#: includes/Settings/Automation.php:120
+msgid "Automatically re-checks verified backlinks every week, logs status changes, alerts the site admin, and optionally downgrades listings if a founder removes the badge."
+msgstr ""
+
+#: includes/Settings/Automation.php:125
+msgid "Weekly Backlink Monitor"
+msgstr ""
+
+#: includes/Settings/Automation.php:129
+msgid "Enable weekly WP-Cron check on all verified backlinks"
+msgstr ""
+
+#: includes/Settings/Automation.php:134
+msgid "Admin Email Alerts"
+msgstr ""
+
+#: includes/Settings/Automation.php:138
+msgid "Email admin when a verified backlink is removed"
+msgstr ""
+
+#: includes/Settings/Automation.php:143
+msgid "If Backlink Is Removed"
+msgstr ""
+
+#: includes/Settings/Automation.php:146
+msgid "Unverify backlink badge only (keep published)"
+msgstr ""
+
+#: includes/Settings/Automation.php:147
+msgid "Unverify badge & move listing to Pending Review"
+msgstr ""
+
+#: includes/Settings/Automation.php:148
+msgid "Unverify badge & move listing to Draft"
+msgstr ""
+
+#: includes/Settings/Automation.php:153
+msgid "Manual Run"
+msgstr ""
+
+#: includes/Settings/Automation.php:155
+msgid "Run Backlink Check Now"
+msgstr ""
+
+#: includes/Settings/Automation.php:158
+msgid "Last run %1$s ago: checked %2$d, lost %3$d."
+msgstr ""
+
+#: includes/Settings/Automation.php:167
+msgid "2. Dead-Link Checker"
+msgstr ""
+
+#: includes/Settings/Automation.php:169
+msgid "Periodically checks tool website URLs and flags 404/5xx/offline links directly in WP Admin → Resources."
+msgstr ""
+
+#: includes/Settings/Automation.php:174
+msgid "Weekly Dead-Link Scan"
+msgstr ""
+
+#: includes/Settings/Automation.php:178
+msgid "Enable weekly WP-Cron dead-link scan (checks 40 tools per run)"
+msgstr ""
+
+#: includes/Settings/Automation.php:183
+msgid "Flagged Dead Links"
+msgstr ""
+
+#: includes/Settings/Automation.php:186
+msgid "View Dead / Offline Tools (%d)"
+msgstr ""
+
+#: includes/Settings/Automation.php:188
+msgid "Scan 50 Tools Now"
+msgstr ""
+
+#: includes/Settings/Automation.php:191
+msgid "Last scan %1$s ago: checked %2$d, dead %3$d."
+msgstr ""
+
+#: includes/Settings/Automation.php:198
+msgid "Save Automation Settings"
+msgstr ""
+
+#: includes/Settings/Automation.php:203
+msgid "3. CSV / JSON Bulk Importer (with Auto-OG Fetch)"
+msgstr ""
+
+#: includes/Settings/Automation.php:205
+msgid "Import hundreds of tools from a .csv or .json file in safe batches. Missing titles, taglines, and preview images are automatically fetched from each tool's website."
+msgstr ""
+
+#: includes/Settings/Automation.php:210
+msgid "Supported columns / JSON keys:"
+msgstr ""
+
+#: includes/Settings/Automation.php:212
+msgid "Download sample CSV"
+msgstr ""
+
+#: includes/Settings/Automation.php:217
+msgid "CSV or JSON File"
+msgstr ""
+
+#: includes/Settings/Automation.php:223
+msgid "Imported Status"
+msgstr ""
+
+#: includes/Settings/Automation.php:226
+#: templates/partials/stats/date.php:2
+#: templates/sections/submit.php:90
+msgid "Published"
+msgstr ""
+
+#: includes/Settings/Automation.php:227
+#: templates/sections/submit.php:90
+msgid "Pending Review"
+msgstr ""
+
+#: includes/Settings/Automation.php:228
+msgid "Draft"
+msgstr ""
+
+#: includes/Settings/Automation.php:233
+msgid "Import Options"
+msgstr ""
+
+#: includes/Settings/Automation.php:237
+msgid "Auto-fetch missing Title, Tagline & OG Preview Image from website URL"
+msgstr ""
+
+#: includes/Settings/Automation.php:241
+msgid "Skip duplicate tools (matching existing title)"
+msgstr ""
+
+#: includes/Settings/Automation.php:247
+msgid "Start Bulk Import"
+msgstr ""
+
+#: includes/Settings/Automation.php:260
+msgid "Recent Ops Activity Log"
+msgstr ""
+
+#: includes/Settings/Automation.php:264
+msgid "ago"
 msgstr ""
 
 #: includes/Settings/DemoData.php:6886
@@ -1936,44 +2122,56 @@ msgstr ""
 msgid "Backlink"
 msgstr ""
 
-#: includes/Settings/Directory.php:760
+#: includes/Settings/Directory.php:763
 #: includes/Settings/Security.php:357
 #: templates/home/directory.php:99
 #: templates/home/partials/explore-card.php:48
 msgid "Verified"
 msgstr ""
 
-#: includes/Settings/Directory.php:762
+#: includes/Settings/Directory.php:765
 #: includes/Settings/Security.php:359
 msgid "Not Verified"
 msgstr ""
 
-#: includes/Settings/Directory.php:772
+#: includes/Settings/Directory.php:770
+msgid "Dead (%d)"
+msgstr ""
+
+#: includes/Settings/Directory.php:771
+msgid "Offline"
+msgstr ""
+
+#: includes/Settings/Directory.php:782
 msgid "Re-check"
 msgstr ""
 
-#: includes/Settings/Directory.php:772
+#: includes/Settings/Directory.php:782
 msgid "Check Now"
 msgstr ""
 
-#: includes/Settings/Directory.php:775
+#: includes/Settings/Directory.php:785
 msgid "No website URL"
 msgstr ""
 
-#: includes/Settings/Directory.php:779
+#: includes/Settings/Directory.php:789
 msgid "Checked %s ago"
 msgstr ""
 
-#: includes/Settings/Directory.php:797
+#: includes/Settings/Directory.php:807
 msgid "All Backlinks"
 msgstr ""
 
-#: includes/Settings/Directory.php:798
+#: includes/Settings/Directory.php:808
 msgid "Backlink Verified"
 msgstr ""
 
-#: includes/Settings/Directory.php:799
+#: includes/Settings/Directory.php:809
 msgid "Backlink Not Verified"
+msgstr ""
+
+#: includes/Settings/Directory.php:810
+msgid "Dead / Offline Links"
 msgstr ""
 
 #: includes/Settings/Faker.php:85
@@ -2247,10 +2445,6 @@ msgstr ""
 
 #: includes/Settings/Security.php:364
 msgid "Unchecked (Legacy)"
-msgstr ""
-
-#: includes/Settings/Security.php:381
-msgid "Permission denied."
 msgstr ""
 
 #: includes/Settings/Security.php:386
@@ -3129,11 +3323,6 @@ msgstr ""
 msgid "Sub collections"
 msgstr ""
 
-#: templates/partials/stats/date.php:2
-#: templates/sections/submit.php:90
-msgid "Published"
-msgstr ""
-
 #: templates/partials/stats/terms.php:6
 msgid "Terms"
 msgstr ""
@@ -3353,10 +3542,6 @@ msgstr ""
 
 #: templates/sections/submit.php:73
 msgid "Published listings"
-msgstr ""
-
-#: templates/sections/submit.php:90
-msgid "Pending Review"
 msgstr ""
 
 #: templates/sections/submit.php:93
@@ -3648,7 +3833,7 @@ msgstr ""
 msgid "Popular"
 msgstr ""
 
-#: templates/sections/tile-collection.php:64
+#: templates/sections/tile-collection.php:66
 msgid "View this collection"
 msgstr ""
 
