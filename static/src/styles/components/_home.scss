@@ -403,49 +403,117 @@
    ========================================================================== */
 .c-lr-layout {
   display: grid;
-  gap: 2.8rem;
+  gap: 1.6rem;
 
   @include bp(lg) {
     grid-template-columns: 23rem minmax(0, 1fr);
     align-items: start;
+    gap: 2.8rem;
   }
 }
 
 .c-lr-rail {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   @include bp(lg) {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow-x: visible;
+    gap: 0.4rem;
+    padding-bottom: 0;
     position: sticky;
     top: 8.4rem;
   }
 
+  .c-ad-slot--sidebar {
+    display: none;
+
+    @include bp(lg) {
+      display: block;
+    }
+  }
+
   &__title {
+    display: none;
     padding: 0 1rem 0.8rem;
     font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--curato--color--gray);
+
+    @include bp(lg) {
+      display: block;
+    }
   }
 
   &__link {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.75rem 1rem;
-    border-radius: 0.7rem;
-    font-size: 1.35rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    gap: 0.6rem;
+    padding: 0.6rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--curato--color--border);
+    background: var(--curato--color--surface);
+    font-size: 1.3rem;
     font-weight: 500;
     color: var(--curato--color--gray-dark);
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
-    &:hover,
-    &.is-active {
+    &:hover {
       background: var(--curato--color--surface-hover);
       color: var(--curato--color--black);
+    }
+
+    &.is-active {
+      background: var(--curato--color--black);
+      border-color: var(--curato--color--black);
+      color: var(--curato--color--white);
+
+      .c-lr-rail__count {
+        color: inherit;
+        opacity: 0.8;
+      }
+    }
+
+    @include bp(lg) {
+      display: flex;
+      flex: initial;
+      white-space: normal;
+      padding: 0.75rem 1rem;
+      border: 0;
+      border-radius: 0.7rem;
+      background: transparent;
+      font-size: 1.35rem;
+
+      &:hover,
+      &.is-active {
+        background: var(--curato--color--surface-hover);
+        border-color: transparent;
+        color: var(--curato--color--black);
+
+        .c-lr-rail__count {
+          color: var(--curato--color--gray);
+          opacity: 1;
+        }
+      }
     }
   }
 
