@@ -279,6 +279,7 @@ class Launches
         $args = [
             'posts_per_page' => max(1, (int) $limit),
             'paged'          => 1,
+            'no_found_rows'  => true,
             'meta_query'     => [
                 'relation' => 'OR',
                 'has_upvotes' => [

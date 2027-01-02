@@ -27,9 +27,11 @@ $tile_class = Curato\Helpers::class_name('c-tile', $tile_classes[$options['displ
                     <?php else : ?>
                         <?php
                         $resources = new WP_Query([
-                            'posts_per_archive_page' => 3,
-                            'post_type'       => Curato\Helpers::get_resource_post_type(),
-                            'tax_query'       => [
+                            'posts_per_page'         => 3,
+                            'no_found_rows'          => true,
+                            'update_post_term_cache' => false,
+                            'post_type'              => Curato\Helpers::get_resource_post_type(),
+                            'tax_query'              => [
                                 [
                                     'taxonomy'    => Curato\Helpers::get_collection_taxonomy(),
                                     'field'       => 'term_id',

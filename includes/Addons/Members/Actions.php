@@ -80,9 +80,6 @@ class Actions
                         } else {
                             $redirect_url = add_query_arg('registered', true, $redirect_url);
                         }
-
-                        // Rewrite rules
-                        flush_rewrite_rules();
                     }
                 }
             }

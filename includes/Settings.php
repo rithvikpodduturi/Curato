@@ -25,6 +25,10 @@ class Settings
      */
     function __construct()
     {
+        if (!is_admin()) {
+            return;
+        }
+
         add_action('admin_menu', [$this, 'add_menu_page'], 1);
         add_action('curato_settings_nav', [$this, 'add_menu_page'], 1);
 
